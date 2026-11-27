@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>1899 · El XI del Barça · V3 ATF</title>
+<!-- Embed note: single-file delivery uses inline CSS/JS. Host CSP must allow style-src/script-src 'unsafe-inline' (or equivalent nonces) for this artifact. No third-party scripts. -->
+<!-- V3 ATF: mismo motor que la V2; layout compactado para que ronda, cartas, comodines y campo quepan en la primera pantalla. -->
+<style>
+:root{
+  --navy:#07173a;--navy2:#0b2b68;--blue:#0d6eea;--blue2:#19a0ff;--red:#d71958;
+  --gold:#ffd83d;--cream:#fff2a8;--cyan:#62eaff;--green:#42e8a5;--danger:#ff4d71;
+  --ink:#fff;--muted:#b9c9ef;
+  --px:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+  --ui:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  /* Altura del campo: la ajusta fitPitch() al espacio libre del viewport */
+  --pitch-h:300px;
+  --fig:clamp(28px,calc(var(--pitch-h) * .135),48px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#020a1c;color:var(--ink);font-family:var(--ui)}
+body{
+  background:radial-gradient(circle at 50% -8%,#194ba66e 0,transparent 34%),linear-gradient(#04102b,#020713 86%);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:6px 6px;opacity:.22;
+}
+@media (max-width:720px){
+  body:before{opacity:.1;background-size:8px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  body:before{display:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+button,select{font:inherit}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.page{padding:calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(10px + var(--safe-left));position:relative;z-index:1}
+.machine{
+  position:relative;width:min(940px,100%);margin:auto;
+  border:3px solid #0d74e6;background:#081b46;
+  box-shadow:0 0 0 3px #02102b,0 0 0 5px #224f9e,0 20px 60px #000a,0 0 36px #0a71db55;
+}
+.machine:before,.machine:after{content:"";position:absolute;z-index:20;pointer-events:none}
+.machine:before{inset:0;border:1px solid #72bbff55}
+.machine:after{
+  left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--blue2) 0 20px,var(--red) 20px 40px,var(--gold) 40px 50px);
+}
+
+/* CABECERA: UNA SOLA FILA */
+.hero{
+  position:relative;display:flex;align-items:center;gap:10px;padding:10px 16px 8px;overflow:hidden;
+  background:linear-gradient(180deg,#0969d6 0%,#06458e 60%,#081b46 100%);
+}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky:before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:70%;
+  background:repeating-linear-gradient(90deg,#c81458 0 9px,#0c56bb 9px 18px,#c81458 18px 27px,#052e72 27px 36px);
+  clip-path:polygon(0 38%,7% 22%,14% 38%,22% 18%,30% 32%,39% 14%,48% 30%,56% 16%,64% 34%,73% 18%,82% 34%,91% 20%,100% 38%,100% 100%,0 100%);
+  opacity:.45;
+}
+.brand{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-width:0}
+.num{
+  /* Desktop: tamaño original de la V2 */
+  font-family:var(--px);font-size:clamp(34px,4.8vw,50px);line-height:.85;font-weight:900;
+  letter-spacing:-.07em;color:var(--gold);flex-shrink:0;
+  text-shadow:3px 0 #8f4a00,-3px 0 #8f4a00,0 3px #8f4a00,0 -3px #8f4a00,5px 5px #031431;
+}
+.name{
+  min-width:0;padding:4px 9px 3px;background:#06112f;border:2px solid #fff;box-shadow:3px 3px 0 #020819;
+  font-family:var(--px);font-size:clamp(11.5px,1.7vw,16px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-right{position:relative;z-index:2;margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.meta{
+  height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;
+  background:#07112f;border:2px solid var(--red);box-shadow:2px 2px 0 #020819;
+}
+.meta small{font-family:var(--px);font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--cyan)}
+.meta b{font-family:var(--px);font-size:20px;line-height:1;color:var(--gold);text-shadow:1px 1px 0 #8c4e00}
+/* Desktop: la META va en el marcador; en móvil se queda en la cabecera */
+.hero .meta{display:none}
+.attempt-badge{
+  height:30px;display:flex;align-items:center;gap:4px;padding:0 6px;
+  background:#07112f;border:2px solid #3d6bb5;
+  font-family:var(--px);font-size:9.5px;font-weight:900;color:#fff;white-space:nowrap;
+}
+.attempt-badge[hidden]{display:none}
+/* Desktop: "INTENTO 1"; móvil: "INT 1" */
+.att-long{text-transform:uppercase}
+.att-short{display:none}
+.icon-btn{
+  height:30px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#07112e;border:2px solid var(--cyan);color:var(--cyan);box-shadow:2px 2px 0 #020819;
+  font-family:var(--px);font-size:14px;font-weight:900;cursor:pointer;
+}
+/* Desktop: los botones recuperan su literal; en móvil solo queda el icono */
+.btn-txt{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.icon-btn:hover{background:var(--cyan);color:#04102b}
+.icon-btn.gold{border-color:var(--gold);color:var(--gold)}
+.icon-btn.gold:hover{background:var(--gold);color:#1d1400}
+
+/* MARCADOR: UNA FILA */
+.hud-sticky{position:sticky;top:0;z-index:35;box-shadow:0 4px 12px #0008}
+.statusbar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#061435;border-top:2px solid #112e70;border-bottom:2px solid #112e70;
+}
+.status-cell{
+  padding:5px 8px;display:flex;align-items:baseline;justify-content:center;gap:8px;
+  border-right:2px solid #173c86;min-width:0;
+}
+.status-cell:last-child{border-right:0}
+.status-cell .k{
+  font-family:var(--px);font-size:9px;font-weight:900;letter-spacing:.05em;
+  color:var(--muted);text-transform:uppercase;white-space:nowrap;
+}
+.status-cell .v{font-family:var(--px);font-size:19px;font-weight:900;color:#fff;white-space:nowrap}
+.status-cell:has(.k2){align-items:center}
+.status-cell .k.k2{line-height:1.05;text-align:right}
+.status-cell.meta-cell{background:#07112f;box-shadow:inset 3px 0 0 var(--red)}
+.status-cell.meta-cell .k{color:var(--cyan)}
+.status-cell.meta-cell .v{color:var(--gold);text-shadow:1px 1px 0 #8c4e00}
+.status-cell .v.gold{color:var(--gold)}
+.status-cell .v.cyan{color:var(--cyan)}
+.status-cell.hot .v{color:var(--danger)}
+.status-cell.exact .v{color:var(--green)}
+
+/* RONDA + CARTAS + ACCIONES */
+.choice-zone{
+  padding:7px 12px 9px;
+  background:linear-gradient(180deg,#0a2b68,#0a2256 70%,#071b47);
+}
+.round-strip{
+  height:26px;margin-bottom:7px;display:flex;align-items:center;gap:8px;min-width:0;
+  font-family:var(--px);font-weight:900;text-transform:uppercase;
+}
+#roundBadge{flex-shrink:0;padding:1px 6px;background:var(--red);color:#fff;border:2px solid #fff;font-size:11.5px}
+.round-strip .position{flex:1;min-width:0;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round-dots{display:flex;gap:4px;flex-shrink:0}
+.r-dot{width:8px;height:8px;background:#173470;border:1px solid #4978cc}
+.r-dot.done{background:var(--green);border-color:#fff}
+.r-dot.current{background:var(--gold);border-color:#fff;transform:scale(1.2)}
+.board-tag{
+  flex-shrink:0;padding:2px 6px;background:#06112fcc;border:1px solid #3562b5;
+  font-size:9.5px;color:var(--cream);
+}
+.choice-title{flex-shrink:0;font-size:10.5px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
+.cancel-peek{
+  display:none;flex-shrink:0;padding:1px 7px;background:var(--red);color:#fff;border:2px solid #fff;
+  font-family:var(--px);font-size:10px;font-weight:900;cursor:pointer;
+}
+.peek-active .cancel-peek{display:inline-block}
+.peek-active .choice-title{color:var(--gold)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{
+  position:relative;height:84px;padding:0;display:flex;flex-direction:row;overflow:hidden;
+  border:3px solid #56b8ff;background:#0d3478;color:#fff;cursor:pointer;text-align:left;
+  box-shadow:3px 3px 0 #020a1d,0 0 0 2px #06336f inset;transition:.12s;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card.selected{border-color:var(--gold);box-shadow:3px 3px 0 #020a1d,0 0 14px #ffd83d99}
+.card.revealed{border-color:var(--cyan)}
+.card.disabled{opacity:.28;pointer-events:none;transform:none}
+.card-art{
+  position:relative;width:78px;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(180deg,#1a5cb3,#173c84 70%,#102e68);border-right:2px solid #173f86;
+}
+.card-art:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#ffffff08 0 6px,transparent 6px 12px);
+}
+.card-id{
+  position:absolute;left:5px;top:3px;z-index:3;
+  font-family:var(--px);font-size:10px;font-weight:900;color:var(--cream);
+}
+.avatar-wrap{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:60px;height:63px;z-index:2;
+}
+.avatar-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 #04102b)}
+.card-info{
+  flex:1;min-width:0;padding:6px 10px;background:#071c4b;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+}
+.pname{
+  font-family:var(--px);font-size:14px;line-height:1.1;font-weight:900;text-transform:uppercase;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
+}
+.card .value{font-family:var(--px);font-size:17px;font-weight:900;color:var(--gold)}
+.peek-btn{
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  display:none;z-index:8;padding:3px 6px;white-space:nowrap;
+  background:#081833;border:2px solid var(--cyan);color:var(--cyan);
+  font-family:var(--px);font-size:9px;font-weight:900;cursor:pointer;
+  appearance:none;-webkit-appearance:none;margin:0;line-height:1.1;
+}
+.peek-mode .peek-btn{display:block}
+.card.revealed .peek-btn{display:none}
+
+.action-bar{margin-top:9px;display:flex;align-items:center;gap:10px}
+.jokerbox{
+  position:relative;height:40px;padding:0 12px;display:flex;align-items:center;gap:7px;
+  background:#07112f;border:2px solid #244c98;box-shadow:2px 2px 0 #020819;color:#fff;cursor:pointer;
+  font-family:var(--px);font-weight:900;
+}
+.jk-head{
+  flex-shrink:0;font-family:var(--px);font-size:10px;font-weight:900;letter-spacing:.05em;
+  color:var(--muted);text-transform:uppercase;
+}
+.jokerbox:hover:not([aria-disabled="true"]){border-color:var(--gold)}
+/* No disponible: sigue siendo pulsable para explicar por qué */
+.jokerbox[aria-disabled="true"]{opacity:.35}
+.jk-ico{font-size:14px;white-space:nowrap}
+.jk-lbl{font-size:10px;color:var(--cyan);text-transform:uppercase;white-space:nowrap}
+.badge1{
+  position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--red);
+  border:2px solid #fff;font-family:var(--px);font-size:8.5px;font-weight:900;color:#fff;
+}
+.btn{border:0;cursor:pointer;font-weight:900}
+.next{
+  margin-left:auto;height:40px;padding:0 18px;background:var(--gold);color:#211700;
+  border:3px solid #fff;box-shadow:3px 3px 0 #6d4300;
+  font-family:var(--px);font-size:12px;text-transform:uppercase;white-space:nowrap;
+}
+.next:not(:disabled):hover{filter:brightness(1.08)}
+.next:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+/* CAMPO 4-3-3 HORIZONTAL · ALTURA FLEXIBLE */
+.pitch-zone{padding:8px 12px 12px;background:#071b47}
+.pitch{
+  position:relative;height:var(--pitch-h);max-width:780px;margin:auto;
+  background:repeating-linear-gradient(90deg,#11924f 0 10%,#0b7f45 10% 20%);
+  border:3px solid #e7fff1;box-shadow:0 0 0 3px #094f36,4px 4px 0 #020a1d;overflow:hidden;
+}
+.pitch:before{content:"";position:absolute;inset:4% 3%;border:2px solid #ffffffbb;pointer-events:none}
+.pitch:after{content:"";position:absolute;left:50%;top:4%;bottom:4%;border-left:2px solid #ffffffa8;pointer-events:none}
+.circle{
+  position:absolute;left:50%;top:50%;width:min(78px,22%);aspect-ratio:1;
+  border:2px solid #ffffffa8;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.area-left,.area-right{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:14%;height:54%;border:2px solid #ffffff99;pointer-events:none;
+}
+.area-left{left:3%;border-left:0}
+.area-right{right:3%;border-right:0}
+.goal-left,.goal-right{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:5%;height:26%;border:2px solid #ffffff88;pointer-events:none;
+}
+.goal-left{left:3%;border-left:0}
+.goal-right{right:3%;border-right:0}
+.pitch-mark{
+  position:absolute;left:4%;bottom:5%;z-index:1;pointer-events:none;
+  font-family:var(--px);font-size:9px;font-weight:900;color:#ffffff8c;letter-spacing:.08em;
+}
+
+.slot{
+  position:absolute;transform:translate(-50%,-50%);width:104px;
+  text-align:center;z-index:2;
+  appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;margin:0;
+  color:inherit;font:inherit;cursor:default;
+}
+.slot.done{cursor:pointer}
+.slot.done:hover .pitch-figure,.slot.done:focus-visible .pitch-figure{transform:scale(1.1)}
+.slot:focus{outline:none}
+.slot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.slot.active{z-index:5}
+.pitch-figure{
+  position:relative;width:var(--fig);height:calc(var(--fig) * 1.04);margin:auto;
+  filter:drop-shadow(0 3px 0 #042514);
+  transition:transform .15s;
+}
+.slot:not(.done):not(.active) .pitch-figure{opacity:.55}
+.slot.active .pitch-figure{
+  filter:drop-shadow(0 0 7px #ffd83d) drop-shadow(0 3px 0 #042514);
+  transform:scale(1.12);
+}
+.pitch-figure .avatar-host,.pitch-figure svg{width:100%;height:100%;display:block}
+.pos-pill{
+  position:absolute;left:-6px;top:0;
+  background:#06112ff0;border:1px solid #ffffffaa;border-radius:2px;
+  padding:1px 3px;font-family:var(--px);font-size:7.5px;font-weight:900;color:#fff;
+  letter-spacing:.02em;pointer-events:none;
+}
+.slot.active .pos-pill{border-color:var(--gold);color:var(--gold)}
+.mult-tag{
+  position:absolute;right:-6px;top:0;background:var(--gold);color:#1d1400;
+  border:1.5px solid #06112f;border-radius:2px;
+  font-family:var(--px);font-size:8px;font-weight:900;padding:0 3px;
+}
+.slot-name{
+  margin-top:2px;display:inline-block;max-width:100%;padding:2px 5px;
+  background:#05122ef2;border:1px solid #ffffff55;border-radius:3px;
+  font-family:var(--px);font-size:9px;font-weight:900;text-transform:uppercase;
+  line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;
+}
+.slot.swap-highlight .slot-name{border-color:var(--cyan);color:var(--cyan);background:#041c38}
+.slot-value{
+  margin-top:1px;font-family:var(--px);font-size:12.5px;font-weight:900;
+  color:var(--gold);text-shadow:2px 2px 0 #042212,-1px -1px 0 #042212;
+}
+.slot-name:empty,.slot-value:empty{display:none}
+
+/* MODALES */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:60;background:#020611eb;
+  align-items:center;justify-content:center;padding:14px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  width:min(500px,100%);max-height:92vh;overflow-y:auto;
+  background:#0a2258;border:4px solid #55b8ff;
+  box-shadow:0 0 0 3px #04102b,8px 8px 0 #020819;padding:16px 18px;
+}
+.modal .tag{font-family:var(--px);font-size:10px;font-weight:900;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+.modal h3{margin:4px 0 8px;font-family:var(--px);font-size:clamp(19px,4vw,24px);font-weight:900;color:var(--gold);text-transform:uppercase}
+.modal p{font-size:14.5px;line-height:1.45;color:#e1e9ff;margin:0 0 10px}
+.modal .example{
+  padding:9px 11px;background:#07112f;border:2px solid #244b93;
+  font-family:var(--px);font-size:10.5px;line-height:1.55;color:#d9e4ff;
+}
+.steps-grid{display:grid;gap:6px;margin:10px 0}
+.step-item{
+  display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;
+  padding:7px 10px;background:#071336;border:2px solid #20468f;
+}
+.step-num{
+  width:28px;height:28px;background:var(--red);border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--px);font-size:13px;font-weight:900;color:#fff;
+}
+.step-txt{font-size:13.5px;line-height:1.35;color:#e6eeff}
+.step-txt b{color:var(--gold);font-family:var(--px);font-size:11.5px}
+.modal-note{font-size:12.5px!important;color:var(--muted)!important}
+.modal-reason{
+  padding-left:8px;border-left:3px solid var(--gold);
+  font-family:var(--px);font-size:11.5px!important;font-weight:900;color:var(--gold)!important;text-transform:uppercase;
+}
+.modal select{
+  width:100%;margin-top:4px;padding:10px;background:#07112f;
+  color:#fff;border:2px solid #3f72c5;font-weight:700;
+}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal-actions button{
+  flex:1;padding:11px 14px;border:3px solid #fff;background:var(--gold);
+  color:#1d1400;font-family:var(--px);font-size:11px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 #5e3b00;
+}
+.modal-actions button:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.modal-actions .ghost{background:#07112f;color:#fff;border-color:#3d6bb5;box-shadow:none}
+
+/* PANTALLA FINAL */
+.end{
+  display:none;padding:12px 14px 12px;background:linear-gradient(180deg,#0a2b68,#071b47);
+  text-align:center;border-top:3px solid #173e85;
+}
+.end.show{display:block}
+.end-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.end .icon{font-size:32px;line-height:1}
+.end .big{
+  font-family:var(--px);font-size:clamp(24px,4.5vw,38px);font-weight:900;
+  color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 #02102b;
+}
+.end.win .big{color:var(--gold)}
+.end .rank{
+  display:inline-block;padding:4px 9px;background:#07112f;
+  border:2px solid #fff;font-family:var(--px);font-size:10px;font-weight:900;text-transform:uppercase;color:var(--cyan);
+}
+.end-summary{max-width:680px;margin:6px auto 0;font-family:var(--px);font-size:11px;font-weight:900;line-height:1.4;color:#e2e9fb;text-transform:uppercase}
+.end .result-num{color:var(--gold)}
+.end-actions{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.end-actions button{
+  padding:10px 14px;border:3px solid #fff;background:var(--gold);color:#1d1400;
+  font-family:var(--px);font-size:11px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 #020819;text-transform:uppercase;
+}
+.end-actions button:hover{filter:brightness(1.08)}
+.end-actions .retry{background:var(--red);color:#fff}
+.end-actions .secondary{background:#0b265c;color:#fff;border-color:#56b8ff}
+
+.coach-box{
+  max-width:740px;margin:10px auto 0;padding:10px 12px;
+  background:#06122f;border:2px solid #2b59b0;text-align:left;
+  box-shadow:4px 4px 0 #020819;
+}
+.coach-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-family:var(--px);font-size:11px;font-weight:900;color:var(--cyan);
+  text-transform:uppercase;border-bottom:1px solid #1b3d7d;padding-bottom:5px;margin-bottom:7px;
+}
+.coach-badge{
+  padding:2px 7px;background:#0d2c6c;border:1px solid var(--gold);
+  color:var(--gold);font-size:9.5px;
+}
+.hint-list{display:grid;gap:5px}
+.hint-item{
+  padding:6px 9px;background:#091c47;border-left:3px solid var(--gold);
+  font-size:13px;line-height:1.35;color:#e8f0ff;
+}
+.hint-item b{color:var(--gold);font-family:var(--px);font-size:11.5px}
+.hint-item .pos-tag{
+  display:inline-block;padding:1px 5px;margin-right:5px;
+  background:var(--red);color:#fff;font-family:var(--px);font-size:9.5px;font-weight:900;
+}
+.hint-item.joker-tip{border-left-color:var(--green);background:#072438}
+.reveal-all-btn{
+  margin-top:7px;padding:6px 10px;background:#0c275e;color:var(--cyan);
+  border:1px solid var(--cyan);font-family:var(--px);font-size:9.5px;font-weight:900;
+  cursor:pointer;text-transform:uppercase;
+}
+.reveal-all-btn:hover{background:var(--cyan);color:#04102b}
+.full-route-list{display:none;margin-top:7px;gap:5px}
+.full-route-list.show{display:grid}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + var(--safe-bottom));z-index:80;transform:translate(-50%,90px);
+  opacity:0;padding:9px 13px;background:#07112f;border:3px solid var(--gold);
+  font-family:var(--px);font-size:11px;font-weight:900;transition:.2s;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .toast{transition:none}
+}
+
+/* MÓVIL */
+@media(max-width:720px){
+  .page{padding:0 0 var(--safe-bottom)}
+  .machine{border-left:0;border-right:0;border-top:0;box-shadow:none}
+  .hero{padding:8px 8px 6px;gap:6px}
+  .brand{gap:6px}
+  .num{font-size:26px;text-shadow:2px 0 #8f4a00,-2px 0 #8f4a00,0 2px #8f4a00,0 -2px #8f4a00,4px 4px #031431}
+  .name{font-size:9.5px;padding:2px 5px;box-shadow:2px 2px 0 #020819}
+  .hero-right{gap:5px}
+  .hero .meta{display:flex}
+  .meta{height:28px;padding:0 6px;gap:4px}
+  .meta small{font-size:8px}
+  .meta b{font-size:16px}
+  .attempt-badge{height:28px;font-size:8.5px;padding:0 4px}
+  .icon-btn{width:30px;height:28px;padding:0;font-size:13px}
+  .btn-txt{display:none}
+  .att-long{display:none}
+  .att-short{display:inline}
+}
+@media(max-width:400px){
+  /* Cabecera estrecha: cabe nombre + META + INT + 🎲 + ? sin cortar el nombre */
+  .hero{gap:4px;padding:8px 6px 6px}
+  .brand{gap:4px}
+  .num{font-size:24px}
+  .name{font-size:9px;padding:2px 4px}
+  .hero-right{gap:3px}
+  .meta{padding:0 4px;gap:3px}
+  .meta b{font-size:15px}
+  .attempt-badge{padding:0 3px;gap:3px}
+  .icon-btn{width:27px}
+  /* Modal de reglas entero en 360×640 sin scroll interno */
+  .modal-bg{padding:8px}
+  .modal{max-height:96vh;padding:12px 14px}
+  .steps-grid{margin:8px 0}
+  .step-item{padding:5px 8px}
+  /* Cartas de ~110px: nombres largos (Pierre-Emerick Aubameyang) en 2 líneas */
+  .card-info{padding:4px 4px 5px}
+  .pname{font-size:10.5px}
+}
+@media(max-width:370px){
+  .pname{font-size:9.5px;letter-spacing:-.02em}
+}
+@media(max-width:720px){
+
+  .statusbar{grid-template-columns:repeat(3,1fr)}
+  .status-cell.meta-cell{display:none}
+  .status-cell{padding:5px 4px;gap:5px}
+  .status-cell .k{font-size:8px}
+  .status-cell .v{font-size:15px}
+
+  .choice-zone{padding:6px 8px 8px}
+  .round-strip{height:24px;margin-bottom:6px;gap:6px}
+  .round-dots,.board-tag{display:none}
+  #roundBadge{font-size:10.5px;padding:1px 5px}
+  .round-strip .position{font-size:11.5px}
+  .choice-title{font-size:9.5px;letter-spacing:.03em}
+
+  .cards{gap:6px}
+  .card{height:108px;flex-direction:column}
+  .card:hover{transform:none}
+  .card-art{width:auto;height:48px;border-right:0;border-bottom:2px solid #173f86}
+  .avatar-wrap{width:44px;height:46px}
+  .card-id{font-size:9px;left:4px;top:2px}
+  .card-info{padding:4px 6px 5px;gap:2px;justify-content:space-between}
+  .pname{font-size:11px;line-height:1.1}
+  .card .value{font-size:15px}
+  .peek-btn{font-size:8.5px;padding:2px 5px;bottom:3px}
+
+  .action-bar{margin-top:8px;gap:8px}
+  .jk-head{font-size:8.5px}
+  .jokerbox{height:38px;padding:0 11px}
+  .jk-lbl{display:none}
+  .next{height:38px;padding:0 14px;font-size:11.5px}
+
+  .pitch-zone{padding:6px 6px 8px}
+  .slot{width:84px}
+  .pos-pill{font-size:6.5px;padding:0 2px;left:-4px}
+  .slot-name{font-size:7.5px;padding:1px 3px}
+  .slot-value{font-size:10.5px}
+  .end{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="machine">
+  <!-- CABECERA -->
+  <header class="hero">
+    <div class="sky"></div>
+    <div class="brand">
+      <div class="num">1899</div>
+      <div class="name">EL XI DEL BARÇA</div>
+    </div>
+    <div class="hero-right">
+      <div class="meta" title="Suma exacta de partidos oficiales"><small>META</small><b>1.899</b></div>
+      <div class="attempt-badge" id="attemptBadge" title="Intento actual con este tablero"><span class="att-long">Intento</span><span class="att-short" aria-hidden="true">INT</span> <span id="attempt">1</span></div>
+      <button type="button" class="icon-btn gold" id="newBoardBtn" title="Nuevo sorteo: otros jugadores" aria-label="Nuevo sorteo"><span aria-hidden="true">🎲</span><span class="btn-txt">Nuevo sorteo</span></button>
+      <button type="button" class="icon-btn" id="topHelpBtn" title="Reglas" aria-label="Reglas"><span aria-hidden="true">?</span><span class="btn-txt">Reglas</span></button>
+    </div>
+  </header>
+
+  <!-- MARCADOR -->
+  <div class="hud-sticky">
+    <section class="statusbar" aria-label="Marcador">
+      <div class="status-cell meta-cell" title="Suma exacta de partidos oficiales"><div class="k">Meta</div><div class="v">1.899</div></div>
+      <div class="status-cell"><div class="k">Llevas</div><div class="v gold" id="sum">0</div></div>
+      <div class="status-cell" id="gapMetric"><div class="k" id="gapLabel">Te faltan</div><div class="v" id="gap">1.899</div></div>
+      <div class="status-cell" title="Media necesaria por jugador restante"><div class="k k2">Media<br>jugador</div><div class="v cyan" id="avgNeeded">~173</div></div>
+    </section>
+  </div>
+
+  <!-- RONDA, CARTAS Y ACCIONES -->
+  <section class="choice-zone" id="playPanel">
+    <div class="round-strip" id="choiceHeader">
+      <div id="roundBadge">1/11</div>
+      <div class="position" id="positionTitle">PORTERO (POR)</div>
+      <div class="round-dots" id="roundDots" aria-hidden="true"></div>
+      <span class="board-tag" id="boardTag">SORTEO</span>
+      <div class="choice-title" id="choiceTitle">ELIGE 1 DE 3</div>
+      <button type="button" class="cancel-peek" id="cancelPeekBtn" aria-label="Cancelar comodín">✕</button>
+    </div>
+
+    <div class="cards" id="cards" role="group" aria-label="Opciones de la ronda"></div>
+
+    <div class="action-bar">
+      <div class="jk-head" aria-hidden="true">Comodines</div>
+      <button class="jokerbox" id="peekJoker" type="button" title="Comodín: ver la cifra de 1 carta antes de fichar" aria-label="Comodín ver partidos, 1 uso"><span class="jk-ico" aria-hidden="true">👁</span><span class="jk-lbl">Ver cifra</span><span class="badge1" aria-hidden="true">1</span></button>
+      <button class="jokerbox" id="multJoker" type="button" title="Comodín: doblar o dividir a un fichado (también tocándolo en el campo)" aria-label="Comodín doblar o dividir, 1 uso"><span class="jk-ico" aria-hidden="true">×2·÷2</span><span class="jk-lbl">Modificar</span><span class="badge1" aria-hidden="true">1</span></button>
+      <div class="sr-only" id="revealBanner" aria-live="polite"></div>
+      <button type="button" class="btn next" id="nextBtn" disabled>SIGUIENTE →</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA FINAL -->
+  <section class="end" id="endPanel"></section>
+
+  <!-- CAMPO 4-3-3 -->
+  <section class="pitch-zone" aria-label="Tu XI">
+    <div class="pitch" id="pitch">
+      <div class="area-left"></div>
+      <div class="goal-left"></div>
+      <div class="circle"></div>
+      <div class="area-right"></div>
+      <div class="goal-right"></div>
+      <div class="pitch-mark" aria-hidden="true">4-3-3</div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- REGLAS -->
+<div class="modal-bg show" id="infoModal" role="presentation" aria-hidden="false">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" tabindex="-1">
+    <div class="tag">Cómo jugar</div>
+    <h3 id="infoModalTitle">El reto de los 1.899</h3>
+    <p>Ficha un <b>XI histórico del Barça (4-3-3)</b> cuyos partidos oficiales sumen <b>exactamente 1.899</b>, el año de fundación del club.</p>
+    <div class="steps-grid">
+      <div class="step-item"><div class="step-num">1</div><div class="step-txt"><b>ELIGE A CIEGAS</b> · 1 de 3 jugadores por puesto. Su cifra se revela al ficharlo.</div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-txt"><b>EQUILIBRA</b> · Compensa leyendas como Xavi (780) con fichajes fugaces como Agüero (5).</div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-txt"><b>COMODINES</b> · 👁 ve la cifra de 1 carta. ×2·÷2 modifica a un fichado (o tócalo en el campo). Un uso cada uno.</div></div>
+    </div>
+    <div class="example">🏆 <b>LEGENDARIO</b>: clávalo al primer intento y sin comodines. Si fallas, puedes reintentar el mismo tablero; el contador de intentos sube.</div>
+    <p class="modal-note">🎲 sortea otro tablero: todos tienen solución exacta. <span id="poolCount">350</span> jugadores en la base.</p>
+    <div class="modal-actions">
+      <button type="button" id="closeInfo">EMPEZAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- NUEVO SORTEO (confirmación del dado) -->
+<div class="modal-bg" id="newBoardModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newBoardModalTitle" tabindex="-1">
+    <div class="tag">Nueva partida</div>
+    <h3 id="newBoardModalTitle">🎲 Nuevo sorteo</h3>
+    <p>Se sortean 11 rondas con <b>otros jugadores</b>. Todos los tableros tienen al menos una solución exacta.</p>
+    <p class="modal-note" id="newBoardWarn">Perderás la partida en curso y el intento vuelve a 1.</p>
+    <div class="modal-actions">
+      <button type="button" id="confirmNewBoard">SORTEAR</button>
+      <button type="button" class="ghost" id="closeNewBoard">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMODÍN 1 -->
+<div class="modal-bg" id="peekModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="peekModalTitle" tabindex="-1">
+    <div class="tag">Comodín · 1 uso por intento</div>
+    <h3 id="peekModalTitle">👁 Ver cifra</h3>
+    <p>Al activarlo, toca una de las 3 cartas de esta ronda para ver sus partidos <b>antes de fichar</b>. Después puedes fichar esa carta u otra.</p>
+    <p class="modal-note">Usar un comodín impide el rango Legendario.</p>
+    <p class="modal-reason" id="peekReason" hidden></p>
+    <div class="modal-actions">
+      <button type="button" id="activatePeek">ACTIVAR</button>
+      <button type="button" class="ghost" id="closePeek">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMODÍN 2 -->
+<div class="modal-bg" id="multModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="multModalTitle" tabindex="-1">
+    <div class="tag">Comodín · 1 uso por intento</div>
+    <h3 id="multModalTitle">×2 · ÷2</h3>
+    <p>Elige un jugador <b>ya fichado</b> y dobla su cifra (×2) o divídela entre 2 (÷2, solo si es par). El cambio cuenta en tu suma.</p>
+    <p class="modal-note">Usar un comodín impide el rango Legendario.</p>
+    <p class="modal-reason" id="multReason" hidden></p>
+    <div id="multControls">
+      <label class="sr-only" for="multSelect">Jugador fichado</label>
+      <select id="multSelect"></select>
+      <div class="example" id="multPreview" style="margin-top:10px"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="doubleBtn">×2</button>
+      <button type="button" id="halfBtn">÷2</button>
+      <button type="button" class="ghost" id="closeModal">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+const TARGET = 1899;
+
+/* =========================================================================
+   BASE DE DATOS AUDITADA FC BARCELONA PLAYERS (Clasificada por posición 4-3-3)
+   Cifras oficiales verificadas del Maestro Unificado (1 a 780 partidos)
+   ========================================================================= */
+const POSITION_SLOTS = [
+  { pos: "POR", label: "Portero", poolKey: "POR" },
+  { pos: "LD",  label: "Lateral derecho", poolKey: "LD" },
+  { pos: "DFC", label: "Central derecho", poolKey: "DFC" },
+  { pos: "DFC", label: "Central izquierdo", poolKey: "DFC" },
+  { pos: "LI",  label: "Lateral izquierdo", poolKey: "LI" },
+  { pos: "MCD", label: "Pivote", poolKey: "MCD" },
+  { pos: "MC",  label: "Interior", poolKey: "MC" },
+  { pos: "MCO", label: "Mediapunta / interior ofensivo", poolKey: "MCO" },
+  { pos: "ED",  label: "Extremo derecho", poolKey: "ED" },
+  { pos: "DC",  label: "Delantero centro", poolKey: "DC" },
+  { pos: "EI",  label: "Extremo izquierdo", poolKey: "EI" }
+];
+
+const MASTER_POOLS = {
+  POR: [
+    {name:"Víctor Valdés",apps:540,style:"buzz",kit:"gk-black"},
+    {name:"Marc-André ter Stegen",apps:423,hair:"#b88b4a",style:"parted",kit:"gk-green"},
+    {name:"Andoni Zubizarreta",apps:410,style:"short",kit:"gk-green"},
+    {name:"Antoni Ramallets",apps:388,style:"parted",kit:"gk-black"},
+    {name:"Salvador Sadurní",apps:334,style:"parted",kit:"gk-yellow"},
+    {name:"Pello Artola",apps:249,style:"curly",kit:"gk-green"},
+    {name:"Juan José Nogués",apps:202,style:"parted",kit:"gk-orange"},
+    {name:"Juan Zambudio Velasco",apps:199,style:"parted",kit:"gk-yellow"},
+    {name:"Javier Urruti",apps:183,hair:"#3a2416",style:"curly",kit:"gk-yellow"},
+    {name:"Miguel Reina",apps:161,style:"short",kit:"gk-green"},
+    {name:"Emil Walter",apps:148,hair:"#a97b42",style:"parted",kit:"gk-orange"},
+    {name:"Ruud Hesp",apps:146,hair:"#c79a52",style:"parted",kit:"gk-orange"},
+    {name:"Carles Busquets",apps:126,style:"curly",kit:"gk-green"},
+    {name:"Pere Valentí Mora",apps:99,style:"mustache",kit:"gk-yellow"},
+    {name:"José Manuel Pesudo",apps:94,style:"parted",kit:"gk-green"},
+    {name:"José Manuel Pinto",apps:91,skin:"#d9a37c",style:"long",kit:"gk-yellow"},
+    {name:"Claudio Bravo",apps:75,skin:"#dca67e",style:"short",kit:"gk-yellow"},
+    {name:"Roberto Bonano",apps:75,style:"parted",kit:"gk-orange"},
+    {name:"Vítor Baía",apps:55,style:"wavy",kit:"gk-green"},
+    {name:"Joan García",apps:45,hair:"#6b4426",style:"wavy",kit:"gk-green"},
+    {name:"Wojciech Szczesny",apps:39,hair:"#8f6339",style:"parted",kit:"gk-black"},
+    {name:"Francesc Arnau",apps:36,style:"short",kit:"gk-orange"},
+    {name:"Jasper Cillessen",apps:34,hair:"#b88948",style:"parted",kit:"gk-yellow"},
+    {name:"Albert Jorquera",apps:31,style:"short",kit:"gk-green"},
+    {name:"Jesús Mariano Angoy",apps:18,style:"short",kit:"gk-orange"},
+    {name:"Julen Lopetegui",apps:13,style:"wavy",kit:"gk-green"},
+    {name:"Rüştü Reçber",apps:9,style:"long",kit:"gk-yellow"},
+    {name:"Jordi Masip",apps:7,style:"buzz",kit:"gk-green"},
+    {name:"Oier Olazábal",apps:6,style:"short",kit:"gk-orange"},
+    {name:"Robert Enke",apps:4,hair:"#69482a",style:"short",kit:"gk-black"},
+    {name:"Jaume Huguet",apps:2,style:"parted",kit:"gk-green"}
+  ],
+  LD: [
+    {name:"Dani Alves",apps:409,skin:"#b97d54",style:"buzz"},
+    {name:"Joaquim Rifé",apps:402,style:"parted"},
+    {name:"Sergi Roberto",apps:373,hair:"#593b22",style:"wavy"},
+    {name:"Eladio Silvestre",apps:326,style:"short"},
+    {name:"Ferran Olivella",apps:320,style:"parted"},
+    {name:"Albert Ferrer",apps:301,hair:"#4a301d",style:"curly"},
+    {name:"Michael Reiziger",apps:262,skin:"#6e4228",style:"buzz"},
+    {name:"Jules Koundé",apps:185,skin:"#683d24",style:"curly"},
+    {name:"Oleguer Presas",apps:184,style:"wavy"},
+    {name:"Ramón Zabalo",apps:182,style:"parted"},
+    {name:"Julio César Benítez",apps:179,skin:"#d9a37c",style:"short"},
+    {name:"Josep Moratalla",apps:170,style:"mustache"},
+    {name:"Patrici Arnau",apps:162,style:"parted"},
+    {name:"Pepito Ramos",apps:158,style:"wavy"},
+    {name:"Nélson Semedo",apps:124,skin:"#6e4228",style:"buzz"},
+    {name:"Juliano Belletti",apps:108,skin:"#c98d63",style:"short"},
+    {name:"Sergiño Dest",apps:72,skin:"#b97d54",style:"curly"},
+    {name:"Martín Montoya",apps:70,style:"buzz"},
+    {name:"Óscar Mingueza",apps:66,hair:"#6b4426",style:"long"},
+    {name:"Aleix Vidal",apps:52,style:"buzz"},
+    {name:"Cristóbal Parralo",apps:43,style:"short"},
+    {name:"Héctor Fort",apps:29,style:"wavy"},
+    {name:"Sergi López",apps:21,style:"short"},
+    {name:"Óscar López",apps:16,style:"short"},
+    {name:"Xavi Espart",apps:13,style:"short"},
+    {name:"Douglas Pereira",apps:8,skin:"#b97d54",style:"short"},
+    {name:"Héctor Bellerín",apps:7,style:"mustache"},
+    {name:"Jordi Ferrón",apps:1,style:"short"}
+  ],
+  DFC: [
+    {name:"Gerard Piqué",apps:618,hair:"#5e3f24",style:"parted"},
+    {name:"Carles Puyol",apps:593,hair:"#4a2f1b",style:"long"},
+    {name:"Migueli",apps:549,style:"mustache"},
+    {name:"José Ramón Alexanko",apps:402,style:"mustache"},
+    {name:"Antoni Torres",apps:363,style:"parted"},
+    {name:"Javier Mascherano",apps:334,style:"buzz"},
+    {name:"Gallego",apps:333,style:"short"},
+    {name:"Ronald Koeman",apps:267,hair:"#d6a654",style:"short"},
+    {name:"Abelardo Fernández",apps:260,style:"buzz"},
+    {name:"Antonio Olmo",apps:259,style:"mustache"},
+    {name:"Toño de la Cruz",apps:247,style:"wavy"},
+    {name:"Rafa Márquez",apps:245,skin:"#dca67e",style:"long"},
+    {name:"Quique Costas",apps:234,style:"parted"},
+    {name:"Frank de Boer",apps:214,hair:"#9e723b",style:"short"},
+    {name:"Ronald Araújo",apps:214,skin:"#9e6640",style:"buzz"},
+    {name:"Enric Gensana",apps:199,style:"parted"},
+    {name:"Gustau Biosca",apps:177,style:"parted"},
+    {name:"Eric García",apps:163,hair:"#543820",style:"wavy"},
+    {name:"Clément Lenglet",apps:160,hair:"#4f341d",style:"parted"},
+    {name:"Ricardo Serna",apps:148,style:"short"},
+    {name:"Samuel Umtiti",apps:134,skin:"#6e4228",style:"buzz"},
+    {name:"Jaume Elías",apps:133,style:"parted"},
+    {name:"Jesús Garay",apps:126,style:"parted"},
+    {name:"Pau Cubarsí",apps:125,hair:"#593b22",style:"short"},
+    {name:"Marc Bartra",apps:105,hair:"#4d321c",style:"wavy"},
+    {name:"Joaquim Brugué",apps:102,style:"parted"},
+    {name:"Gheorghe Popescu",apps:95,style:"parted"},
+    {name:"Jérémy Mathieu",apps:92,hair:"#a86434",style:"short"},
+    {name:"Nando",apps:87,style:"wavy"},
+    {name:"Fernando Couto",apps:63,style:"long"},
+    {name:"Thomas Vermaelen",apps:53,hair:"#7a522d",style:"short"},
+    {name:"Philippe Christanval",apps:47,skin:"#8a5636",style:"buzz"},
+    {name:"Canito",apps:38,style:"curly"},
+    {name:"Frédéric Déhu",apps:24,style:"buzz"},
+    {name:"Andreu Fontàs",apps:18,hair:"#694627",style:"short"},
+    {name:"Dmytro Chygrynskiy",apps:14,hair:"#5a3b22",style:"long"},
+    {name:"Pablo Alfaro",apps:12,style:"short"},
+    {name:"Yerry Mina",apps:7,skin:"#5c351e",style:"buzz"},
+    {name:"Jean-Clair Todibo",apps:6,skin:"#683d24",style:"buzz"},
+    {name:"Jeison Murillo",apps:5,skin:"#b97d54",style:"short"},
+    {name:"Sergi Domínguez",apps:5,style:"short"},
+    {name:"Chumi",apps:4,style:"short"},
+    {name:"Marc Muniesa",apps:4,hair:"#664428",style:"wavy"},
+    {name:"Jorge Cuenca",apps:2,hair:"#754f2e",style:"short"},
+    {name:"Chadi Riad",apps:1,skin:"#d9a37c",style:"curly"},
+    {name:"Mika Mármol",apps:1,style:"short"}
+  ],
+  LI: [
+    {name:"Jordi Alba",apps:459,style:"short"},
+    {name:"Joan Segarra",apps:405,style:"parted"},
+    {name:"Sergi Barjuan",apps:382,style:"curly"},
+    {name:"Sígfrid Gràcia",apps:316,style:"parted"},
+    {name:"Manolo Martínez Toral",apps:219,style:"mustache"},
+    {name:"Éric Abidal",apps:194,skin:"#683d24",style:"buzz"},
+    {name:"Adriano Correia",apps:192,skin:"#b97d54",style:"buzz"},
+    {name:"Francesc Calvet",apps:185,style:"parted"},
+    {name:"Alejandro Balde",apps:166,skin:"#6e4228",style:"buzz"},
+    {name:"Rafael Zuviría",apps:164,style:"mustache"},
+    {name:"Giovanni van Bronckhorst",apps:155,skin:"#d69e75",style:"wavy"},
+    {name:"Sylvinho",apps:128,skin:"#c98d63",style:"short"},
+    {name:"Miquel Soler",apps:116,style:"wavy"},
+    {name:"Maxwell",apps:90,skin:"#d8a27b",style:"wavy"},
+    {name:"Lucas Digne",apps:47,hair:"#8c5d34",style:"parted"},
+    {name:"Marcos Alonso",apps:46,hair:"#5c3d22",style:"wavy"},
+    {name:"Júnior Firpo",apps:41,skin:"#9c633e",style:"buzz"},
+    {name:"Salvador García “Salva”",apps:40,style:"short"},
+    {name:"Fernando Navarro",apps:38,style:"short"},
+    {name:"Francesco Coco",apps:34,style:"long"},
+    {name:"Juan Pablo Sorín",apps:15,style:"long"},
+    {name:"Juan Miranda",apps:6,style:"short"},
+    {name:"Jofre Torrents",apps:4,style:"short"},
+    {name:"Carlos González Peña",apps:2,style:"short"},
+    {name:"Marc Cucurella",apps:1,style:"long"}
+  ],
+  MCD: [
+    {name:"Sergio Busquets",apps:727,style:"short"},
+    {name:"Pep Guardiola",apps:384,style:"short"},
+    {name:"Tente Sánchez",apps:355,style:"curly"},
+    {name:"Phillip Cocu",apps:297,hair:"#9c6f38",style:"wavy"},
+    {name:"Josep Raich",apps:190,style:"parted"},
+    {name:"Seydou Keita",apps:189,skin:"#613820",style:"buzz"},
+    {name:"Johan Neeskens",apps:183,hair:"#b88846",style:"long"},
+    {name:"Urbano Ortega",apps:182,style:"mustache"},
+    {name:"Ramon Torralba",apps:164,style:"parted"},
+    {name:"Thiago Motta",apps:158,style:"short"},
+    {name:"Agustí Sancho",apps:143,style:"parted"},
+    {name:"Cristòfol Martí",apps:143,style:"parted"},
+    {name:"Gerard López",apps:140,style:"wavy"},
+    {name:"Yaya Touré",apps:118,skin:"#5c341d",style:"buzz"},
+    {name:"Albert Celades",apps:106,hair:"#5e3e22",style:"short"},
+    {name:"Chus Landáburu",apps:81,style:"wavy"},
+    {name:"Luis Milla",apps:79,style:"wavy"},
+    {name:"Ángel Pedraza",apps:76,style:"curly"},
+    {name:"Marc Casadó",apps:72,hair:"#5a3c22",style:"short"},
+    {name:"Fábio Rochemback",apps:71,style:"short"},
+    {name:"Alex Song",apps:66,skin:"#683d24",style:"curly"},
+    {name:"Oriol Romeu",apps:41,style:"buzz"},
+    {name:"Emmanuel Petit",apps:38,hair:"#c99c50",style:"long"},
+    {name:"Mark van Bommel",apps:38,hair:"#6e4b2a",style:"short"},
+    {name:"Nico González",apps:37,hair:"#5e3e22",style:"wavy"},
+    {name:"Miralem Pjanic",apps:30,hair:"#593c23",style:"short"},
+    {name:"Edgar Davids",apps:20,skin:"#683d24",style:"long",glasses:true},
+    {name:"Sergi Samper",apps:17,style:"wavy"},
+    {name:"Víctor Sánchez",apps:14,style:"short"},
+    {name:"Marc Crosas",apps:10,style:"long"},
+    {name:"Gerard Gumbau",apps:9,hair:"#694627",style:"short"},
+    {name:"Demetrio Albertini",apps:6,style:"short"},
+    {name:"Álvaro Sanz",apps:4,style:"short"},
+    {name:"Oriol Busquets",apps:3,style:"short"},
+    {name:"Matheus Fernandes",apps:1,skin:"#b97d54",style:"short"},
+    {name:"Monchu",apps:1,style:"buzz"}
+  ],
+  MC: [
+    {name:"Xavi Hernández",apps:780,style:"short"},
+    {name:"Andrés Iniesta",apps:680,skin:"#f6d4b8",style:"buzz"},
+    {name:"Guillermo Amor",apps:421,style:"wavy"},
+    {name:"Juan Manuel Asensi",apps:397,hair:"#6e4928",style:"wavy"},
+    {name:"Víctor Muñoz",apps:316,style:"curly"},
+    {name:"Ivan Rakitic",apps:310,hair:"#cca052",style:"wavy"},
+    {name:"Eusebio Sacristán",apps:296,hair:"#5c3b20",style:"curly"},
+    {name:"Frenkie de Jong",apps:292,hair:"#cca052",style:"parted"},
+    {name:"Martí Vergés",apps:285,style:"parted"},
+    {name:"Josep Maria Fusté",apps:279,style:"parted"},
+    {name:"Marcial Pina",apps:276,hair:"#6e4928",style:"wavy"},
+    {name:"Marià Gonzalvo III",apps:247,style:"parted"},
+    {name:"Pedri",apps:242,style:"short"},
+    {name:"Bernd Schuster",apps:241,hair:"#d6a856",style:"long"},
+    {name:"Juan Carlos Pérez",apps:209,style:"parted"},
+    {name:"Gabri García",apps:204,hair:"#54371f",style:"short"},
+    {name:"Robert Fernández",apps:195,style:"wavy"},
+    {name:"Pedro María Zabalza",apps:194,style:"parted"},
+    {name:"Andreu Bosch Pujol",apps:177,style:"parted"},
+    {name:"Deco",apps:164,skin:"#dca67e",style:"short"},
+    {name:"Gavi",apps:163,hair:"#593b22",style:"wavy"},
+    {name:"Ramón Calderé",apps:157,hair:"#7a522d",style:"curly"},
+    {name:"Cesc Fàbregas",apps:152,style:"wavy"},
+    {name:"Domènec Balmanya",apps:119,style:"parted"},
+    {name:"Roger Garcia Junyent",apps:114,style:"short"},
+    {name:"Arturo Vidal",apps:96,skin:"#c98d63",style:"buzz"},
+    {name:"Rafinha Alcântara",apps:95,skin:"#c98d63",style:"short"},
+    {name:"André Gomes",apps:80,style:"parted"},
+    {name:"Denís Suárez",apps:75,hair:"#664428",style:"parted"},
+    {name:"Arthur Melo",apps:72,style:"short"},
+    {name:"Riqui Puig",apps:58,style:"wavy"},
+    {name:"Ronald de Boer",apps:55,hair:"#9e723b",style:"short"},
+    {name:"Gaizka Mendieta",apps:50,hair:"#cca052",style:"wavy"},
+    {name:"Paulinho",apps:49,skin:"#c98d63",style:"short"},
+    {name:"Carles Aleñá",apps:47,hair:"#6b4426",style:"curly"},
+    {name:"Franck Kessié",apps:44,skin:"#613820",style:"buzz"},
+    {name:"Jonathan dos Santos",apps:31,skin:"#d9a37c",style:"short"},
+    {name:"Wilfrid Kaptoum",apps:5,skin:"#683d24",style:"buzz"}
+  ],
+  MCO: [
+    {name:"José Mari Bakero",apps:347,style:"short"},
+    {name:"Luis Enrique",apps:300,style:"short"},
+    {name:"László Kubala",apps:256,hair:"#b88746",style:"curly"},
+    {name:"Rivaldo",apps:235,skin:"#c98d63",style:"short"},
+    {name:"Josep Samitier",apps:232,style:"parted"},
+    {name:"Michael Laudrup",apps:229,hair:"#7d542d",style:"wavy"},
+    {name:"Johan Cruyff",apps:180,hair:"#7d542d",style:"long"},
+    {name:"Luis Suárez Miramontes",apps:176,style:"parted"},
+    {name:"Fermín López",apps:132,hair:"#5e3e22",style:"short"},
+    {name:"Iván de la Peña",apps:125,style:"buzz"},
+    {name:"Narcís Martí Filosia",apps:118,style:"parted"},
+    {name:"Giovanni",apps:109,skin:"#b97d54",style:"short"},
+    {name:"Philippe Coutinho",apps:106,skin:"#d8a27b",style:"curly"},
+    {name:"Òscar Garcia Junyent",apps:104,style:"short"},
+    {name:"Dani Olmo",apps:83,hair:"#bfa163",style:"parted"},
+    {name:"Richard Witschge",apps:62,hair:"#c99c50",style:"wavy"},
+    {name:"Jordi Cruyff",apps:60,hair:"#8c6035",style:"short"},
+    {name:"Diego Maradona",apps:58,skin:"#d69e75",style:"curly"},
+    {name:"Arda Turan",apps:56,style:"mustache"},
+    {name:"Gheorghe Hagi",apps:53,style:"short"},
+    {name:"Jorge Mendonça",apps:49,skin:"#8a5636",style:"short"},
+    {name:"Juan Román Riquelme",apps:42,skin:"#d9a37c",style:"short"},
+    {name:"Giovani dos Santos",apps:41,skin:"#c98d63",style:"long"},
+    {name:"Aleksandr Hleb",apps:36,hair:"#9c6f38",style:"wavy"},
+    {name:"Ibrahim Afellay",apps:35,style:"short"},
+    {name:"Jari Litmanen",apps:33,hair:"#5c3d22",style:"long"},
+    {name:"Robert Prosinecki",apps:27,hair:"#cca052",style:"wavy"},
+    {name:"Toni Velamazán",apps:18,style:"short"},
+    {name:"Romerito",apps:7,skin:"#c98d63",style:"curly"},
+    {name:"Dro Fernández",apps:5,style:"short"},
+    {name:"Álex Collado",apps:3,hair:"#694627",style:"wavy"},
+    {name:"Joan Verdú",apps:3,style:"short"}
+  ],
+  ED: [
+    {name:"Lionel Messi",apps:779,hair:"#3d2718",style:"wavy"},
+    {name:"Carles Rexach",apps:450,hair:"#8c6035",style:"wavy"},
+    {name:"Pedro Rodríguez",apps:321,style:"short"},
+    {name:"Estanislao Basora",apps:296,style:"parted"},
+    {name:"Luís Figo",apps:249,style:"parted"},
+    {name:"Vicenç Piera",apps:249,style:"parted"},
+    {name:"Justo Tejada",apps:194,style:"parted"},
+    {name:"Ousmane Dembélé",apps:186,skin:"#683d24",style:"buzz"},
+    {name:"Marcos Alonso Peña",apps:182,style:"curly"},
+    {name:"Jon Andoni Goikoetxea",apps:178,hair:"#6b4426",style:"wavy"},
+    {name:"Raphinha",apps:175,skin:"#b97d54",style:"curly"},
+    {name:"Peru Zaballa",apps:161,style:"parted"},
+    {name:"Lamine Yamal",apps:149,skin:"#8a5636",hair:"#2b1d14",style:"curly"},
+    {name:"Allan Simonsen",apps:129,hair:"#9e723b",style:"curly"},
+    {name:"Ludovic Giuly",apps:129,style:"short"},
+    {name:"Martí Vantolrà",apps:124,style:"parted"},
+    {name:"Paco Martínez",apps:76,style:"wavy"},
+    {name:"Simao Sabrosa",apps:71,style:"short"},
+    {name:"Geovanni",apps:45,skin:"#9c633e",style:"buzz"},
+    {name:"Dragan Ciric",apps:42,style:"long"},
+    {name:"Francisco Trincão",apps:42,style:"parted"},
+    {name:"Jeffren Suárez",apps:39,skin:"#b97d54",style:"short"},
+    {name:"Ricardo Quaresma",apps:28,skin:"#d8a27b",style:"wavy"},
+    {name:"Roony Bardghji",apps:28,style:"wavy"},
+    {name:"Gerard Deulofeu",apps:26,hair:"#8c6035",style:"short"},
+    {name:"Adama Traoré",apps:25,skin:"#683d24",style:"curly"},
+    {name:"Malcom",apps:25,skin:"#8a5636",style:"buzz"},
+    {name:"Carles Pérez",apps:14,hair:"#7a522d",style:"short"},
+    {name:"Yusuf Demir",apps:9,style:"wavy"},
+    {name:"Ilias Akhomach",apps:3,style:"curly"}
+  ],
+  DC: [
+    {name:"César Rodríguez",apps:355,style:"parted"},
+    {name:"Luis Suárez",apps:284,skin:"#e5b58f",style:"short"},
+    {name:"Patrick Kluivert",apps:262,skin:"#6e4228",style:"buzz"},
+    {name:"Josep Escolà",apps:235,style:"parted"},
+    {name:"Julio Salinas",apps:219,style:"wavy"},
+    {name:"José Antonio Zaldúa",apps:217,style:"parted"},
+    {name:"Samuel Eto'o",apps:202,skin:"#5c341d",style:"buzz"},
+    {name:"Robert Lewandowski",apps:189,hair:"#3b281a",style:"parted"},
+    {name:"Javier Saviola",apps:178,style:"wavy"},
+    {name:"Bojan Krkic",apps:164,hair:"#6e4928",style:"wavy"},
+    {name:"Eulogio Martínez",apps:162,skin:"#d69e75",style:"short"},
+    {name:"Evaristo de Macedo",apps:151,skin:"#9c633e",style:"short"},
+    {name:"Mariano Martín",apps:147,style:"parted"},
+    {name:"Quini",apps:141,style:"short"},
+    {name:"Paulino Alcántara",apps:140,skin:"#dfa882",style:"parted"},
+    {name:"Gary Lineker",apps:138,style:"short"},
+    {name:"Manolo Clares",apps:127,style:"wavy"},
+    {name:"Sándor Kocsis",apps:126,hair:"#6b4426",style:"parted"},
+    {name:"David Villa",apps:120,style:"mustache"},
+    {name:"Cayetano Ré",apps:114,skin:"#dfa882",style:"short"},
+    {name:"Eidur Gudjohnsen",apps:114,hair:"#cca052",style:"wavy"},
+    {name:"Antoine Griezmann",apps:102,hair:"#7a522d",style:"long"},
+    {name:"Paco Clos",apps:93,style:"mustache"},
+    {name:"Dani García",apps:89,style:"short"},
+    {name:"Juan Antonio Pizzi",apps:73,style:"long"},
+    {name:"Sonny Anderson",apps:71,skin:"#9c633e",style:"buzz"},
+    {name:"Hugo Sotil",apps:70,skin:"#b97d54",style:"curly"},
+    {name:"Romário",apps:66,skin:"#b97d54",style:"short"},
+    {name:"Henrik Larsson",apps:62,skin:"#c98d63",style:"buzz"},
+    {name:"Munir El Haddadi",apps:59,style:"short"},
+    {name:"Martin Braithwaite",apps:58,skin:"#8a5636",style:"buzz"},
+    {name:"Paco Alcácer",apps:52,style:"short"},
+    {name:"Ronaldo Nazário",apps:49,skin:"#c98d63",style:"buzz"},
+    {name:"Zlatan Ibrahimovic",apps:46,style:"long"},
+    {name:"Memphis Depay",apps:42,skin:"#8a5636",style:"buzz"},
+    {name:"Sandro Ramírez",apps:34,style:"buzz"},
+    {name:"Luuk de Jong",apps:29,hair:"#a87b3e",style:"short"},
+    {name:"Pau Víctor",apps:25,style:"short"},
+    {name:"Pierre-Emerick Aubameyang",apps:24,skin:"#6e4228",style:"curly"},
+    {name:"Maxi López",apps:20,hair:"#d6a856",style:"long"},
+    {name:"Vitor Roque",apps:16,skin:"#b97d54",style:"short"},
+    {name:"Christophe Dugarry",apps:13,style:"long"},
+    {name:"Ferran Jutglà",apps:9,style:"short"},
+    {name:"Marc Guiu",apps:7,style:"short"},
+    {name:"Jean Marie Dongou",apps:6,skin:"#5c341d",style:"buzz"},
+    {name:"Kevin-Prince Boateng",apps:5,skin:"#9c633e",style:"buzz"},
+    {name:"Sergio Agüero",apps:5,skin:"#dca67e",style:"short"},
+    {name:"Abel Ruiz",apps:3,hair:"#6e4928",style:"short"},
+    {name:"José Emilio Guerra",apps:1,style:"short"}
+  ],
+  EI: [
+    {name:"Lobo Carrasco",apps:378,style:"curly"},
+    {name:"Txiki Begiristain",apps:313,hair:"#7a4f2b",style:"curly"},
+    {name:"Josep Seguer",apps:274,style:"short"},
+    {name:"Hristo Stòitxkov",apps:262,style:"wavy"},
+    {name:"Ramón Villaverde",apps:224,style:"parted"},
+    {name:"Ronaldinho",apps:210,skin:"#9c633e",style:"long"},
+    {name:"Ferran Torres",apps:206,hair:"#54371f",style:"short"},
+    {name:"Chus Pereda",apps:203,style:"short"},
+    {name:"Sagi Barba",apps:202,style:"parted"},
+    {name:"Neymar",apps:186,skin:"#c98d63",style:"curly"},
+    {name:"Eduard Manchón",apps:174,style:"parted"},
+    {name:"Marc Overmars",apps:145,hair:"#9c6f38",style:"short"},
+    {name:"Alexis Sánchez",apps:142,skin:"#c88d65",style:"short"},
+    {name:"José Bravo",apps:139,style:"parted"},
+    {name:"Ansu Fati",apps:123,skin:"#613820",style:"curly"},
+    {name:"Thierry Henry",apps:121,skin:"#7a4a2c",style:"buzz"},
+    {name:"Jaume Sospedra",apps:114,style:"parted"},
+    {name:"Juan Carlos Heredia",apps:108,style:"long"},
+    {name:"Lluís Pujol",apps:91,style:"short"},
+    {name:"Cristian Tello",apps:87,style:"short"},
+    {name:"Ramon Alfonseda",apps:74,style:"wavy"},
+    {name:"Zoltán Czibor",apps:58,style:"parted"},
+    {name:"Santiago Ezquerro",apps:48,style:"wavy"},
+    {name:"João Félix",apps:44,hair:"#4f341d",style:"wavy"},
+    {name:"Luis García",apps:40,style:"wavy"},
+    {name:"Lluís Coll",apps:32,style:"parted"},
+    {name:"Emmanuel Amunike",apps:30,skin:"#5c341d",style:"buzz"},
+    {name:"Ernesto Valverde",apps:29,style:"wavy"},
+    {name:"Quique Estebaranz",apps:25,style:"short"},
+    {name:"Ez Abde",apps:14,style:"curly"},
+    {name:"Antonio Pinilla",apps:14,style:"short"},
+    {name:"Nolito",apps:5,style:"short"},
+    {name:"José Arnáiz",apps:5,style:"short"},
+    {name:"Konrad de la Fuente",apps:3,skin:"#8a5636",style:"curly"},
+    {name:"Ángel Alarcón",apps:1,style:"short"}
+  ]
+};
+
+const coords = [
+  [10, 50], // 0: POR
+  [29, 84], // 1: LD
+  [26, 61], // 2: DFC der
+  [26, 39], // 3: DFC izq
+  [29, 16], // 4: LI
+  [48, 50], // 5: MCD
+  [60, 74], // 6: MC
+  [60, 26], // 7: MCO
+  [82, 80], // 8: ED
+  [88, 50], // 9: DC
+  [82, 20]  // 10: EI
+];
+
+let puzzle = [];
+let solutionCount = 0;
+let boardNumber = 0;
+let round = 0, picks = [], attempt = 1;
+let peekUsed = false, multUsed = false, locked = false, peekMode = false, perfectAlive = true;
+let pitchSlots = [];
+let pitchReady = false;
+let boardReady = false;
+let generating = false;
+let modalFocusBefore = null;
+
+const $ = s => document.querySelector(s);
+const fmt = n => new Intl.NumberFormat('es-ES').format(n);
+const esc = s => String(s)
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;')
+  .replace(/'/g,'&#39;');
+
+const el = {
+  sum: null, gap: null, gapLabel: null, gapMetric: null, avgNeeded: null, attempt: null,
+  roundBadge: null, positionTitle: null, roundDots: null, boardTag: null,
+  cards: null, choiceHeader: null, choiceTitle: null, revealBanner: null, nextBtn: null,
+  playPanel: null, endPanel: null, pitch: null, attemptBadge: null,
+  peekJoker: null, multJoker: null, toast: null,
+  peekModal: null, multModal: null, infoModal: null, multSelect: null,
+  halfBtn: null, doubleBtn: null, multPreview: null, cancelPeekBtn: null
+};
+
+function cacheEls(){
+  el.sum = $('#sum');
+  el.gap = $('#gap');
+  el.gapLabel = $('#gapLabel');
+  el.gapMetric = $('#gapMetric');
+  el.avgNeeded = $('#avgNeeded');
+  el.attempt = $('#attempt');
+  el.roundBadge = $('#roundBadge');
+  el.positionTitle = $('#positionTitle');
+  el.roundDots = $('#roundDots');
+  el.boardTag = $('#boardTag');
+  el.cards = $('#cards');
+  el.choiceHeader = $('#choiceHeader');
+  el.choiceTitle = $('#choiceTitle');
+  el.revealBanner = $('#revealBanner');
+  el.nextBtn = $('#nextBtn');
+  el.playPanel = $('#playPanel');
+  el.endPanel = $('#endPanel');
+  el.pitch = $('#pitch');
+  el.attemptBadge = $('#attemptBadge');
+  el.peekJoker = $('#peekJoker');
+  el.multJoker = $('#multJoker');
+  el.toast = $('#toast');
+  el.peekModal = $('#peekModal');
+  el.multModal = $('#multModal');
+  el.infoModal = $('#infoModal');
+  el.multSelect = $('#multSelect');
+  el.halfBtn = $('#halfBtn');
+  el.doubleBtn = $('#doubleBtn');
+  el.multPreview = $('#multPreview');
+  el.cancelPeekBtn = $('#cancelPeekBtn');
+}
+
+function randItem(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** DP-only: count exact 1899 routes without enumerating them. */
+function countExactSolutions(board){
+  let dp = new Map([[0, 1]]);
+  for(let i = 0; i < 11; i++){
+    const next = new Map();
+    const pls = board[i].players;
+    for(const [sum, cnt] of dp.entries()){
+      for(let j = 0; j < 3; j++){
+        const ns = sum + pls[j].apps;
+        if(ns <= TARGET){
+          next.set(ns, (next.get(ns) || 0) + cnt);
+        }
+      }
+    }
+    dp = next;
+  }
+  return dp.get(TARGET) || 0;
+}
+
+/**
+ * Min-swap exact route vs current picks (no route-list cap).
+ * keepModIdx >= 0: keep that slot's modified counted value and choice.
+ * Returns diffs[] for the optimal route, or null if unreachable.
+ * Empty array means 0 swaps (already on an exact route under the keepMod rule).
+ */
+function findMinSwapDiffs(keepModIdx = -1){
+  // layer: sum -> {cost, choice, prevSum}
+  let layer = new Map([[0, { cost: 0, choice: -1, prevSum: null }]]);
+  const layers = [];
+
+  for(let i = 0; i < 11; i++){
+    const next = new Map();
+    const pls = puzzle[i].players;
+    const pick = picks[i];
+
+    for(const [sum, st] of layer){
+      if(keepModIdx === i){
+        const ns = sum + pick.counted;
+        if(ns > TARGET) continue;
+        const prev = next.get(ns);
+        if(!prev || st.cost < prev.cost){
+          next.set(ns, { cost: st.cost, choice: pick.choiceIdx, prevSum: sum });
+        }
+        continue;
+      }
+
+      for(let j = 0; j < 3; j++){
+        const ns = sum + pls[j].apps;
+        if(ns > TARGET) continue;
+        const isDiff = (j !== pick.choiceIdx) || (pick.factor !== 1);
+        const cost = st.cost + (isDiff ? 1 : 0);
+        const prev = next.get(ns);
+        if(!prev || cost < prev.cost){
+          next.set(ns, { cost, choice: j, prevSum: sum });
+        }
+      }
+    }
+    layers.push(next);
+    layer = next;
+  }
+
+  const end = layer.get(TARGET);
+  if(!end) return null;
+
+  const routeIdxs = new Array(11);
+  let sum = TARGET;
+  for(let i = 10; i >= 0; i--){
+    const st = layers[i].get(sum);
+    routeIdxs[i] = st.choice;
+    sum = st.prevSum;
+  }
+
+  const diffs = [];
+  for(let i = 0; i < 11; i++){
+    const targetPlayer = puzzle[i].players[routeIdxs[i]];
+    const isSameChoice = (picks[i].choiceIdx === routeIdxs[i]);
+    const isModKept = (i === keepModIdx);
+    if(!isSameChoice || (!isModKept && picks[i].factor !== 1)){
+      diffs.push({
+        roundIdx: i,
+        pos: puzzle[i].pos,
+        fromName: picks[i].name,
+        fromVal: picks[i].counted,
+        toName: targetPlayer.name,
+        toVal: targetPlayer.apps,
+        delta: targetPlayer.apps - picks[i].counted
+      });
+    }
+  }
+  return diffs;
+}
+
+function updateBoardTag(){
+  if(el.boardTag){
+    el.boardTag.textContent = `#${boardNumber} · ${solutionCount} RUTAS`;
+    el.boardTag.title = `Sorteo #${boardNumber}: ${solutionCount} combinaciones suman exactamente 1.899`;
+  }
+}
+
+/** Ajusta la altura del campo al espacio libre bajo el resto de bloques (ATF). */
+function fitPitch(){
+  const p = el.pitch;
+  if(!p) return;
+  const page = document.querySelector('.page');
+  const pr = p.getBoundingClientRect();
+  const below = page ? Math.max(0, page.getBoundingClientRect().bottom - pr.bottom) : 20;
+  const top = pr.top + window.scrollY;
+  const max = window.innerWidth <= 720 ? 340 : 380;
+  const h = Math.max(210, Math.min(max, Math.floor(window.innerHeight - top - below)));
+  document.documentElement.style.setProperty('--pitch-h', h + 'px');
+}
+
+function generateNewBoard(){
+  let lastCandidate = null;
+  let lastCount = 0;
+
+  for(let tries = 0; tries < 500; tries++){
+    const usedNames = new Set();
+    const candidate = [];
+    let ok = true;
+
+    for(let i = 0; i < 11; i++){
+      const slotDef = POSITION_SLOTS[i];
+      const pool = MASTER_POOLS[slotDef.poolKey].filter(p => !usedNames.has(p.name));
+      const highPool = pool.filter(p => p.apps >= 210);
+      const midPool  = pool.filter(p => p.apps >= 95 && p.apps < 210);
+      const lowPool  = pool.filter(p => p.apps < 95);
+
+      if(!highPool.length || !midPool.length || !lowPool.length){ ok = false; break; }
+
+      const pHigh = randItem(highPool);
+      const pMid  = randItem(midPool);
+      const pLow  = randItem(lowPool);
+      const trio  = shuffle([pHigh, pMid, pLow]);
+
+      trio.forEach(p => usedNames.add(p.name));
+      candidate.push({ pos: slotDef.pos, label: slotDef.label, players: trio });
+    }
+
+    if(!ok) continue;
+
+    const minS = tries > 250 ? 1 : 15;
+    const maxS = tries > 250 ? 400 : 160;
+    const totalSolutions = countExactSolutions(candidate);
+    if(totalSolutions >= minS && totalSolutions <= maxS){
+      puzzle = candidate;
+      solutionCount = totalSolutions;
+      boardNumber++;
+      updateBoardTag();
+      return true;
+    }
+    if(totalSolutions > 0 && totalSolutions > lastCount){
+      lastCandidate = candidate;
+      lastCount = totalSolutions;
+    }
+  }
+
+  // Fallback: best solvable board found, or keep previous if none
+  if(lastCandidate){
+    puzzle = lastCandidate;
+    solutionCount = lastCount;
+    boardNumber++;
+    updateBoardTag();
+    toast('SORTEO GENERADO (MODO AMPLIO)');
+    return true;
+  }
+  if(puzzle.length === 11){
+    toast('NO SE PUDO GENERAR OTRO TABLERO · SE MANTIENE EL ACTUAL');
+    return false;
+  }
+  toast('ERROR AL GENERAR TABLERO · RECARGA LA PÁGINA');
+  return false;
+}
+
+function shortName(full){
+  if(!full) return 'VACANTE';
+  const custom = {
+    "Marc-André ter Stegen":"Ter Stegen",
+    "Juan Zambudio Velasco":"Velasco",
+    "Pere Valentí Mora":"Mora",
+    "José Manuel Pinto":"Pinto",
+    "Claudio Bravo":"C. Bravo",
+    "Sergi Roberto":"S. Roberto",
+    "Dani Alves":"Dani Alves",
+    "José Ramón Alexanko":"Alexanko",
+    "Antoni Torres":"A. Torres",
+    "Ronald Koeman":"Koeman",
+    "Abelardo Fernández":"Abelardo",
+    "Antonio Olmo":"A. Olmo",
+    "Toño de la Cruz":"De la Cruz",
+    "Rafa Márquez":"Márquez",
+    "Frank de Boer":"F. de Boer",
+    "Ronald de Boer":"R. de Boer",
+    "Ronald Araújo":"Araújo",
+    "Eric García":"Eric García",
+    "Pau Cubarsí":"Cubarsí",
+    "Jordi Alba":"Jordi Alba",
+    "Manolo Martínez Toral":"Manolo",
+    "Adriano Correia":"Adriano",
+    "Alejandro Balde":"Balde",
+    "Giovanni van Bronckhorst":"Gio v.B.",
+    "Salvador García “Salva”":"Salva",
+    "Carlos González Peña":"Peña",
+    "Sergio Busquets":"Busquets",
+    "Carles Busquets":"C. Busquets",
+    "Oriol Busquets":"O. Busquets",
+    "Pep Guardiola":"Guardiola",
+    "Tente Sánchez":"Tente",
+    "Thiago Motta":"T. Motta",
+    "Yaya Touré":"Yaya Touré",
+    "Luis Milla":"L. Milla",
+    "Marc Casadó":"Casadó",
+    "Mark van Bommel":"Van Bommel",
+    "Xavi Hernández":"Xavi",
+    "Andrés Iniesta":"Iniesta",
+    "Juan Manuel Asensi":"Asensi",
+    "Víctor Muñoz":"V. Muñoz",
+    "Frenkie de Jong":"F. de Jong",
+    "Luuk de Jong":"L. de Jong",
+    "Marià Gonzalvo III":"Gonzalvo III",
+    "Juan Carlos Pérez":"Juan Carlos",
+    "Gabri García":"Gabri",
+    "Robert Fernández":"Robert",
+    "Andreu Bosch Pujol":"A. Bosch",
+    "Roger Garcia Junyent":"Roger",
+    "Òscar Garcia Junyent":"Òscar",
+    "Rafinha Alcântara":"Rafinha",
+    "Denís Suárez":"Denís",
+    "Arthur Melo":"Arthur",
+    "Riqui Puig":"Riqui Puig",
+    "José Mari Bakero":"Bakero",
+    "Luis Enrique":"Luis Enrique",
+    "Johan Cruyff":"Cruyff",
+    "Jordi Cruyff":"Jordi Cruyff",
+    "Luis Suárez Miramontes":"Luisito Suárez",
+    "Luis Suárez":"L. Suárez",
+    "Fermín López":"Fermín",
+    "Iván de la Peña":"De la Peña",
+    "Narcís Martí Filosia":"Martí Filosia",
+    "Dani Olmo":"Dani Olmo",
+    "Diego Maradona":"Maradona",
+    "Juan Román Riquelme":"Riquelme",
+    "Giovani dos Santos":"Giovani",
+    "Jonathan dos Santos":"J. dos Santos",
+    "Lionel Messi":"Messi",
+    "Pedro Rodríguez":"Pedro",
+    "Luís Figo":"Figo",
+    "Marcos Alonso Peña":"Marcos P.",
+    "Marcos Alonso":"M. Alonso",
+    "Jon Andoni Goikoetxea":"Goikoetxea",
+    "Lamine Yamal":"Lamine Yamal",
+    "César Rodríguez":"César",
+    "Samuel Eto'o":"Eto'o",
+    "Evaristo de Macedo":"Evaristo",
+    "Paulino Alcántara":"Alcántara",
+    "David Villa":"Villa",
+    "Cayetano Ré":"Cayetano Ré",
+    "Dani García":"Dani",
+    "Sonny Anderson":"Anderson",
+    "Hugo Sotil":"Sotil",
+    "Munir El Haddadi":"Munir",
+    "Paco Alcácer":"Alcácer",
+    "Ronaldo Nazário":"Ronaldo",
+    "Memphis Depay":"Memphis",
+    "Sandro Ramírez":"Sandro",
+    "Pau Víctor":"Pau Víctor",
+    "Pierre-Emerick Aubameyang":"Aubameyang",
+    "Maxi López":"Maxi López",
+    "Vitor Roque":"Vitor Roque",
+    "Marc Guiu":"Marc Guiu",
+    "Kevin-Prince Boateng":"Boateng",
+    "Sergio Agüero":"Kun Agüero",
+    "Abel Ruiz":"Abel Ruiz",
+    "Lobo Carrasco":"Carrasco",
+    "Ferran Torres":"Ferran",
+    "Sagi Barba":"Sagi Barba",
+    "Alexis Sánchez":"Alexis",
+    "Ansu Fati":"Ansu Fati",
+    "Thierry Henry":"Henry",
+    "João Félix":"João Félix",
+    "Luis García":"Luis García",
+    "Ez Abde":"Abde",
+    "Konrad de la Fuente":"Konrad"
+  };
+  if(custom[full]) return custom[full];
+  const parts = full.trim().split(/\s+/);
+  return parts[parts.length - 1];
+}
+
+
+const svgCache = new Map();
+
+function muñequitoSVG(pl, isGKSlot = false){
+  const isVacant = !pl;
+  const skin = isVacant ? '#d8b08e' : (pl.skin || '#f0c3a0');
+  const hair = isVacant ? '#1c1510' : (pl.hair || '#261911');
+  const style = isVacant ? 'short' : (pl.style || 'short');
+  const kit = isVacant ? (isGKSlot ? 'gk-green' : 'barca') : (pl.kit || (isGKSlot ? 'gk-green' : 'barca'));
+  const glasses = (!isVacant && pl.glasses) ? '1' : '0';
+  const cacheKey = `${isVacant ? 'vac' : pl.name}|${kit}|${style}|${skin}|${hair}|${glasses}|${isGKSlot ? 1 : 0}`;
+  const hit = svgCache.get(cacheKey);
+  if(hit) return hit;
+
+  let c1='#0c56c8', c2='#c81458', collar='#ffd83d';
+  if(kit==='gk-green'){c1='#159957';c2='#0e6b3c';collar='#fff'}
+  if(kit==='gk-yellow'){c1='#e6b412';c2='#b88806';collar='#07173a'}
+  if(kit==='gk-orange'){c1='#e0531f';c2='#a8340b';collar='#fff'}
+  if(kit==='gk-black'){c1='#252d3d';c2='#151a24';collar='#ffd83d'}
+
+  let hairSvg=`<rect x="24" y="8" width="32" height="10" fill="${hair}"/><rect x="22" y="12" width="4" height="10" fill="${hair}"/><rect x="54" y="12" width="4" height="10" fill="${hair}"/>`;
+  if(style==='curly'){
+    hairSvg=`<rect x="22" y="6" width="36" height="12" fill="${hair}"/><rect x="20" y="10" width="6" height="14" fill="${hair}"/><rect x="54" y="10" width="6" height="14" fill="${hair}"/><rect x="26" y="4" width="28" height="4" fill="${hair}"/>`;
+  } else if(style==='long'){
+    hairSvg=`<rect x="22" y="6" width="36" height="12" fill="${hair}"/><rect x="18" y="12" width="7" height="26" fill="${hair}"/><rect x="55" y="12" width="7" height="26" fill="${hair}"/>`;
+  } else if(style==='buzz'){
+    hairSvg=`<rect x="25" y="10" width="30" height="7" fill="${hair}"/>`;
+  } else if(style==='parted'){
+    hairSvg=`<rect x="23" y="8" width="34" height="9" fill="${hair}"/><rect x="22" y="12" width="5" height="9" fill="${hair}"/><rect x="46" y="15" width="10" height="3" fill="${hair}"/>`;
+  } else if(style==='wavy'){
+    hairSvg=`<rect x="22" y="7" width="36" height="11" fill="${hair}"/><rect x="20" y="12" width="5" height="13" fill="${hair}"/><rect x="55" y="12" width="5" height="13" fill="${hair}"/>`;
+  } else if(style==='mustache'){
+    hairSvg=`<rect x="23" y="7" width="34" height="11" fill="${hair}"/><rect x="21" y="12" width="5" height="12" fill="${hair}"/><rect x="54" y="12" width="5" height="12" fill="${hair}"/><rect x="33" y="31" width="14" height="3" fill="${hair}"/>`;
+  }
+
+  const glassesSvg = glasses === '1'
+    ? `<rect x="26" y="21" width="28" height="6" fill="#ff7b00"/><rect x="28" y="22" width="9" height="4" fill="#dff8ff"/><rect x="43" y="22" width="9" height="4" fill="#dff8ff"/>`
+    : '';
+
+  const svg = `
+    <svg class="avatar-svg" viewBox="0 0 80 84" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="${isVacant ? 'opacity:0.78' : ''}" aria-hidden="true" focusable="false">
+      <rect x="22" y="10" width="36" height="30" fill="#130d0a"/>
+      <rect x="20" y="22" width="4" height="8" fill="${skin}"/>
+      <rect x="56" y="22" width="4" height="8" fill="${skin}"/>
+      <rect x="24" y="12" width="32" height="28" fill="${skin}"/>
+      <rect x="29" y="20" width="6" height="2" fill="${hair}"/>
+      <rect x="45" y="20" width="6" height="2" fill="${hair}"/>
+      <rect x="30" y="23" width="4" height="4" fill="#fff"/>
+      <rect x="32" y="23" width="2" height="4" fill="#111"/>
+      <rect x="46" y="23" width="4" height="4" fill="#fff"/>
+      <rect x="48" y="23" width="2" height="4" fill="#111"/>
+      ${glassesSvg}
+      <rect x="39" y="26" width="3" height="4" fill="#c48c66"/>
+      <rect x="35" y="34" width="10" height="2" fill="#8c4738"/>
+      ${hairSvg}
+      <rect x="34" y="40" width="12" height="7" fill="${skin}"/>
+      <rect x="10" y="48" width="10" height="22" fill="${c1}"/>
+      <rect x="60" y="48" width="10" height="22" fill="${c1}"/>
+      <rect x="10" y="70" width="9" height="12" fill="${skin}"/>
+      <rect x="61" y="70" width="9" height="12" fill="${skin}"/>
+      <rect x="18" y="46" width="44" height="38" fill="${c1}"/>
+      <rect x="27" y="46" width="9" height="38" fill="${c2}"/>
+      <rect x="44" y="46" width="9" height="38" fill="${c2}"/>
+      <rect x="31" y="45" width="18" height="4" fill="${collar}"/>
+      <rect x="35" y="48" width="10" height="3" fill="#071331"/>
+      <rect x="47" y="54" width="5" height="6" fill="#ffd83d"/>
+      <rect x="48" y="55" width="3" height="4" fill="#d71958"/>
+    </svg>`;
+  svgCache.set(cacheKey, svg);
+  return svg;
+}
+
+let toastTimer=null;
+function toast(msg){
+  const t=el.toast || $('#toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+function total(){return picks.reduce((a,p)=>a+p.counted,0)}
+
+function renderRoundDots(){
+  const box=el.roundDots;
+  if(!box)return;
+  if(box.childElementCount !== 11){
+    box.textContent='';
+    for(let i=0;i<11;i++){
+      const s=document.createElement('span');
+      s.className='r-dot';
+      box.appendChild(s);
+    }
+  }
+  const kids = box.children;
+  for(let i=0;i<11;i++){
+    kids[i].className='r-dot'+(i<picks.length?' done':(i===round&&round<11?' current':''));
+  }
+}
+
+function ensurePitchSlots(){
+  if(pitchReady || !el.pitch) return;
+  for(let i=0;i<11;i++){
+    const d=document.createElement('button');
+    d.type='button';
+    d.className='slot'+(i===0?' gk':'');
+    d.dataset.slotIndex=String(i);
+    d.style.left=coords[i][0]+'%';
+    d.style.top=coords[i][1]+'%';
+
+    const fig=document.createElement('div');
+    fig.className='pitch-figure';
+    const avatar=document.createElement('div');
+    avatar.className='avatar-host';
+    const pill=document.createElement('span');
+    pill.className='pos-pill';
+    const mult=document.createElement('span');
+    mult.className='mult-tag';
+    mult.hidden=true;
+    fig.append(avatar, pill, mult);
+
+    const name=document.createElement('div');
+    name.className='slot-name';
+    const value=document.createElement('div');
+    value.className='slot-value';
+
+    d.append(fig, name, value);
+    el.pitch.appendChild(d);
+    pitchSlots.push({el:d, avatar, pill, mult, name, value});
+  }
+  pitchReady = true;
+}
+
+function buildPitch(highlightIndices = []){
+  ensurePitchSlots();
+  const hl = new Set(highlightIndices);
+  for(let i=0;i<11;i++){
+    const r = puzzle[i];
+    if(!r) continue;
+    const pick = picks[i];
+    const slot = pitchSlots[i];
+    const isCurrent = (i===round && !locked);
+    const isSwapped = hl.has(i);
+
+    slot.el.className='slot'+(i===0?' gk':'')+(isCurrent?' active':'')+(pick?' done':'')+(isSwapped?' swap-highlight':'');
+    slot.pill.textContent = r.pos;
+    slot.avatar.innerHTML = muñequitoSVG(pick ? pick.playerObj : null, i===0);
+    slot.name.textContent = pick ? shortName(pick.name) : '';
+    slot.value.textContent = pick ? fmt(pick.counted) : '';
+
+    if(pick && pick.factor !== 1){
+      slot.mult.hidden = false;
+      slot.mult.textContent = pick.factor===2 ? '×2' : '÷2';
+    } else {
+      slot.mult.hidden = true;
+      slot.mult.textContent = '';
+    }
+
+    if(pick){
+      slot.el.disabled = false;
+      slot.el.setAttribute('aria-label', `${r.pos} · ${pick.name}: ${fmt(pick.counted)} partidos`);
+    } else {
+      slot.el.disabled = true;
+      slot.el.setAttribute('aria-label', `${r.pos} vacante`);
+    }
+  }
+}
+
+function updateHUD(){
+  const n=total(),diff=TARGET-n,m=el.gapMetric;
+  el.sum.textContent=fmt(n);
+  m.classList.remove('hot','exact');
+  if(diff>0){el.gapLabel.textContent='Te faltan';el.gap.textContent=fmt(diff)}
+  else if(diff<0){el.gapLabel.textContent='Te pasas';el.gap.textContent=fmt(-diff);m.classList.add('hot')}
+  else{el.gapLabel.textContent='Exacto';el.gap.textContent='0';m.classList.add('exact')}
+
+  const rem = 11 - picks.length;
+  if(rem > 0 && diff > 0){
+    el.avgNeeded.textContent = `~${fmt(Math.round(diff / rem))}`;
+  } else if(rem === 0){
+    el.avgNeeded.textContent = diff === 0 ? '¡CLAVADO!' : '—';
+  } else {
+    el.avgNeeded.textContent = '—';
+  }
+  el.attempt.textContent=attempt;
+  // Visible desde el intento 1, para que se sepa que hay contador (cuenta para el rango Legendario)
+  renderRoundDots();
+}
+
+function updateJokers(){
+  const beforeFinish=picks.length<11;
+  const a=el.peekJoker,b=el.multJoker;
+  a.classList.toggle('used',peekUsed);
+  b.classList.toggle('used',multUsed);
+  // aria-disabled en vez de disabled: al tocarlo se abre su pop-up explicando por qué no está disponible
+  a.setAttribute('aria-disabled', String(peekUsed||locked||!beforeFinish));
+  b.setAttribute('aria-disabled', String(multUsed||!picks.length||(round>=11)));
+}
+
+/** Pop-up del comodín 👁: explica qué hace y pide confirmación; si no está disponible, dice por qué. */
+function openPeekInfo(){
+  if(picks.length>=11) return;
+  let reason='';
+  if(peekUsed) reason='Ya lo has usado en este intento.';
+  else if(locked) reason='Ya has fichado en esta ronda: úsalo en la siguiente.';
+  const r=$('#peekReason');
+  r.textContent=reason;
+  r.hidden=!reason;
+  // Sin acción posible: solo se informa
+  $('#activatePeek').hidden=!!reason;
+  $('#closePeek').textContent=reason?'ENTENDIDO':'CANCELAR';
+  openModal(el.peekModal);
+}
+
+/** Pop-up del dado: confirma antes de descartar la partida actual. */
+function openNewBoardConfirm(){
+  const started = picks.length>0 || attempt>1;
+  $('#newBoardWarn').hidden = !started;
+  openModal($('#newBoardModal'));
+}
+
+function setPeekUI(active){
+  peekMode=active;
+  el.cards.classList.toggle('peek-mode',active);
+  el.choiceHeader.classList.toggle('peek-active',active);
+  el.choiceTitle.textContent=active
+    ?'👁 TOCA UNA CARTA'
+    :(locked?'FICHADO ✓':'ELIGE 1 DE 3');
+}
+
+function renderRound(){
+  locked=false;
+  setPeekUI(false);
+  el.revealBanner.textContent='';
+  if(round>=11){finish();return}
+  const r=puzzle[round];
+  el.roundBadge.textContent=`${round+1}/11`;
+  el.positionTitle.textContent=`${r.label.toUpperCase()} (${r.pos})`;
+  const box=el.cards;
+  box.className='cards';
+  box.textContent='';
+  r.players.forEach((pl,idx)=>{
+    const b=document.createElement('div');
+    b.className='card';
+    b.setAttribute('role','button');
+    b.tabIndex=0;
+    b.dataset.choiceIdx=String(idx);
+    b.setAttribute('aria-label', `Opción ${idx+1}: ${pl.name}`);
+
+    const art=document.createElement('div');
+    art.className='card-art';
+    const id=document.createElement('div');
+    id.className='card-id';
+    id.textContent=String(idx+1);
+    const wrap=document.createElement('div');
+    wrap.className='avatar-wrap';
+    wrap.innerHTML=muñequitoSVG(pl, round===0);
+    const peek=document.createElement('button');
+    peek.type='button';
+    peek.className='peek-btn';
+    peek.dataset.peek='1';
+    peek.textContent='👁 REVELAR';
+    peek.setAttribute('aria-label', `Revelar partidos de ${pl.name}`);
+    art.append(id, wrap, peek);
+
+    const info=document.createElement('div');
+    info.className='card-info';
+    const pname=document.createElement('div');
+    pname.className='pname';
+    pname.textContent=pl.name;
+    const val=document.createElement('b');
+    val.className='value';
+    val.textContent='???';
+    info.append(pname, val);
+
+    b.append(art, info);
+    box.appendChild(b);
+  });
+  el.nextBtn.textContent=round===10?'FINALIZAR →':'SIGUIENTE →';
+  el.nextBtn.disabled=true;
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  fitPitch();
+}
+
+function armPeek(){
+  if(peekUsed||locked||picks.length>=11)return;
+  closeModal(el.peekModal);
+  setPeekUI(true);
+  // Sin toast: la línea de ronda ya dice «TOCA UNA CARTA»
+}
+
+function revealOption(idx,b){
+  if(!peekMode||peekUsed||locked)return;
+  const pl=puzzle[round].players[idx];
+  peekUsed=true;
+  perfectAlive=false;
+  setPeekUI(false);
+  b.classList.add('revealed');
+  b.querySelector('.value').textContent=fmt(pl.apps);
+  toast(`${pl.name}: ${fmt(pl.apps)} PARTIDOS`);
+  updateJokers();
+}
+
+function selectPlayer(idx,b){
+  if(locked)return;
+  if(peekMode){revealOption(idx,b);return}
+  locked=true;
+  const pl=puzzle[round].players[idx];
+  picks.push({name:pl.name,base:pl.apps,counted:pl.apps,factor:1,choiceIdx:idx,playerObj:pl});
+  el.cards.querySelectorAll('.card').forEach((o,j)=>{
+    o.classList.add(j===idx?'selected':'disabled');
+    if(j===idx)o.querySelector('.value').textContent=fmt(pl.apps);
+  });
+  el.choiceTitle.textContent='FICHADO ✓';
+  refreshRevealBanner();
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  el.nextBtn.disabled=false;
+}
+
+function refreshRevealBanner(){
+  if(!locked||!picks[round])return;
+  const p=picks[round];
+  const fTxt=p.factor===1?'':` ${p.factor===2?'×2':'÷2'}`;
+  // Región aria-live oculta: la cifra visible ya está en la carta y la suma en el marcador
+  el.revealBanner.textContent=`${p.name}: ${fmt(p.counted)} partidos${fTxt}`;
+  const selVal=el.cards.querySelector('.card.selected .value');
+  if(selVal)selVal.textContent=fmt(p.counted)+fTxt;
+}
+
+function nextRound(){
+  if(!locked)return;
+  if(picks.length>=11){finish();return}
+  round++;
+  renderRound();
+}
+
+function rankFor(n){
+  const d=Math.abs(TARGET-n);
+  if(d===0&&attempt===1&&perfectAlive)return'LEGENDARIO · PERFECT 1899';
+  if(d===0)return'CAMPEÓN · 1899';
+  if(d<=10)return'ORO · A UN SUSPIRO';
+  if(d<=30)return'PLATA · MUY CERCA';
+  if(d<=75)return'BRONCE · EN LA PELEA';
+  return'ASPIRANTE · REINTENTA';
+}
+
+function hintItemHTML(pos, bodyHtml, extraClass=''){
+  return `<div class="hint-item${extraClass ? ' '+extraClass : ''}"><span class="pos-tag">${esc(pos)}</span> ${bodyHtml}</div>`;
+}
+
+function buildCoachDiagnosis(){
+  const n = total();
+  const diff = n - TARGET;
+  let html = '';
+
+  let jokerSaves = [];
+  if(!multUsed){
+    picks.forEach((p, i) => {
+      if(n + p.base === TARGET){
+        jokerSaves.push({pos: puzzle[i].pos, txt: `<b>CON ×2</b> · ${esc(p.name)} (${fmt(p.base)} → ${fmt(p.base*2)}) = <b>1.899</b>`});
+      }
+      if(p.base % 2 === 0 && (n - p.base / 2) === TARGET){
+        jokerSaves.push({pos: puzzle[i].pos, txt: `<b>CON ÷2</b> · ${esc(p.name)} (${fmt(p.base)} → ${fmt(p.base/2)}) = <b>1.899</b>`});
+      }
+    });
+  }
+
+  let singleSwaps = [];
+  picks.forEach((p, i) => {
+    puzzle[i].players.forEach((alt, altIdx) => {
+      if(altIdx === p.choiceIdx) return;
+      const newTotal = n - p.counted + alt.apps;
+      const newErr = Math.abs(TARGET - newTotal);
+      if(newErr < Math.abs(diff)){
+        singleSwaps.push({
+          roundIdx: i,
+          pos: puzzle[i].pos,
+          label: puzzle[i].label,
+          fromName: p.name,
+          fromVal: p.counted,
+          toName: alt.name,
+          toVal: alt.apps,
+          delta: alt.apps - p.counted,
+          newTotal,
+          newErr
+        });
+      }
+    });
+  });
+  singleSwaps.sort((a, b) => a.newErr - b.newErr);
+
+  let bestDiffs = findMinSwapDiffs(-1);
+  const modIdx = picks.findIndex(p => p.factor !== 1);
+  if(modIdx !== -1){
+    const withMod = findMinSwapDiffs(modIdx);
+    if(withMod !== null && (bestDiffs === null || withMod.length < bestDiffs.length)){
+      bestDiffs = withMod;
+    }
+  }
+  if(bestDiffs === null) bestDiffs = [];
+
+  const matchedCount = 11 - bestDiffs.length;
+
+  // Formato de dato: "Origen (cifra) → Destino (cifra) · ±delta"
+  const swapTxt = d => {
+    const sign = d.delta > 0 ? `+${fmt(d.delta)}` : fmt(d.delta);
+    return `${esc(d.fromName)} (${fmt(d.fromVal)}) → <b>${esc(d.toName)} (${fmt(d.toVal)})</b> · ${sign}`;
+  };
+
+  html += `<div class="coach-box">
+    <div class="coach-title">
+      <span>Informe del Míster</span>
+      <span class="coach-badge">${matchedCount}/11 EN RUTA EXACTA</span>
+    </div>
+    <div class="hint-list">`;
+
+  jokerSaves.forEach(j => {
+    html += hintItemHTML(j.pos, j.txt, 'joker-tip');
+  });
+
+  if(bestDiffs.length === 1 || (singleSwaps.length > 0 && singleSwaps[0].newErr === 0)){
+    const d = bestDiffs.length === 1 ? bestDiffs[0] : singleSwaps[0];
+    html += hintItemHTML(d.pos, `<b>A 1 CAMBIO</b> · ${swapTxt(d)} = <b>1.899</b>`);
+  } else {
+    if(singleSwaps.length > 0){
+      const s = singleSwaps[0];
+      html += hintItemHTML(s.pos, `<b>MEJOR CAMBIO</b> · ${swapTxt(s)} = ${fmt(s.newTotal)} (a ${fmt(s.newErr)})`);
+    }
+  }
+
+  html += `</div>`;
+
+  if(bestDiffs.length > 1){
+    html += `<button type="button" class="reveal-all-btn" id="toggleRouteBtn" aria-expanded="false">VER RUTA EXACTA (${bestDiffs.length} CAMBIOS)</button>
+    <div class="full-route-list" id="fullRouteList">`;
+    bestDiffs.forEach(d => {
+      html += hintItemHTML(d.pos, swapTxt(d));
+    });
+    html += `</div>`;
+  }
+
+  html += `</div>`;
+  return { html, highlightIndices: bestDiffs.map(d => d.roundIdx) };
+}
+
+function finish(){
+  round=11;locked=true;setPeekUI(false);
+  el.playPanel.style.display='none';
+  updateHUD();updateJokers();
+
+  const e=el.endPanel,n=total(),diff=n-TARGET,rank=rankFor(n);
+  if(diff===0){
+    buildPitch();
+    e.className='end show win';
+    e.innerHTML=`
+      <div class="end-top">
+        <div class="icon" aria-hidden="true">🏆</div>
+        <div>
+          <div class="big">¡1899 EXACTOS!</div>
+          <div class="rank">${esc(rank)}</div>
+        </div>
+      </div>
+      <p class="end-summary">Sorteo #${boardNumber} · Intento ${attempt} · ${perfectAlive?'sin comodines':'con comodines'}</p>
+      <div class="end-actions">
+        <button type="button" id="newGameEndBtn">🎲 NUEVO SORTEO</button>
+        <button type="button" class="retry" id="retryBtn">REPETIR</button>
+        <button type="button" class="secondary" id="shareBtn">COPIAR</button>
+      </div>`;
+    $('#newGameEndBtn').onclick=()=>startNewBoard();
+    $('#retryBtn').onclick=()=>retry(true);
+    $('#shareBtn').onclick=share;
+  }else{
+    const line=diff>0?`TE PASAS POR ${fmt(diff)}`:`TE FALTAN ${fmt(-diff)}`;
+    const diag = buildCoachDiagnosis();
+    buildPitch(diag.highlightIndices);
+    e.className='end show';
+    e.innerHTML=`
+      <div class="end-top">
+        <div>
+          <div class="big">${fmt(n)} / 1.899</div>
+          <div class="rank">${esc(rank)}</div>
+        </div>
+      </div>
+      <p class="end-summary"><span class="result-num">${esc(line)}</span> · Sorteo #${boardNumber} · Intento ${attempt}</p>
+      <div class="end-actions">
+        <button type="button" class="retry" id="retryBtn">REINTENTAR</button>
+        <button type="button" id="newGameEndBtn">🎲 NUEVO SORTEO</button>
+        <button type="button" class="secondary" id="shareBtn">COPIAR</button>
+      </div>
+      ${diag.html}`;
+    $('#retryBtn').onclick=()=>retry(false);
+    $('#newGameEndBtn').onclick=()=>startNewBoard();
+    $('#shareBtn').onclick=share;
+    const toggleBtn = $('#toggleRouteBtn');
+    if(toggleBtn){
+      toggleBtn.onclick = () => {
+        const list = $('#fullRouteList');
+        const open = list.classList.toggle('show');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.textContent = open
+          ? 'OCULTAR RUTA'
+          : `VER RUTA EXACTA (${diag.highlightIndices.length} CAMBIOS)`;
+      };
+    }
+  }
+  fitPitch();
+}
+
+function retry(resetAttempts = false){
+  if(resetAttempts) attempt = 1;
+  else attempt++;
+  round=0;picks=[];peekUsed=false;multUsed=false;locked=false;peekMode=false;perfectAlive=true;
+  el.playPanel.style.display='';
+  el.endPanel.className='end';
+  el.endPanel.textContent='';
+  renderRound();
+}
+
+function startNewBoard(silent = false){
+  if(generating) return;
+  generating = true;
+  const ok = generateNewBoard();
+  generating = false;
+  if(!ok) return; // generateNewBoard already toasted; keep current progress
+  boardReady = true;
+  attempt = 1;
+  round = 0; picks = []; peekUsed = false; multUsed = false; locked = false; peekMode = false; perfectAlive = true;
+  el.playPanel.style.display='';
+  el.endPanel.className='end';
+  el.endPanel.textContent='';
+  renderRound();
+  if(!silent) toast(`🎲 SORTEO #${boardNumber}`);
+}
+
+function openMultiplier(preselectIdx = null){
+  if(round>=11)return;
+  // No disponible: se abre igualmente en modo informativo, con el motivo y sin acciones
+  let reason='';
+  if(multUsed) reason='Ya lo has usado en este intento.';
+  else if(!picks.length) reason='Ficha primero al menos un jugador.';
+  const r=$('#multReason');
+  r.textContent=reason;
+  r.hidden=!reason;
+  $('#multControls').hidden=!!reason;
+  el.doubleBtn.hidden=!!reason;
+  el.halfBtn.hidden=!!reason;
+  $('#closeModal').textContent=reason?'ENTENDIDO':'CANCELAR';
+  if(reason){
+    openModal(el.multModal);
+    return;
+  }
+  const s=el.multSelect;
+  s.textContent='';
+  picks.forEach((p,i)=>{
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent=`${puzzle[i].pos} · ${p.name} · ${fmt(p.base)} partidos`;
+    s.appendChild(o);
+  });
+  s.value=String(preselectIdx !== null ? preselectIdx : picks.length-1);
+  updateHalf();
+  openModal(el.multModal);
+}
+
+function updateHalf(){
+  const i=Number(el.multSelect.value||0);
+  const p=picks[i];
+  if(!p)return;
+  const even=p.base%2===0;
+  el.halfBtn.disabled=!even;
+  el.doubleBtn.textContent=`×2 (${fmt(p.base*2)})`;
+  el.halfBtn.textContent=even?`÷2 (${fmt(p.base/2)})`:'÷2 (IMPAR)';
+  const baseSum=total()-p.counted;
+  const sum2 = baseSum + p.base*2;
+  const diff2 = TARGET - sum2;
+  el.multPreview.textContent='';
+  const line1=document.createElement('div');
+  line1.innerHTML = `<b>×2</b> → suma ${fmt(sum2)} (${diff2>0?'faltan '+fmt(diff2):diff2<0?'te pasas '+fmt(-diff2):'¡exacto!'})`;
+  el.multPreview.appendChild(line1);
+  const line2=document.createElement('div');
+  if(even){
+    const sumH = baseSum + p.base/2;
+    const diffH = TARGET - sumH;
+    line2.innerHTML = `<b>÷2</b> → suma ${fmt(sumH)} (${diffH>0?'faltan '+fmt(diffH):diffH<0?'te pasas '+fmt(-diffH):'¡exacto!'})`;
+  } else {
+    line2.innerHTML = `<b>÷2</b> → no disponible (${fmt(p.base)} es impar)`;
+  }
+  el.multPreview.appendChild(line2);
+}
+
+function applyFactor(f){
+  if(multUsed||round>=11)return;
+  const i=Number(el.multSelect.value),p=picks[i];
+  if(!p)return;
+  if(f===.5&&p.base%2!==0)return;
+  p.factor=f;
+  p.counted=f===2?p.base*2:p.base/2;
+  multUsed=true;
+  perfectAlive=false;
+  closeModal(el.multModal);
+  refreshRevealBanner();
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  toast(`${p.name} ${p.factor===2?"×2":"÷2"} = ${fmt(p.counted)}`);
+}
+
+function share(){
+  const n = total();
+  const status = n === TARGET ? '✅ ¡1899 EXACTOS!' : `⚽ ${fmt(n)} / 1.899`;
+  const txt=`1899 · El XI del Barça (Sorteo #${boardNumber})\n${status}\n🎯 Intento #${attempt}\n🏅 ${rankFor(n)}\n👁 ${peekUsed?'usado':'libre'} · ⚡ ${multUsed?'usado':'libre'}`;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(()=>toast('RESULTADO COPIADO')).catch(()=>toast('RESULTADO LISTO'));
+  } else {
+    toast('RESULTADO LISTO');
+  }
+}
+
+/* ---------- Modal a11y helpers ---------- */
+function getFocusable(container){
+  return [...container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(n => n.offsetParent !== null || n === document.activeElement);
+}
+
+function openModal(bg){
+  modalFocusBefore = document.activeElement;
+  bg.classList.add('show');
+  bg.setAttribute('aria-hidden','false');
+  const dialog = bg.querySelector('.modal');
+  const focusables = getFocusable(dialog);
+  (focusables[0] || dialog).focus();
+}
+
+function closeModal(bg){
+  if(!bg.classList.contains('show')) return;
+  bg.classList.remove('show');
+  bg.setAttribute('aria-hidden','true');
+  if(modalFocusBefore && typeof modalFocusBefore.focus === 'function'){
+    try{ modalFocusBefore.focus(); }catch(_){}
+  }
+  modalFocusBefore = null;
+}
+
+function initEventDelegation(){
+  function handleCard(card, viaPeek){
+    const idx = Number(card.dataset.choiceIdx);
+    if(Number.isNaN(idx)) return;
+    if(viaPeek) revealOption(idx, card);
+    else selectPlayer(idx, card);
+  }
+  el.cards.addEventListener('click', e => {
+    const peekBtn = e.target.closest('.peek-btn');
+    const card = e.target.closest('.card');
+    if(!card || !el.cards.contains(card)) return;
+    if(peekBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      handleCard(card, true);
+      return;
+    }
+    handleCard(card, false);
+  });
+  el.cards.addEventListener('keydown', e => {
+    const card = e.target.closest('.card');
+    if(!card || !el.cards.contains(card)) return;
+    if(e.target.classList.contains('peek-btn')) return;
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      handleCard(card, false);
+    }
+  });
+
+  el.pitch.addEventListener('click', e => {
+    const slot = e.target.closest('.slot');
+    if(!slot || !el.pitch.contains(slot) || slot.disabled) return;
+    const i = Number(slot.dataset.slotIndex);
+    const pick = picks[i];
+    if(!pick) return;
+    const r = puzzle[i];
+    if(!multUsed && round<11){
+      openMultiplier(i);
+    } else {
+      toast(`${r.pos} · ${pick.name}: ${fmt(pick.counted)} partidos`);
+    }
+  });
+}
+
+function wireControls(){
+  el.nextBtn.onclick=nextRound;
+  $('#newBoardBtn').onclick=openNewBoardConfirm;
+  $('#confirmNewBoard').onclick=()=>{closeModal($('#newBoardModal'));startNewBoard(false)};
+  $('#closeNewBoard').onclick=()=>closeModal($('#newBoardModal'));
+  el.cancelPeekBtn.onclick=()=>{setPeekUI(false);toast('COMODÍN CANCELADO')};
+  el.peekJoker.onclick=openPeekInfo;
+  el.multJoker.onclick=()=>openMultiplier();
+  $('#activatePeek').onclick=armPeek;
+  $('#closePeek').onclick=()=>closeModal(el.peekModal);
+  el.multSelect.onchange=updateHalf;
+  el.doubleBtn.onclick=()=>applyFactor(2);
+  el.halfBtn.onclick=()=>applyFactor(.5);
+  $('#closeModal').onclick=()=>closeModal(el.multModal);
+  $('#topHelpBtn').onclick=()=>openModal(el.infoModal);
+  $('#closeInfo').onclick=()=>{
+    closeModal(el.infoModal);
+    if(!boardReady) scheduleInitialBoard();
+  };
+
+  ['peekModal','multModal','infoModal','newBoardModal'].forEach(id=>{
+    const bg = $('#'+id);
+    bg.addEventListener('click', e=>{
+      if(e.target.id===id) closeModal(bg);
+    });
+  });
+
+  window.addEventListener('keydown',e=>{
+    const openModalEl=document.querySelector('.modal-bg.show');
+    if(openModalEl){
+      if(e.key==='Escape'){
+        e.preventDefault();
+        closeModal(openModalEl);
+        return;
+      }
+      if(e.key==='Tab'){
+        const dialog = openModalEl.querySelector('.modal');
+        const focusables = getFocusable(dialog);
+        if(!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length-1];
+        if(e.shiftKey && document.activeElement === first){
+          e.preventDefault(); last.focus();
+        } else if(!e.shiftKey && document.activeElement === last){
+          e.preventDefault(); first.focus();
+        }
+        return;
+      }
+      // Enter must NOT dismiss multiplier modal (confirm UX)
+      if(e.key==='Enter' && openModalEl.id !== 'multModal'){
+        // allow default button activation; only auto-close info/peek when not on a button action that handles it
+        return;
+      }
+      return;
+    }
+    if(round>=11)return;
+    if(!locked&&['1','2','3'].includes(e.key)){
+      const cards=el.cards.querySelectorAll('.card');
+      const idx=Number(e.key)-1;
+      if(cards[idx])selectPlayer(idx,cards[idx]);
+    }else if(locked&&(e.key==='Enter'||e.key===' ')){
+      // Do not steal Enter/Space from other controls (jokers, nuevo sorteo, pitch…).
+      const interactive = e.target && e.target.closest
+        ? e.target.closest('button, a, input, select, textarea, [role="button"]')
+        : null;
+      if(interactive && interactive !== el.nextBtn) return;
+      e.preventDefault();
+      nextRound();
+    }
+  });
+}
+
+function scheduleInitialBoard(){
+  if(boardReady || generating) return;
+  const run = () => {
+    if(boardReady) return;
+    startNewBoard(true);
+  };
+  if('requestIdleCallback' in window){
+    requestIdleCallback(run, {timeout: 400});
+  } else {
+    setTimeout(run, 0);
+  }
+}
+
+cacheEls();
+ensurePitchSlots();
+initEventDelegation();
+wireControls();
+
+// Tamaño real de la base en el modal de reglas
+$('#poolCount').textContent = fmt(Object.values(MASTER_POOLS).reduce((a, pool) => a + pool.length, 0));
+
+// El campo ocupa el espacio libre del viewport
+fitPitch();
+let fitRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitPitch);
+});
+
+// Defer board gen so briefing paints first; also generate if modal already dismissed somehow
+if(el.infoModal.classList.contains('show')){
+  // Prefetch board in idle while user reads briefing
+  scheduleInitialBoard();
+  // Focus first dialog control
+  const dialog = el.infoModal.querySelector('.modal');
+  const focusables = getFocusable(dialog);
+  (focusables[0] || dialog).focus();
+} else {
+  scheduleInitialBoard();
+}
+</script>
+</body>
+</html>
