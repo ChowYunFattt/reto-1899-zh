@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>1899 · 巴萨历史十一人</title>
+<!-- 本地汉化单文件版：内联 CSS/JS 与 SVG 头像，无任何外部依赖。 -->
+<style>
+:root{
+  --navy:#07173a;--navy2:#0b2b68;--blue:#0d6eea;--blue2:#19a0ff;--red:#d71958;
+  --gold:#ffd83d;--cream:#fff2a8;--cyan:#62eaff;--green:#42e8a5;--danger:#ff4d71;
+  --ink:#fff;--muted:#b9c9ef;
+  --px:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei","Noto Sans SC",monospace;
+  --ui:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  /* 球场高度：由 fitPitch() 根据视口剩余空间动态调整 */
+  --pitch-h:300px;
+  --fig:clamp(28px,calc(var(--pitch-h) * .135),48px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#020a1c;color:var(--ink);font-family:var(--ui)}
+body{
+  background:radial-gradient(circle at 50% -8%,#194ba66e 0,transparent 34%),linear-gradient(#04102b,#020713 86%);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:6px 6px;opacity:.22;
+}
+@media (max-width:720px){
+  body:before{opacity:.1;background-size:8px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  body:before{display:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+button,select{font:inherit}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.page{padding:calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(10px + var(--safe-left));position:relative;z-index:1}
+.machine{
+  position:relative;width:min(940px,100%);margin:auto;
+  border:3px solid #0d74e6;background:#081b46;
+  box-shadow:0 0 0 3px #02102b,0 0 0 5px #224f9e,0 20px 60px #000a,0 0 36px #0a71db55;
+}
+.machine:before,.machine:after{content:"";position:absolute;z-index:20;pointer-events:none}
+.machine:before{inset:0;border:1px solid #72bbff55}
+.machine:after{
+  left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--blue2) 0 20px,var(--red) 20px 40px,var(--gold) 40px 50px);
+}
+
+/* 顶部栏：单行布局 */
+.hero{
+  position:relative;display:flex;align-items:center;gap:10px;padding:10px 16px 8px;overflow:hidden;
+  background:linear-gradient(180deg,#0969d6 0%,#06458e 60%,#081b46 100%);
+}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky:before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:70%;
+  background:repeating-linear-gradient(90deg,#c81458 0 9px,#0c56bb 9px 18px,#c81458 18px 27px,#052e72 27px 36px);
+  clip-path:polygon(0 38%,7% 22%,14% 38%,22% 18%,30% 32%,39% 14%,48% 30%,56% 16%,64% 34%,73% 18%,82% 34%,91% 20%,100% 38%,100% 100%,0 100%);
+  opacity:.45;
+}
+.brand{position:relative;z-index:2;display:flex;align-items:center;gap:8px;min-width:0}
+.num{
+  /* 桌面端字号 */
+  font-family:var(--px);font-size:clamp(34px,4.8vw,50px);line-height:.85;font-weight:900;
+  letter-spacing:-.07em;color:var(--gold);flex-shrink:0;
+  text-shadow:3px 0 #8f4a00,-3px 0 #8f4a00,0 3px #8f4a00,0 -3px #8f4a00,5px 5px #031431;
+}
+.name{
+  min-width:0;padding:4px 9px 3px;background:#06112f;border:2px solid #fff;box-shadow:3px 3px 0 #020819;
+  font-family:var(--px);font-size:clamp(11.5px,1.7vw,16px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-right{position:relative;z-index:2;margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.meta{
+  height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;
+  background:#07112f;border:2px solid var(--red);box-shadow:2px 2px 0 #020819;
+}
+.meta small{font-family:var(--px);font-size:9px;font-weight:900;letter-spacing:.06em;color:var(--cyan)}
+.meta b{font-family:var(--px);font-size:20px;line-height:1;color:var(--gold);text-shadow:1px 1px 0 #8c4e00}
+/* 桌面端目标显示在计分板；移动端显示在顶部栏 */
+.hero .meta{display:none}
+.attempt-badge{
+  height:30px;display:flex;align-items:center;gap:4px;padding:0 6px;
+  background:#07112f;border:2px solid #3d6bb5;
+  font-family:var(--px);font-size:9.5px;font-weight:900;color:#fff;white-space:nowrap;
+}
+.attempt-badge[hidden]{display:none}
+/* 尝试次数徽章 */
+.att-long{text-transform:uppercase}
+.att-short{display:none}
+.icon-btn{
+  height:30px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#07112e;border:2px solid var(--cyan);color:var(--cyan);box-shadow:2px 2px 0 #020819;
+  font-family:var(--px);font-size:14px;font-weight:900;cursor:pointer;
+}
+/* 桌面端显示按钮文字；移动端仅显示图标 */
+.btn-txt{font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.icon-btn:hover{background:var(--cyan);color:#04102b}
+.icon-btn.gold{border-color:var(--gold);color:var(--gold)}
+.icon-btn.gold:hover{background:var(--gold);color:#1d1400}
+
+/* 计分板：单行四栏 */
+.hud-sticky{position:sticky;top:0;z-index:35;box-shadow:0 4px 12px #0008}
+.statusbar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#061435;border-top:2px solid #112e70;border-bottom:2px solid #112e70;
+}
+.status-cell{
+  padding:5px 8px;display:flex;align-items:baseline;justify-content:center;gap:8px;
+  border-right:2px solid #173c86;min-width:0;
+}
+.status-cell:last-child{border-right:0}
+.status-cell .k{
+  font-family:var(--px);font-size:9px;font-weight:900;letter-spacing:.05em;
+  color:var(--muted);text-transform:uppercase;white-space:nowrap;
+}
+.status-cell .v{font-family:var(--px);font-size:19px;font-weight:900;color:#fff;white-space:nowrap}
+.status-cell:has(.k2){align-items:center}
+.status-cell .k.k2{line-height:1.05;text-align:right}
+.status-cell.meta-cell{background:#07112f;box-shadow:inset 3px 0 0 var(--red)}
+.status-cell.meta-cell .k{color:var(--cyan)}
+.status-cell.meta-cell .v{color:var(--gold);text-shadow:1px 1px 0 #8c4e00}
+.status-cell .v.gold{color:var(--gold)}
+.status-cell .v.cyan{color:var(--cyan)}
+.status-cell.hot .v{color:var(--danger)}
+.status-cell.exact .v{color:var(--green)}
+
+/* 轮次 + 候选卡牌 + 操作栏 */
+.choice-zone{
+  padding:7px 12px 9px;
+  background:linear-gradient(180deg,#0a2b68,#0a2256 70%,#071b47);
+}
+.round-strip{
+  height:26px;margin-bottom:7px;display:flex;align-items:center;gap:8px;min-width:0;
+  font-family:var(--px);font-weight:900;text-transform:uppercase;
+}
+#roundBadge{flex-shrink:0;padding:1px 6px;background:var(--red);color:#fff;border:2px solid #fff;font-size:11.5px}
+.round-strip .position{flex:1;min-width:0;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round-dots{display:flex;gap:4px;flex-shrink:0}
+.r-dot{width:8px;height:8px;background:#173470;border:1px solid #4978cc}
+.r-dot.done{background:var(--green);border-color:#fff}
+.r-dot.current{background:var(--gold);border-color:#fff;transform:scale(1.2)}
+.board-tag{
+  flex-shrink:0;padding:2px 6px;background:#06112fcc;border:1px solid #3562b5;
+  font-size:9.5px;color:var(--cream);
+}
+.choice-title{flex-shrink:0;font-size:10.5px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
+.cancel-peek{
+  display:none;flex-shrink:0;padding:1px 7px;background:var(--red);color:#fff;border:2px solid #fff;
+  font-family:var(--px);font-size:10px;font-weight:900;cursor:pointer;
+}
+.peek-active .cancel-peek{display:inline-block}
+.peek-active .choice-title{color:var(--gold)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{
+  position:relative;height:88px;padding:0;display:flex;flex-direction:row;overflow:hidden;
+  border:3px solid #56b8ff;background:#0d3478;color:#fff;cursor:pointer;text-align:left;
+  box-shadow:3px 3px 0 #020a1d,0 0 0 2px #06336f inset;transition:.12s;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card.selected{border-color:var(--gold);box-shadow:3px 3px 0 #020a1d,0 0 14px #ffd83d99}
+.card.revealed{border-color:var(--cyan)}
+.card.disabled{opacity:.28;pointer-events:none;transform:none}
+.card-art{
+  position:relative;width:78px;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(180deg,#1a5cb3,#173c84 70%,#102e68);border-right:2px solid #173f86;
+}
+.card-art:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,#ffffff08 0 6px,transparent 6px 12px);
+}
+.card-id{
+  position:absolute;left:5px;top:3px;z-index:3;
+  font-family:var(--px);font-size:10px;font-weight:900;color:var(--cream);
+}
+.avatar-wrap{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:60px;height:63px;z-index:2;
+}
+.avatar-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 #04102b)}
+.card-info{
+  flex:1;min-width:0;padding:6px 10px;background:#071c4b;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+}
+.pname{
+  font-family:var(--px);font-size:13.5px;line-height:1.15;font-weight:900;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;
+}
+.pname-orig{
+  font-family:var(--ui);font-size:10px;line-height:1.1;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card .value{font-family:var(--px);font-size:17px;font-weight:900;color:var(--gold)}
+.peek-btn{
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  display:none;z-index:8;padding:3px 6px;white-space:nowrap;
+  background:#081833;border:2px solid var(--cyan);color:var(--cyan);
+  font-family:var(--px);font-size:9px;font-weight:900;cursor:pointer;
+  appearance:none;-webkit-appearance:none;margin:0;line-height:1.1;
+}
+.peek-mode .peek-btn{display:block}
+.card.revealed .peek-btn{display:none}
+
+.action-bar{margin-top:9px;display:flex;align-items:center;gap:10px}
+.jokerbox{
+  position:relative;height:40px;padding:0 12px;display:flex;align-items:center;gap:7px;
+  background:#07112f;border:2px solid #244c98;box-shadow:2px 2px 0 #020819;color:#fff;cursor:pointer;
+  font-family:var(--px);font-weight:900;
+}
+.jk-head{
+  flex-shrink:0;font-family:var(--px);font-size:10px;font-weight:900;letter-spacing:.05em;
+  color:var(--muted);text-transform:uppercase;
+}
+.jokerbox:hover:not([aria-disabled="true"]){border-color:var(--gold)}
+/* 不可用时仍可点击以弹出原因说明 */
+.jokerbox[aria-disabled="true"]{opacity:.35}
+.jk-ico{font-size:14px;white-space:nowrap}
+.jk-lbl{font-size:10px;color:var(--cyan);text-transform:uppercase;white-space:nowrap}
+.badge1{
+  position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--red);
+  border:2px solid #fff;font-family:var(--px);font-size:8.5px;font-weight:900;color:#fff;
+}
+.btn{border:0;cursor:pointer;font-weight:900}
+.next{
+  margin-left:auto;height:40px;padding:0 18px;background:var(--gold);color:#211700;
+  border:3px solid #fff;box-shadow:3px 3px 0 #6d4300;
+  font-family:var(--px);font-size:12px;text-transform:uppercase;white-space:nowrap;
+}
+.next:not(:disabled):hover{filter:brightness(1.08)}
+.next:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+/* 横向 4-3-3 球场 · 自适应高度 */
+.pitch-zone{padding:8px 12px 12px;background:#071b47}
+.pitch{
+  position:relative;height:var(--pitch-h);max-width:780px;margin:auto;
+  background:repeating-linear-gradient(90deg,#11924f 0 10%,#0b7f45 10% 20%);
+  border:3px solid #e7fff1;box-shadow:0 0 0 3px #094f36,4px 4px 0 #020a1d;overflow:hidden;
+}
+.pitch:before{content:"";position:absolute;inset:4% 3%;border:2px solid #ffffffbb;pointer-events:none}
+.pitch:after{content:"";position:absolute;left:50%;top:4%;bottom:4%;border-left:2px solid #ffffffa8;pointer-events:none}
+.circle{
+  position:absolute;left:50%;top:50%;width:min(78px,22%);aspect-ratio:1;
+  border:2px solid #ffffffa8;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.area-left,.area-right{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:14%;height:54%;border:2px solid #ffffff99;pointer-events:none;
+}
+.area-left{left:3%;border-left:0}
+.area-right{right:3%;border-right:0}
+.goal-left,.goal-right{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:5%;height:26%;border:2px solid #ffffff88;pointer-events:none;
+}
+.goal-left{left:3%;border-left:0}
+.goal-right{right:3%;border-right:0}
+.pitch-mark{
+  position:absolute;left:4%;bottom:5%;z-index:1;pointer-events:none;
+  font-family:var(--px);font-size:9px;font-weight:900;color:#ffffff8c;letter-spacing:.08em;
+}
+
+.slot{
+  position:absolute;transform:translate(-50%,-50%);width:104px;
+  text-align:center;z-index:2;
+  appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;margin:0;
+  color:inherit;font:inherit;cursor:default;
+}
+.slot.done{cursor:pointer}
+.slot.done:hover .pitch-figure,.slot.done:focus-visible .pitch-figure{transform:scale(1.1)}
+.slot:focus{outline:none}
+.slot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.slot.active{z-index:5}
+.pitch-figure{
+  position:relative;width:var(--fig);height:calc(var(--fig) * 1.04);margin:auto;
+  filter:drop-shadow(0 3px 0 #042514);
+  transition:transform .15s;
+}
+.slot:not(.done):not(.active) .pitch-figure{opacity:.55}
+.slot.active .pitch-figure{
+  filter:drop-shadow(0 0 7px #ffd83d) drop-shadow(0 3px 0 #042514);
+  transform:scale(1.12);
+}
+.pitch-figure .avatar-host,.pitch-figure svg{width:100%;height:100%;display:block}
+.pos-pill{
+  position:absolute;left:-6px;top:0;
+  background:#06112ff0;border:1px solid #ffffffaa;border-radius:2px;
+  padding:1px 3px;font-family:var(--px);font-size:8px;font-weight:900;color:#fff;
+  letter-spacing:.02em;white-space:nowrap;pointer-events:none;
+}
+.slot.active .pos-pill{border-color:var(--gold);color:var(--gold)}
+.mult-tag{
+  position:absolute;right:-6px;top:0;background:var(--gold);color:#1d1400;
+  border:1.5px solid #06112f;border-radius:2px;
+  font-family:var(--px);font-size:8px;font-weight:900;padding:0 3px;
+}
+.slot-name{
+  margin-top:2px;display:inline-block;max-width:100%;padding:2px 5px;
+  background:#05122ef2;border:1px solid #ffffff55;border-radius:3px;
+  font-family:var(--px);font-size:10px;font-weight:900;
+  line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;
+}
+.slot.swap-highlight .slot-name{border-color:var(--cyan);color:var(--cyan);background:#041c38}
+.slot-value{
+  margin-top:1px;font-family:var(--px);font-size:12.5px;font-weight:900;
+  color:var(--gold);text-shadow:2px 2px 0 #042212,-1px -1px 0 #042212;
+}
+.slot-name:empty,.slot-value:empty{display:none}
+
+/* 弹窗 */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:60;background:#020611eb;
+  align-items:center;justify-content:center;padding:14px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  width:min(500px,100%);max-height:92vh;overflow-y:auto;
+  background:#0a2258;border:4px solid #55b8ff;
+  box-shadow:0 0 0 3px #04102b,8px 8px 0 #020819;padding:16px 18px;
+}
+.modal .tag{font-family:var(--px);font-size:10px;font-weight:900;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+.modal h3{margin:4px 0 8px;font-family:var(--px);font-size:clamp(19px,4vw,24px);font-weight:900;color:var(--gold);text-transform:uppercase}
+.modal p{font-size:14.5px;line-height:1.45;color:#e1e9ff;margin:0 0 10px}
+.modal .example{
+  padding:9px 11px;background:#07112f;border:2px solid #244b93;
+  font-family:var(--px);font-size:10.5px;line-height:1.55;color:#d9e4ff;
+}
+.steps-grid{display:grid;gap:6px;margin:10px 0}
+.step-item{
+  display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;
+  padding:7px 10px;background:#071336;border:2px solid #20468f;
+}
+.step-num{
+  width:28px;height:28px;background:var(--red);border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--px);font-size:13px;font-weight:900;color:#fff;
+}
+.step-txt{font-size:13.5px;line-height:1.35;color:#e6eeff}
+.step-txt b{color:var(--gold);font-family:var(--px);font-size:11.5px}
+.modal-note{font-size:12.5px!important;color:var(--muted)!important}
+.modal-reason{
+  padding-left:8px;border-left:3px solid var(--gold);
+  font-family:var(--px);font-size:11.5px!important;font-weight:900;color:var(--gold)!important;text-transform:uppercase;
+}
+.modal select{
+  width:100%;margin-top:4px;padding:10px;background:#07112f;
+  color:#fff;border:2px solid #3f72c5;font-weight:700;
+}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal-actions button{
+  flex:1;padding:11px 14px;border:3px solid #fff;background:var(--gold);
+  color:#1d1400;font-family:var(--px);font-size:11px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 #5e3b00;
+}
+.modal-actions button:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.modal-actions .ghost{background:#07112f;color:#fff;border-color:#3d6bb5;box-shadow:none}
+
+/* 结算界面 */
+.end{
+  display:none;padding:12px 14px 12px;background:linear-gradient(180deg,#0a2b68,#071b47);
+  text-align:center;border-top:3px solid #173e85;
+}
+.end.show{display:block}
+.end-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.end .icon{font-size:32px;line-height:1}
+.end .big{
+  font-family:var(--px);font-size:clamp(24px,4.5vw,38px);font-weight:900;
+  color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 #02102b;
+}
+.end.win .big{color:var(--gold)}
+.end .rank{
+  display:inline-block;padding:4px 9px;background:#07112f;
+  border:2px solid #fff;font-family:var(--px);font-size:10px;font-weight:900;text-transform:uppercase;color:var(--cyan);
+}
+.end-summary{max-width:680px;margin:6px auto 0;font-family:var(--px);font-size:11px;font-weight:900;line-height:1.4;color:#e2e9fb;text-transform:uppercase}
+.end .result-num{color:var(--gold)}
+.end-actions{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.end-actions button{
+  padding:10px 14px;border:3px solid #fff;background:var(--gold);color:#1d1400;
+  font-family:var(--px);font-size:11px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 #020819;text-transform:uppercase;
+}
+.end-actions button:hover{filter:brightness(1.08)}
+.end-actions .retry{background:var(--red);color:#fff}
+.end-actions .secondary{background:#0b265c;color:#fff;border-color:#56b8ff}
+
+.coach-box{
+  max-width:740px;margin:10px auto 0;padding:10px 12px;
+  background:#06122f;border:2px solid #2b59b0;text-align:left;
+  box-shadow:4px 4px 0 #020819;
+}
+.coach-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-family:var(--px);font-size:11px;font-weight:900;color:var(--cyan);
+  text-transform:uppercase;border-bottom:1px solid #1b3d7d;padding-bottom:5px;margin-bottom:7px;
+}
+.coach-badge{
+  padding:2px 7px;background:#0d2c6c;border:1px solid var(--gold);
+  color:var(--gold);font-size:9.5px;
+}
+.hint-list{display:grid;gap:5px}
+.hint-item{
+  padding:6px 9px;background:#091c47;border-left:3px solid var(--gold);
+  font-size:13px;line-height:1.35;color:#e8f0ff;
+}
+.hint-item b{color:var(--gold);font-family:var(--px);font-size:11.5px}
+.hint-item .pos-tag{
+  display:inline-block;padding:1px 5px;margin-right:5px;
+  background:var(--red);color:#fff;font-family:var(--px);font-size:9.5px;font-weight:900;
+}
+.hint-item.joker-tip{border-left-color:var(--green);background:#072438}
+.reveal-all-btn{
+  margin-top:7px;padding:6px 10px;background:#0c275e;color:var(--cyan);
+  border:1px solid var(--cyan);font-family:var(--px);font-size:9.5px;font-weight:900;
+  cursor:pointer;text-transform:uppercase;
+}
+.reveal-all-btn:hover{background:var(--cyan);color:#04102b}
+.full-route-list{display:none;margin-top:7px;gap:5px}
+.full-route-list.show{display:grid}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(18px + var(--safe-bottom));z-index:80;transform:translate(-50%,90px);
+  opacity:0;padding:9px 13px;background:#07112f;border:3px solid var(--gold);
+  font-family:var(--px);font-size:11px;font-weight:900;transition:.2s;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .toast{transition:none}
+}
+
+/* 移动端适配 */
+@media(max-width:720px){
+  .page{padding:0 0 var(--safe-bottom)}
+  .machine{border-left:0;border-right:0;border-top:0;box-shadow:none}
+  .hero{padding:8px 8px 6px;gap:6px}
+  .brand{gap:6px}
+  .num{font-size:26px;text-shadow:2px 0 #8f4a00,-2px 0 #8f4a00,0 2px #8f4a00,0 -2px #8f4a00,4px 4px #031431}
+  .name{font-size:9.5px;padding:2px 5px;box-shadow:2px 2px 0 #020819}
+  .hero-right{gap:5px}
+  .hero .meta{display:flex}
+  .meta{height:28px;padding:0 6px;gap:4px}
+  .meta small{font-size:8px}
+  .meta b{font-size:16px}
+  .attempt-badge{height:28px;font-size:8.5px;padding:0 4px}
+  .icon-btn{width:30px;height:28px;padding:0;font-size:13px}
+  .btn-txt{display:none}
+  .att-long{display:none}
+  .att-short{display:inline}
+}
+@media(max-width:400px){
+  /* 窄屏顶部栏紧凑排布 */
+  .hero{gap:4px;padding:8px 6px 6px}
+  .brand{gap:4px}
+  .num{font-size:24px}
+  .name{font-size:9px;padding:2px 4px}
+  .hero-right{gap:3px}
+  .meta{padding:0 4px;gap:3px}
+  .meta b{font-size:15px}
+  .attempt-badge{padding:0 3px;gap:3px}
+  .icon-btn{width:27px}
+  /* 小屏规则弹窗无需内部滚动 */
+  .modal-bg{padding:8px}
+  .modal{max-height:96vh;padding:12px 14px}
+  .steps-grid{margin:8px 0}
+  .step-item{padding:5px 8px}
+  /* 小屏卡牌两行名称适配 */
+  .card-info{padding:4px 4px 5px}
+  .pname{font-size:10.5px}
+}
+@media(max-width:370px){
+  .pname{font-size:9.5px;letter-spacing:-.02em}
+}
+@media(max-width:720px){
+
+  .statusbar{grid-template-columns:repeat(3,1fr)}
+  .status-cell.meta-cell{display:none}
+  .status-cell{padding:5px 4px;gap:5px}
+  .status-cell .k{font-size:8px}
+  .status-cell .v{font-size:15px}
+
+  .choice-zone{padding:6px 8px 8px}
+  .round-strip{height:24px;margin-bottom:6px;gap:6px}
+  .round-dots,.board-tag{display:none}
+  #roundBadge{font-size:10.5px;padding:1px 5px}
+  .round-strip .position{font-size:11.5px}
+  .choice-title{font-size:9.5px;letter-spacing:.03em}
+
+  .cards{gap:6px}
+  .card{height:114px;flex-direction:column}
+  .card:hover{transform:none}
+  .card-art{width:auto;height:48px;border-right:0;border-bottom:2px solid #173f86}
+  .avatar-wrap{width:44px;height:46px}
+  .card-id{font-size:9px;left:4px;top:2px}
+  .card-info{padding:4px 6px 5px;gap:2px;justify-content:space-between}
+  .pname{font-size:11px;line-height:1.1}
+  .card .value{font-size:15px}
+  .peek-btn{font-size:8.5px;padding:2px 5px;bottom:3px}
+
+  .action-bar{margin-top:8px;gap:8px}
+  .jk-head{font-size:8.5px}
+  .jokerbox{height:38px;padding:0 11px}
+  .jk-lbl{display:none}
+  .next{height:38px;padding:0 14px;font-size:11.5px}
+
+  .pitch-zone{padding:6px 6px 8px}
+  .slot{width:84px}
+  .pos-pill{font-size:7px;padding:0 2px;left:-4px}
+  .slot-name{font-size:8.5px;padding:1px 3px}
+  .slot-value{font-size:10.5px}
+  .end{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="machine">
+  <!-- 顶部栏 -->
+  <header class="hero">
+    <div class="sky"></div>
+    <div class="brand">
+      <div class="num">1899</div>
+      <div class="name">巴萨历史十一人</div>
+    </div>
+    <div class="hero-right">
+      <div class="meta" title="正式比赛出场总数精确目标"><small>目标</small><b>1,899</b></div>
+      <div class="attempt-badge" id="attemptBadge" title="当前题板的尝试次数"><span class="att-long">第 </span><span class="att-short" aria-hidden="true">#</span><span id="attempt">1</span><span class="att-long"> 次</span></div>
+      <button type="button" class="icon-btn gold" id="newBoardBtn" title="重新抽签：更换全新球员阵容" aria-label="重新抽签"><span aria-hidden="true">🎲</span><span class="btn-txt">换一局</span></button>
+      <button type="button" class="icon-btn" id="topHelpBtn" title="游戏规则" aria-label="游戏规则"><span aria-hidden="true">?</span><span class="btn-txt">规则</span></button>
+    </div>
+  </header>
+
+  <!-- 计分板 -->
+  <div class="hud-sticky">
+    <section class="statusbar" aria-label="计分板">
+      <div class="status-cell meta-cell" title="正式比赛出场总数精确目标"><div class="k">目标</div><div class="v">1,899</div></div>
+      <div class="status-cell"><div class="k">当前总计</div><div class="v gold" id="sum">0</div></div>
+      <div class="status-cell" id="gapMetric"><div class="k" id="gapLabel">还差</div><div class="v" id="gap">1,899</div></div>
+      <div class="status-cell" title="剩余位置每人需场均出场数"><div class="k k2">剩余<br>场均</div><div class="v cyan" id="avgNeeded">~173</div></div>
+    </section>
+  </div>
+
+  <!-- 轮次、卡牌与操作栏 -->
+  <section class="choice-zone" id="playPanel">
+    <div class="round-strip" id="choiceHeader">
+      <div id="roundBadge">1/11</div>
+      <div class="position" id="positionTitle">门将</div>
+      <div class="round-dots" id="roundDots" aria-hidden="true"></div>
+      <span class="board-tag" id="boardTag">抽签中</span>
+      <div class="choice-title" id="choiceTitle">3 选 1</div>
+      <button type="button" class="cancel-peek" id="cancelPeekBtn" aria-label="取消锦囊">✕</button>
+    </div>
+
+    <div class="cards" id="cards" role="group" aria-label="本轮候选球员"></div>
+
+    <div class="action-bar">
+      <div class="jk-head" aria-hidden="true">锦囊</div>
+      <button class="jokerbox" id="peekJoker" type="button" title="锦囊：签约前偷看 1 张卡牌的出场数" aria-label="偷看场次锦囊，限用1次"><span class="jk-ico" aria-hidden="true">👁</span><span class="jk-lbl">偷看场次</span><span class="badge1" aria-hidden="true">1</span></button>
+      <button class="jokerbox" id="multJoker" type="button" title="锦囊：将一名已签约球员的出场数翻倍或减半（也可直接点击球场上的球员）" aria-label="翻倍或减半锦囊，限用1次"><span class="jk-ico" aria-hidden="true">×2·÷2</span><span class="jk-lbl">改写场次</span><span class="badge1" aria-hidden="true">1</span></button>
+      <div class="sr-only" id="revealBanner" aria-live="polite"></div>
+      <button type="button" class="btn next" id="nextBtn" disabled>下一轮 →</button>
+    </div>
+  </section>
+
+  <!-- 结算界面 -->
+  <section class="end" id="endPanel"></section>
+
+  <!-- 4-3-3 球场 -->
+  <section class="pitch-zone" aria-label="你的首发十一人">
+    <div class="pitch" id="pitch">
+      <div class="area-left"></div>
+      <div class="goal-left"></div>
+      <div class="circle"></div>
+      <div class="area-right"></div>
+      <div class="goal-right"></div>
+      <div class="pitch-mark" aria-hidden="true">4-3-3</div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- 玩法说明 -->
+<div class="modal-bg show" id="infoModal" role="presentation" aria-hidden="false">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" tabindex="-1">
+    <div class="tag">玩法说明</div>
+    <h3 id="infoModalTitle">巴萨 1899 终极挑战</h3>
+    <p>组建一套<b>巴萨历史十一人（4-3-3 阵型）</b>，让 11 名球员的正式比赛出场次数总和<b>恰好等于 1,899</b>（巴塞罗那俱乐部成立年份）。</p>
+    <div class="steps-grid">
+      <div class="step-item"><div class="step-num">1</div><div class="step-txt"><b>盲选签约</b> · 每个位置 3 选 1，签约后才会揭晓该球员的巴萨正式比赛出场数。</div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-txt"><b>合理搭配</b> · 用哈维（780 场）等功勋传奇搭配阿圭罗（5 场）等短期效力的球员来控分。</div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-txt"><b>两大锦囊</b> · 👁 可偷看 1 张卡牌的出场数；×2·÷2 可将一名已签约球员的场次翻倍或减半（也可直接点击球场上的球员）。每项限用 1 次。</div></div>
+    </div>
+    <div class="example">🏆 <b>传奇称号</b>：首次尝试且不使用任何锦囊精准凑满 1,899！如果失败，可在当前题板反复重试，尝试次数会累计记录。</div>
+    <p class="modal-note">点击 🎲 可抽取全新题板：系统保证每局至少存在一种精确解。内置 <span id="poolCount">350</span> 位巴萨历史球员数据库。</p>
+    <div class="modal-actions">
+      <button type="button" id="closeInfo">开始挑战</button>
+    </div>
+  </div>
+</div>
+
+<!-- 重新抽签确认弹窗 -->
+<div class="modal-bg" id="newBoardModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newBoardModalTitle" tabindex="-1">
+    <div class="tag">开启新局</div>
+    <h3 id="newBoardModalTitle">🎲 重新抽签</h3>
+    <p>将重新随机抽取 11 个位置的<b>全新候选球员</b>。系统保证每个题板至少存在一种 1,899 精确解。</p>
+    <p class="modal-note" id="newBoardWarn">当前对局进度将会丢失，尝试次数将重置为第 1 次。</p>
+    <div class="modal-actions">
+      <button type="button" id="confirmNewBoard">确认换局</button>
+      <button type="button" class="ghost" id="closeNewBoard">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 锦囊 1：偷看场次 -->
+<div class="modal-bg" id="peekModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="peekModalTitle" tabindex="-1">
+    <div class="tag">锦囊 · 每局限用 1 次</div>
+    <h3 id="peekModalTitle">👁 偷看场次</h3>
+    <p>启用后，点击本轮 3 张卡牌中的任意 1 张，即可在<b>签约前偷看</b>其出场次数。偷看后你仍可自由签约该球员或其他人选。</p>
+    <p class="modal-note">使用任何锦囊将无法获得“传奇”称号。</p>
+    <p class="modal-reason" id="peekReason" hidden></p>
+    <div class="modal-actions">
+      <button type="button" id="activatePeek">启用</button>
+      <button type="button" class="ghost" id="closePeek">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 锦囊 2：×2 · ÷2 改写场次 -->
+<div class="modal-bg" id="multModal" role="presentation" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="multModalTitle" tabindex="-1">
+    <div class="tag">锦囊 · 每局限用 1 次</div>
+    <h3 id="multModalTitle">×2 · ÷2 改写场次</h3>
+    <p>选择一名<b>已签约球员</b>，将其出场数翻倍（×2）或减半（÷2，仅限偶数场次）。修改后的数值将计入你的总分。</p>
+    <p class="modal-note">使用任何锦囊将无法获得“传奇”称号。</p>
+    <p class="modal-reason" id="multReason" hidden></p>
+    <div id="multControls">
+      <label class="sr-only" for="multSelect">已签约球员</label>
+      <select id="multSelect"></select>
+      <div class="example" id="multPreview" style="margin-top:10px"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="doubleBtn">×2</button>
+      <button type="button" id="halfBtn">÷2</button>
+      <button type="button" class="ghost" id="closeModal">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+const TARGET = 1899;
+
+/* =========================================================================
+   巴塞罗那足球俱乐部历史球员数据库（按 4-3-3 阵型位置分类）
+   正式比赛出场数据（1 至 780 场）
+   ========================================================================= */
+const POSITION_SLOTS = [
+  { pos: "门将", label: "门将", poolKey: "POR" },
+  { pos: "右卫", label: "右边后卫", poolKey: "LD" },
+  { pos: "中卫", label: "右中后卫", poolKey: "DFC" },
+  { pos: "中卫", label: "左中后卫", poolKey: "DFC" },
+  { pos: "左卫", label: "左边后卫", poolKey: "LI" },
+  { pos: "后腰", label: "防守型中场（后腰）", poolKey: "MCD" },
+  { pos: "中前", label: "中前卫", poolKey: "MC" },
+  { pos: "前腰", label: "前腰 / 进攻型中场", poolKey: "MCO" },
+  { pos: "右边", label: "右边锋", poolKey: "ED" },
+  { pos: "中锋", label: "中锋", poolKey: "DC" },
+  { pos: "左边", label: "左边锋", poolKey: "EI" }
+];
+
+const MASTER_POOLS = {
+  POR: [
+    {"name":"维克托·巴尔德斯","orig":"Víctor Valdés","short":"巴尔德斯","apps":540,"style":"buzz","kit":"gk-black"},
+    {"name":"马克-安德烈·特尔施特根","orig":"Marc-André ter Stegen","short":"特尔施特根","apps":423,"hair":"#b88b4a","style":"parted","kit":"gk-green"},
+    {"name":"安多尼·苏比萨雷塔","orig":"Andoni Zubizarreta","short":"苏比萨雷塔","apps":410,"style":"short","kit":"gk-green"},
+    {"name":"安东尼·拉马莱茨","orig":"Antoni Ramallets","short":"拉马莱茨","apps":388,"style":"parted","kit":"gk-black"},
+    {"name":"萨尔瓦多·萨杜尔尼","orig":"Salvador Sadurní","short":"萨杜尔尼","apps":334,"style":"parted","kit":"gk-yellow"},
+    {"name":"佩略·阿托拉","orig":"Pello Artola","short":"阿托拉","apps":249,"style":"curly","kit":"gk-green"},
+    {"name":"胡安·何塞·诺格斯","orig":"Juan José Nogués","short":"诺格斯","apps":202,"style":"parted","kit":"gk-orange"},
+    {"name":"胡安·桑布迪奥·贝拉斯科","orig":"Juan Zambudio Velasco","short":"贝拉斯科","apps":199,"style":"parted","kit":"gk-yellow"},
+    {"name":"哈维尔·乌鲁蒂","orig":"Javier Urruti","short":"乌鲁蒂","apps":183,"hair":"#3a2416","style":"curly","kit":"gk-yellow"},
+    {"name":"米格尔·雷纳","orig":"Miguel Reina","short":"雷纳","apps":161,"style":"short","kit":"gk-green"},
+    {"name":"埃米尔·瓦尔特","orig":"Emil Walter","short":"瓦尔特","apps":148,"hair":"#a97b42","style":"parted","kit":"gk-orange"},
+    {"name":"鲁德·赫斯普","orig":"Ruud Hesp","short":"赫斯普","apps":146,"hair":"#c79a52","style":"parted","kit":"gk-orange"},
+    {"name":"卡莱斯·布斯克茨","orig":"Carles Busquets","short":"卡·布斯克茨","apps":126,"style":"curly","kit":"gk-green"},
+    {"name":"佩雷·巴伦蒂·莫拉","orig":"Pere Valentí Mora","short":"莫拉","apps":99,"style":"mustache","kit":"gk-yellow"},
+    {"name":"何塞·曼努埃尔·佩苏多","orig":"José Manuel Pesudo","short":"佩苏多","apps":94,"style":"parted","kit":"gk-green"},
+    {"name":"何塞·曼努埃尔·平托","orig":"José Manuel Pinto","short":"平托","apps":91,"skin":"#d9a37c","style":"long","kit":"gk-yellow"},
+    {"name":"克劳迪奥·布拉沃","orig":"Claudio Bravo","short":"布拉沃","apps":75,"skin":"#dca67e","style":"short","kit":"gk-yellow"},
+    {"name":"罗伯托·博纳诺","orig":"Roberto Bonano","short":"博纳诺","apps":75,"style":"parted","kit":"gk-orange"},
+    {"name":"维托尔·拜亚","orig":"Vítor Baía","short":"拜亚","apps":55,"style":"wavy","kit":"gk-green"},
+    {"name":"霍安·加西亚","orig":"Joan García","short":"霍·加西亚","apps":45,"hair":"#6b4426","style":"wavy","kit":"gk-green"},
+    {"name":"沃伊切赫·什琴斯尼","orig":"Wojciech Szczesny","short":"什琴斯尼","apps":39,"hair":"#8f6339","style":"parted","kit":"gk-black"},
+    {"name":"弗朗西斯克·阿尔瑙","orig":"Francesc Arnau","short":"弗·阿尔瑙","apps":36,"style":"short","kit":"gk-orange"},
+    {"name":"亚斯珀·西莱森","orig":"Jasper Cillessen","short":"西莱森","apps":34,"hair":"#b88948","style":"parted","kit":"gk-yellow"},
+    {"name":"阿尔伯特·霍尔克拉","orig":"Albert Jorquera","short":"霍尔克拉","apps":31,"style":"short","kit":"gk-green"},
+    {"name":"赫苏斯·马里亚诺·安戈伊","orig":"Jesús Mariano Angoy","short":"安戈伊","apps":18,"style":"short","kit":"gk-orange"},
+    {"name":"胡伦·洛佩特吉","orig":"Julen Lopetegui","short":"洛佩特吉","apps":13,"style":"wavy","kit":"gk-green"},
+    {"name":"吕什蒂·雷奇贝尔","orig":"Rüştü Reçber","short":"鲁斯图","apps":9,"style":"long","kit":"gk-yellow"},
+    {"name":"约尔迪·马西普","orig":"Jordi Masip","short":"马西普","apps":7,"style":"buzz","kit":"gk-green"},
+    {"name":"奥耶尔·奥拉萨瓦尔","orig":"Oier Olazábal","short":"奥拉萨瓦尔","apps":6,"style":"short","kit":"gk-orange"},
+    {"name":"罗伯特·恩克","orig":"Robert Enke","short":"恩克","apps":4,"hair":"#69482a","style":"short","kit":"gk-black"},
+    {"name":"豪梅·乌格特","orig":"Jaume Huguet","short":"乌格特","apps":2,"style":"parted","kit":"gk-green"}
+  ],
+  LD: [
+    {"name":"达尼·阿尔维斯","orig":"Dani Alves","short":"阿尔维斯","apps":409,"skin":"#b97d54","style":"buzz"},
+    {"name":"华金·里费","orig":"Joaquim Rifé","short":"里费","apps":402,"style":"parted"},
+    {"name":"塞尔吉·罗贝托","orig":"Sergi Roberto","short":"罗贝托","apps":373,"hair":"#593b22","style":"wavy"},
+    {"name":"埃拉迪奥·西尔韦斯特雷","orig":"Eladio Silvestre","short":"埃拉迪奥","apps":326,"style":"short"},
+    {"name":"费兰·奥利韦利亚","orig":"Ferran Olivella","short":"奥利韦利亚","apps":320,"style":"parted"},
+    {"name":"阿尔伯特·费雷尔","orig":"Albert Ferrer","short":"费雷尔","apps":301,"hair":"#4a301d","style":"curly"},
+    {"name":"迈克尔·雷齐格","orig":"Michael Reiziger","short":"雷齐格","apps":262,"skin":"#6e4228","style":"buzz"},
+    {"name":"朱尔·孔德","orig":"Jules Koundé","short":"孔德","apps":185,"skin":"#683d24","style":"curly"},
+    {"name":"奥莱格·普雷萨斯","orig":"Oleguer Presas","short":"奥莱格","apps":184,"style":"wavy"},
+    {"name":"拉蒙·萨瓦洛","orig":"Ramón Zabalo","short":"萨瓦洛","apps":182,"style":"parted"},
+    {"name":"胡里奥·塞萨尔·贝尼特斯","orig":"Julio César Benítez","short":"贝尼特斯","apps":179,"skin":"#d9a37c","style":"short"},
+    {"name":"何塞普·莫拉塔利亚","orig":"Josep Moratalla","short":"莫拉塔利亚","apps":170,"style":"mustache"},
+    {"name":"帕特里西·阿尔瑙","orig":"Patrici Arnau","short":"帕·阿尔瑙","apps":162,"style":"parted"},
+    {"name":"佩皮托·拉莫斯","orig":"Pepito Ramos","short":"拉莫斯","apps":158,"style":"wavy"},
+    {"name":"内尔松·塞梅多","orig":"Nélson Semedo","short":"塞梅多","apps":124,"skin":"#6e4228","style":"buzz"},
+    {"name":"朱利亚诺·贝莱蒂","orig":"Juliano Belletti","short":"贝莱蒂","apps":108,"skin":"#c98d63","style":"short"},
+    {"name":"塞尔吉尼奥·德斯特","orig":"Sergiño Dest","short":"德斯特","apps":72,"skin":"#b97d54","style":"curly"},
+    {"name":"马丁·蒙托亚","orig":"Martín Montoya","short":"蒙托亚","apps":70,"style":"buzz"},
+    {"name":"奥斯卡·明格萨","orig":"Óscar Mingueza","short":"明格萨","apps":66,"hair":"#6b4426","style":"long"},
+    {"name":"阿莱士·比达尔","orig":"Aleix Vidal","short":"阿·比达尔","apps":52,"style":"buzz"},
+    {"name":"克里斯托瓦尔·帕拉洛","orig":"Cristóbal Parralo","short":"克里斯托瓦尔","apps":43,"style":"short"},
+    {"name":"埃克托尔·福特","orig":"Héctor Fort","short":"福特","apps":29,"style":"wavy"},
+    {"name":"塞尔吉·洛佩斯","orig":"Sergi López","short":"塞·洛佩斯","apps":21,"style":"short"},
+    {"name":"奥斯卡·洛佩斯","orig":"Óscar López","short":"奥·洛佩斯","apps":16,"style":"short"},
+    {"name":"哈维·埃斯帕特","orig":"Xavi Espart","short":"埃斯帕特","apps":13,"style":"short"},
+    {"name":"道格拉斯·佩雷拉","orig":"Douglas Pereira","short":"道格拉斯","apps":8,"skin":"#b97d54","style":"short"},
+    {"name":"埃克托尔·贝莱林","orig":"Héctor Bellerín","short":"贝莱林","apps":7,"style":"mustache"},
+    {"name":"约尔迪·费隆","orig":"Jordi Ferrón","short":"费隆","apps":1,"style":"short"}
+  ],
+  DFC: [
+    {"name":"杰拉德·皮克","orig":"Gerard Piqué","short":"皮克","apps":618,"hair":"#5e3f24","style":"parted"},
+    {"name":"卡莱斯·普约尔","orig":"Carles Puyol","short":"普约尔","apps":593,"hair":"#4a2f1b","style":"long"},
+    {"name":"米格利","orig":"Migueli","short":"米格利","apps":549,"style":"mustache"},
+    {"name":"何塞·拉蒙·亚历山科","orig":"José Ramón Alexanko","short":"亚历山科","apps":402,"style":"mustache"},
+    {"name":"安东尼·托雷斯","orig":"Antoni Torres","short":"安·托雷斯","apps":363,"style":"parted"},
+    {"name":"哈维尔·马斯切拉诺","orig":"Javier Mascherano","short":"马斯切拉诺","apps":334,"style":"buzz"},
+    {"name":"加列戈","orig":"Gallego","short":"加列戈","apps":333,"style":"short"},
+    {"name":"罗纳德·科曼","orig":"Ronald Koeman","short":"科曼","apps":267,"hair":"#d6a654","style":"short"},
+    {"name":"阿韦拉多·费尔南德斯","orig":"Abelardo Fernández","short":"阿韦拉多","apps":260,"style":"buzz"},
+    {"name":"安东尼奥·奥尔莫","orig":"Antonio Olmo","short":"安·奥尔莫","apps":259,"style":"mustache"},
+    {"name":"托尼奥·德拉克鲁斯","orig":"Toño de la Cruz","short":"德拉克鲁斯","apps":247,"style":"wavy"},
+    {"name":"拉法·马克斯","orig":"Rafa Márquez","short":"马克斯","apps":245,"skin":"#dca67e","style":"long"},
+    {"name":"基克·科斯塔斯","orig":"Quique Costas","short":"科斯塔斯","apps":234,"style":"parted"},
+    {"name":"弗兰克·德波尔","orig":"Frank de Boer","short":"弗·德波尔","apps":214,"hair":"#9e723b","style":"short"},
+    {"name":"罗纳德·阿劳霍","orig":"Ronald Araújo","short":"阿劳霍","apps":214,"skin":"#9e6640","style":"buzz"},
+    {"name":"恩里克·亨萨纳","orig":"Enric Gensana","short":"亨萨纳","apps":199,"style":"parted"},
+    {"name":"古斯塔乌·比奥斯卡","orig":"Gustau Biosca","short":"比奥斯卡","apps":177,"style":"parted"},
+    {"name":"埃里克·加西亚","orig":"Eric García","short":"埃·加西亚","apps":163,"hair":"#543820","style":"wavy"},
+    {"name":"克莱芒·朗格莱","orig":"Clément Lenglet","short":"朗格莱","apps":160,"hair":"#4f341d","style":"parted"},
+    {"name":"里卡多·塞尔纳","orig":"Ricardo Serna","short":"塞尔纳","apps":148,"style":"short"},
+    {"name":"萨穆埃尔·乌姆蒂蒂","orig":"Samuel Umtiti","short":"乌姆蒂蒂","apps":134,"skin":"#6e4228","style":"buzz"},
+    {"name":"豪梅·埃利亚斯","orig":"Jaume Elías","short":"埃利亚斯","apps":133,"style":"parted"},
+    {"name":"赫苏斯·加莱","orig":"Jesús Garay","short":"加莱","apps":126,"style":"parted"},
+    {"name":"保·库巴西","orig":"Pau Cubarsí","short":"库巴西","apps":125,"hair":"#593b22","style":"short"},
+    {"name":"马克·巴尔特拉","orig":"Marc Bartra","short":"巴尔特拉","apps":105,"hair":"#4d321c","style":"wavy"},
+    {"name":"华金·布鲁格","orig":"Joaquim Brugué","short":"布鲁格","apps":102,"style":"parted"},
+    {"name":"格奥尔基·波佩斯库","orig":"Gheorghe Popescu","short":"波佩斯库","apps":95,"style":"parted"},
+    {"name":"热雷米·马蒂厄","orig":"Jérémy Mathieu","short":"马蒂厄","apps":92,"hair":"#a86434","style":"short"},
+    {"name":"南多","orig":"Nando","short":"南多","apps":87,"style":"wavy"},
+    {"name":"费尔南多·科托","orig":"Fernando Couto","short":"科托","apps":63,"style":"long"},
+    {"name":"托马斯·维尔马伦","orig":"Thomas Vermaelen","short":"维尔马伦","apps":53,"hair":"#7a522d","style":"short"},
+    {"name":"菲利普·克里斯唐瓦尔","orig":"Philippe Christanval","short":"克里斯唐瓦尔","apps":47,"skin":"#8a5636","style":"buzz"},
+    {"name":"卡尼托","orig":"Canito","short":"卡尼托","apps":38,"style":"curly"},
+    {"name":"弗雷德里克·德于","orig":"Frédéric Déhu","short":"德于","apps":24,"style":"buzz"},
+    {"name":"安德烈乌·丰塔斯","orig":"Andreu Fontàs","short":"丰塔斯","apps":18,"hair":"#694627","style":"short"},
+    {"name":"德米特罗·奇格林斯基","orig":"Dmytro Chygrynskiy","short":"奇格林斯基","apps":14,"hair":"#5a3b22","style":"long"},
+    {"name":"巴勃罗·阿尔法罗","orig":"Pablo Alfaro","short":"阿尔法罗","apps":12,"style":"short"},
+    {"name":"耶里·米纳","orig":"Yerry Mina","short":"米纳","apps":7,"skin":"#5c351e","style":"buzz"},
+    {"name":"让-克莱尔·托迪博","orig":"Jean-Clair Todibo","short":"托迪博","apps":6,"skin":"#683d24","style":"buzz"},
+    {"name":"杰森·穆里略","orig":"Jeison Murillo","short":"穆里略","apps":5,"skin":"#b97d54","style":"short"},
+    {"name":"塞尔吉·多明格斯","orig":"Sergi Domínguez","short":"多明格斯","apps":5,"style":"short"},
+    {"name":"丘米","orig":"Chumi","short":"丘米","apps":4,"style":"short"},
+    {"name":"马克·穆涅萨","orig":"Marc Muniesa","short":"穆涅萨","apps":4,"hair":"#664428","style":"wavy"},
+    {"name":"豪尔赫·昆卡","orig":"Jorge Cuenca","short":"昆卡","apps":2,"hair":"#754f2e","style":"short"},
+    {"name":"沙迪·里亚德","orig":"Chadi Riad","short":"里亚德","apps":1,"skin":"#d9a37c","style":"curly"},
+    {"name":"米卡·马尔莫尔","orig":"Mika Mármol","short":"马尔莫尔","apps":1,"style":"short"}
+  ],
+  LI: [
+    {"name":"约尔迪·阿尔巴","orig":"Jordi Alba","short":"阿尔巴","apps":459,"style":"short"},
+    {"name":"霍安·塞加拉","orig":"Joan Segarra","short":"塞加拉","apps":405,"style":"parted"},
+    {"name":"塞尔吉·巴尔胡安","orig":"Sergi Barjuan","short":"巴尔胡安","apps":382,"style":"curly"},
+    {"name":"西格弗里德·格拉西亚","orig":"Sígfrid Gràcia","short":"格拉西亚","apps":316,"style":"parted"},
+    {"name":"马诺洛·马丁内斯·托拉尔","orig":"Manolo Martínez Toral","short":"马诺洛","apps":219,"style":"mustache"},
+    {"name":"埃里克·阿比达尔","orig":"Éric Abidal","short":"阿比达尔","apps":194,"skin":"#683d24","style":"buzz"},
+    {"name":"阿德里亚诺·科雷亚","orig":"Adriano Correia","short":"阿德里亚诺","apps":192,"skin":"#b97d54","style":"buzz"},
+    {"name":"弗朗西斯克·卡尔韦特","orig":"Francesc Calvet","short":"卡尔韦特","apps":185,"style":"parted"},
+    {"name":"亚历杭德罗·巴尔德","orig":"Alejandro Balde","short":"巴尔德","apps":166,"skin":"#6e4228","style":"buzz"},
+    {"name":"拉斐尔·苏维里亚","orig":"Rafael Zuviría","short":"苏维里亚","apps":164,"style":"mustache"},
+    {"name":"乔瓦尼·范布隆克霍斯特","orig":"Giovanni van Bronckhorst","short":"范布隆克霍斯特","apps":155,"skin":"#d69e75","style":"wavy"},
+    {"name":"西尔维尼奥","orig":"Sylvinho","short":"西尔维尼奥","apps":128,"skin":"#c98d63","style":"short"},
+    {"name":"米克尔·索莱尔","orig":"Miquel Soler","short":"索莱尔","apps":116,"style":"wavy"},
+    {"name":"马克斯韦尔","orig":"Maxwell","short":"马克斯韦尔","apps":90,"skin":"#d8a27b","style":"wavy"},
+    {"name":"卢卡斯·迪涅","orig":"Lucas Digne","short":"迪涅","apps":47,"hair":"#8c5d34","style":"parted"},
+    {"name":"马科斯·阿隆索","orig":"Marcos Alonso","short":"马·阿隆索","apps":46,"hair":"#5c3d22","style":"wavy"},
+    {"name":"儒尼奥尔·菲尔波","orig":"Júnior Firpo","short":"菲尔波","apps":41,"skin":"#9c633e","style":"buzz"},
+    {"name":"萨尔瓦多·加西亚“萨尔瓦”","orig":"Salvador García “Salva”","short":"萨尔瓦","apps":40,"style":"short"},
+    {"name":"费尔南多·纳瓦罗","orig":"Fernando Navarro","short":"纳瓦罗","apps":38,"style":"short"},
+    {"name":"弗朗切斯科·科科","orig":"Francesco Coco","short":"科科","apps":34,"style":"long"},
+    {"name":"胡安·巴勃罗·索林","orig":"Juan Pablo Sorín","short":"索林","apps":15,"style":"long"},
+    {"name":"胡安·米兰达","orig":"Juan Miranda","short":"米兰达","apps":6,"style":"short"},
+    {"name":"霍夫雷·托伦茨","orig":"Jofre Torrents","short":"托伦茨","apps":4,"style":"short"},
+    {"name":"卡洛斯·冈萨雷斯·佩尼亚","orig":"Carlos González Peña","short":"佩尼亚","apps":2,"style":"short"},
+    {"name":"马克·库库雷利亚","orig":"Marc Cucurella","short":"库库雷利亚","apps":1,"style":"long"}
+  ],
+  MCD: [
+    {"name":"塞尔吉奥·布斯克茨","orig":"Sergio Busquets","short":"布斯克茨","apps":727,"style":"short"},
+    {"name":"佩普·瓜迪奥拉","orig":"Pep Guardiola","short":"瓜迪奥拉","apps":384,"style":"short"},
+    {"name":"滕特·桑切斯","orig":"Tente Sánchez","short":"滕特","apps":355,"style":"curly"},
+    {"name":"菲利普·科库","orig":"Phillip Cocu","short":"科库","apps":297,"hair":"#9c6f38","style":"wavy"},
+    {"name":"何塞普·赖奇","orig":"Josep Raich","short":"赖奇","apps":190,"style":"parted"},
+    {"name":"塞杜·凯塔","orig":"Seydou Keita","short":"凯塔","apps":189,"skin":"#613820","style":"buzz"},
+    {"name":"约翰·内斯肯斯","orig":"Johan Neeskens","short":"内斯肯斯","apps":183,"hair":"#b88846","style":"long"},
+    {"name":"乌尔瓦诺·奥尔特加","orig":"Urbano Ortega","short":"乌尔瓦诺","apps":182,"style":"mustache"},
+    {"name":"拉蒙·托拉尔瓦","orig":"Ramon Torralba","short":"托拉尔瓦","apps":164,"style":"parted"},
+    {"name":"蒂亚戈·莫塔","orig":"Thiago Motta","short":"莫塔","apps":158,"style":"short"},
+    {"name":"阿古斯蒂·桑乔","orig":"Agustí Sancho","short":"桑乔","apps":143,"style":"parted"},
+    {"name":"克里斯托福尔·马蒂","orig":"Cristòfol Martí","short":"马蒂","apps":143,"style":"parted"},
+    {"name":"杰拉德·洛佩斯","orig":"Gerard López","short":"杰·洛佩斯","apps":140,"style":"wavy"},
+    {"name":"亚亚·图雷","orig":"Yaya Touré","short":"亚亚·图雷","apps":118,"skin":"#5c341d","style":"buzz"},
+    {"name":"阿尔伯特·塞拉德斯","orig":"Albert Celades","short":"塞拉德斯","apps":106,"hair":"#5e3e22","style":"short"},
+    {"name":"丘斯·兰达布鲁","orig":"Chus Landáburu","short":"兰达布鲁","apps":81,"style":"wavy"},
+    {"name":"路易斯·米利亚","orig":"Luis Milla","short":"米利亚","apps":79,"style":"wavy"},
+    {"name":"安赫尔·佩德拉萨","orig":"Ángel Pedraza","short":"佩德拉萨","apps":76,"style":"curly"},
+    {"name":"马克·卡萨多","orig":"Marc Casadó","short":"卡萨多","apps":72,"hair":"#5a3c22","style":"short"},
+    {"name":"法比奥·罗申巴克","orig":"Fábio Rochemback","short":"罗申巴克","apps":71,"style":"short"},
+    {"name":"亚历克斯·宋","orig":"Alex Song","short":"亚·宋","apps":66,"skin":"#683d24","style":"curly"},
+    {"name":"奥里奥尔·罗梅乌","orig":"Oriol Romeu","short":"罗梅乌","apps":41,"style":"buzz"},
+    {"name":"埃马纽埃尔·佩蒂特","orig":"Emmanuel Petit","short":"佩蒂特","apps":38,"hair":"#c99c50","style":"long"},
+    {"name":"马克·范博梅尔","orig":"Mark van Bommel","short":"范博梅尔","apps":38,"hair":"#6e4b2a","style":"short"},
+    {"name":"尼科·冈萨雷斯","orig":"Nico González","short":"尼科","apps":37,"hair":"#5e3e22","style":"wavy"},
+    {"name":"米拉勒姆·皮亚尼奇","orig":"Miralem Pjanic","short":"皮亚尼奇","apps":30,"hair":"#593c23","style":"short"},
+    {"name":"埃德加·戴维斯","orig":"Edgar Davids","short":"戴维斯","apps":20,"skin":"#683d24","style":"long","glasses":true},
+    {"name":"塞尔吉·桑佩尔","orig":"Sergi Samper","short":"桑佩尔","apps":17,"style":"wavy"},
+    {"name":"维克托·桑切斯","orig":"Víctor Sánchez","short":"维·桑切斯","apps":14,"style":"short"},
+    {"name":"马克·克罗萨斯","orig":"Marc Crosas","short":"克罗萨斯","apps":10,"style":"long"},
+    {"name":"杰拉德·贡鲍","orig":"Gerard Gumbau","short":"贡鲍","apps":9,"hair":"#694627","style":"short"},
+    {"name":"德梅特里奥·阿尔贝蒂尼","orig":"Demetrio Albertini","short":"阿尔贝蒂尼","apps":6,"style":"short"},
+    {"name":"阿尔瓦罗·桑斯","orig":"Álvaro Sanz","short":"桑斯","apps":4,"style":"short"},
+    {"name":"奥里奥尔·布斯克茨","orig":"Oriol Busquets","short":"奥·布斯克茨","apps":3,"style":"short"},
+    {"name":"马特乌斯·费尔南德斯","orig":"Matheus Fernandes","short":"马特乌斯","apps":1,"skin":"#b97d54","style":"short"},
+    {"name":"蒙丘","orig":"Monchu","short":"蒙丘","apps":1,"style":"buzz"}
+  ],
+  MC: [
+    {"name":"哈维·埃尔南德斯","orig":"Xavi Hernández","short":"哈维","apps":780,"style":"short"},
+    {"name":"安德烈斯·伊涅斯塔","orig":"Andrés Iniesta","short":"伊涅斯塔","apps":680,"skin":"#f6d4b8","style":"buzz"},
+    {"name":"吉列尔莫·阿莫尔","orig":"Guillermo Amor","short":"阿莫尔","apps":421,"style":"wavy"},
+    {"name":"胡安·曼努埃尔·阿森西","orig":"Juan Manuel Asensi","short":"阿森西","apps":397,"hair":"#6e4928","style":"wavy"},
+    {"name":"维克托·穆尼奥斯","orig":"Víctor Muñoz","short":"穆尼奥斯","apps":316,"style":"curly"},
+    {"name":"伊万·拉基蒂奇","orig":"Ivan Rakitic","short":"拉基蒂奇","apps":310,"hair":"#cca052","style":"wavy"},
+    {"name":"尤西比奥·萨克里斯坦","orig":"Eusebio Sacristán","short":"尤西比奥","apps":296,"hair":"#5c3b20","style":"curly"},
+    {"name":"弗朗基·德容","orig":"Frenkie de Jong","short":"弗·德容","apps":292,"hair":"#cca052","style":"parted"},
+    {"name":"马蒂·贝尔赫斯","orig":"Martí Vergés","short":"贝尔赫斯","apps":285,"style":"parted"},
+    {"name":"何塞普·马里亚·富斯特","orig":"Josep Maria Fusté","short":"富斯特","apps":279,"style":"parted"},
+    {"name":"马西亚尔·皮纳","orig":"Marcial Pina","short":"皮纳","apps":276,"hair":"#6e4928","style":"wavy"},
+    {"name":"马里亚·贡萨尔沃三世","orig":"Marià Gonzalvo III","short":"贡萨尔沃","apps":247,"style":"parted"},
+    {"name":"佩德里","orig":"Pedri","short":"佩德里","apps":242,"style":"short"},
+    {"name":"伯恩德·舒斯特尔","orig":"Bernd Schuster","short":"舒斯特尔","apps":241,"hair":"#d6a856","style":"long"},
+    {"name":"胡安·卡洛斯·佩雷斯","orig":"Juan Carlos Pérez","short":"胡安·卡洛斯","apps":209,"style":"parted"},
+    {"name":"加布里·加西亚","orig":"Gabri García","short":"加布里","apps":204,"hair":"#54371f","style":"short"},
+    {"name":"罗伯特·费尔南德斯","orig":"Robert Fernández","short":"罗伯特","apps":195,"style":"wavy"},
+    {"name":"佩德罗·马里亚·萨瓦尔萨","orig":"Pedro María Zabalza","short":"萨瓦尔萨","apps":194,"style":"parted"},
+    {"name":"安德烈乌·博施·普霍尔","orig":"Andreu Bosch Pujol","short":"博施","apps":177,"style":"parted"},
+    {"name":"德科","orig":"Deco","short":"德科","apps":164,"skin":"#dca67e","style":"short"},
+    {"name":"加维","orig":"Gavi","short":"加维","apps":163,"hair":"#593b22","style":"wavy"},
+    {"name":"拉蒙·卡尔德雷","orig":"Ramón Calderé","short":"卡尔德雷","apps":157,"hair":"#7a522d","style":"curly"},
+    {"name":"塞斯克·法布雷加斯","orig":"Cesc Fàbregas","short":"法布雷加斯","apps":152,"style":"wavy"},
+    {"name":"多梅内克·巴尔马尼亚","orig":"Domènec Balmanya","short":"巴尔马尼亚","apps":119,"style":"parted"},
+    {"name":"罗杰·加西亚·胡尼恩特","orig":"Roger Garcia Junyent","short":"罗杰","apps":114,"style":"short"},
+    {"name":"阿图罗·比达尔","orig":"Arturo Vidal","short":"比达尔","apps":96,"skin":"#c98d63","style":"buzz"},
+    {"name":"拉菲尼亚·阿尔坎塔拉","orig":"Rafinha Alcântara","short":"拉菲尼亚·阿","apps":95,"skin":"#c98d63","style":"short"},
+    {"name":"安德烈·戈麦斯","orig":"André Gomes","short":"戈麦斯","apps":80,"style":"parted"},
+    {"name":"丹尼斯·苏亚雷斯","orig":"Denís Suárez","short":"丹·苏亚雷斯","apps":75,"hair":"#664428","style":"parted"},
+    {"name":"阿图尔·梅洛","orig":"Arthur Melo","short":"阿图尔","apps":72,"style":"short"},
+    {"name":"里基·普吉","orig":"Riqui Puig","short":"普吉","apps":58,"style":"wavy"},
+    {"name":"罗纳德·德波尔","orig":"Ronald de Boer","short":"罗·德波尔","apps":55,"hair":"#9e723b","style":"short"},
+    {"name":"盖兹卡·门迭塔","orig":"Gaizka Mendieta","short":"门迭塔","apps":50,"hair":"#cca052","style":"wavy"},
+    {"name":"保利尼奥","orig":"Paulinho","short":"保利尼奥","apps":49,"skin":"#c98d63","style":"short"},
+    {"name":"卡莱斯·阿莱尼亚","orig":"Carles Aleñá","short":"阿莱尼亚","apps":47,"hair":"#6b4426","style":"curly"},
+    {"name":"弗兰克·凯西","orig":"Franck Kessié","short":"凯西","apps":44,"skin":"#613820","style":"buzz"},
+    {"name":"霍纳坦·多斯桑托斯","orig":"Jonathan dos Santos","short":"霍·多斯桑托斯","apps":31,"skin":"#d9a37c","style":"short"},
+    {"name":"威尔弗里德·卡普图姆","orig":"Wilfrid Kaptoum","short":"卡普图姆","apps":5,"skin":"#683d24","style":"buzz"}
+  ],
+  MCO: [
+    {"name":"何塞·马里·巴克罗","orig":"José Mari Bakero","short":"巴克罗","apps":347,"style":"short"},
+    {"name":"路易斯·恩里克","orig":"Luis Enrique","short":"恩里克","apps":300,"style":"short"},
+    {"name":"拉斯洛·库巴拉","orig":"László Kubala","short":"库巴拉","apps":256,"hair":"#b88746","style":"curly"},
+    {"name":"里瓦尔多","orig":"Rivaldo","short":"里瓦尔多","apps":235,"skin":"#c98d63","style":"short"},
+    {"name":"何塞普·萨米蒂尔","orig":"Josep Samitier","short":"萨米蒂尔","apps":232,"style":"parted"},
+    {"name":"米歇尔·劳德鲁普","orig":"Michael Laudrup","short":"劳德鲁普","apps":229,"hair":"#7d542d","style":"wavy"},
+    {"name":"约翰·克鲁伊夫","orig":"Johan Cruyff","short":"克鲁伊夫","apps":180,"hair":"#7d542d","style":"long"},
+    {"name":"路易斯·苏亚雷斯·米拉蒙特斯","orig":"Luis Suárez Miramontes","short":"老苏亚雷斯","apps":176,"style":"parted"},
+    {"name":"费尔明·洛佩斯","orig":"Fermín López","short":"费尔明","apps":132,"hair":"#5e3e22","style":"short"},
+    {"name":"伊万·德拉佩尼亚","orig":"Iván de la Peña","short":"德拉佩尼亚","apps":125,"style":"buzz"},
+    {"name":"纳西斯·马蒂·菲洛西亚","orig":"Narcís Martí Filosia","short":"菲洛西亚","apps":118,"style":"parted"},
+    {"name":"乔瓦尼","orig":"Giovanni","short":"乔瓦尼","apps":109,"skin":"#b97d54","style":"short"},
+    {"name":"菲利佩·库蒂尼奥","orig":"Philippe Coutinho","short":"库蒂尼奥","apps":106,"skin":"#d8a27b","style":"curly"},
+    {"name":"奥斯卡·加西亚·胡尼恩特","orig":"Òscar Garcia Junyent","short":"奥·加西亚","apps":104,"style":"short"},
+    {"name":"达尼·奥尔莫","orig":"Dani Olmo","short":"奥尔莫","apps":83,"hair":"#bfa163","style":"parted"},
+    {"name":"理查德·维茨格","orig":"Richard Witschge","short":"维茨格","apps":62,"hair":"#c99c50","style":"wavy"},
+    {"name":"约尔迪·克鲁伊夫","orig":"Jordi Cruyff","short":"小克鲁伊夫","apps":60,"hair":"#8c6035","style":"short"},
+    {"name":"迭戈·马拉多纳","orig":"Diego Maradona","short":"马拉多纳","apps":58,"skin":"#d69e75","style":"curly"},
+    {"name":"阿尔达·图兰","orig":"Arda Turan","short":"图兰","apps":56,"style":"mustache"},
+    {"name":"格奥尔基·哈吉","orig":"Gheorghe Hagi","short":"哈吉","apps":53,"style":"short"},
+    {"name":"豪尔赫·门东萨","orig":"Jorge Mendonça","short":"门东萨","apps":49,"skin":"#8a5636","style":"short"},
+    {"name":"胡安·罗曼·里克尔梅","orig":"Juan Román Riquelme","short":"里克尔梅","apps":42,"skin":"#d9a37c","style":"short"},
+    {"name":"吉奥瓦尼·多斯桑托斯","orig":"Giovani dos Santos","short":"吉·多斯桑托斯","apps":41,"skin":"#c98d63","style":"long"},
+    {"name":"亚历山大·赫莱布","orig":"Aleksandr Hleb","short":"赫莱布","apps":36,"hair":"#9c6f38","style":"wavy"},
+    {"name":"易卜拉欣·阿费莱","orig":"Ibrahim Afellay","short":"阿费莱","apps":35,"style":"short"},
+    {"name":"亚里·利特马宁","orig":"Jari Litmanen","short":"利特马宁","apps":33,"hair":"#5c3d22","style":"long"},
+    {"name":"罗伯特·普罗辛内茨基","orig":"Robert Prosinecki","short":"普罗辛内茨基","apps":27,"hair":"#cca052","style":"wavy"},
+    {"name":"托尼·贝拉马桑","orig":"Toni Velamazán","short":"贝拉马桑","apps":18,"style":"short"},
+    {"name":"罗梅里托","orig":"Romerito","short":"罗梅里托","apps":7,"skin":"#c98d63","style":"curly"},
+    {"name":"德罗·费尔南德斯","orig":"Dro Fernández","short":"德罗","apps":5,"style":"short"},
+    {"name":"阿莱克斯·科利亚多","orig":"Álex Collado","short":"科利亚多","apps":3,"hair":"#694627","style":"wavy"},
+    {"name":"霍安·贝尔杜","orig":"Joan Verdú","short":"贝尔杜","apps":3,"style":"short"}
+  ],
+  ED: [
+    {"name":"利昂内尔·梅西","orig":"Lionel Messi","short":"梅西","apps":779,"hair":"#3d2718","style":"wavy"},
+    {"name":"卡莱斯·雷克萨奇","orig":"Carles Rexach","short":"雷克萨奇","apps":450,"hair":"#8c6035","style":"wavy"},
+    {"name":"佩德罗·罗德里格斯","orig":"Pedro Rodríguez","short":"佩德罗","apps":321,"style":"short"},
+    {"name":"埃斯坦尼斯劳·巴索拉","orig":"Estanislao Basora","short":"巴索拉","apps":296,"style":"parted"},
+    {"name":"路易斯·菲戈","orig":"Luís Figo","short":"菲戈","apps":249,"style":"parted"},
+    {"name":"维森茨·皮埃拉","orig":"Vicenç Piera","short":"皮埃拉","apps":249,"style":"parted"},
+    {"name":"胡斯托·特哈达","orig":"Justo Tejada","short":"特哈达","apps":194,"style":"parted"},
+    {"name":"奥斯曼·登贝莱","orig":"Ousmane Dembélé","short":"登贝莱","apps":186,"skin":"#683d24","style":"buzz"},
+    {"name":"马科斯·阿隆索·佩尼亚","orig":"Marcos Alonso Peña","short":"老马·阿隆索","apps":182,"style":"curly"},
+    {"name":"洪·安多尼·戈伊科切亚","orig":"Jon Andoni Goikoetxea","short":"戈伊科切亚","apps":178,"hair":"#6b4426","style":"wavy"},
+    {"name":"拉菲尼亚","orig":"Raphinha","short":"拉菲尼亚","apps":175,"skin":"#b97d54","style":"curly"},
+    {"name":"佩鲁·萨瓦利亚","orig":"Peru Zaballa","short":"萨瓦利亚","apps":161,"style":"parted"},
+    {"name":"拉明·亚马尔","orig":"Lamine Yamal","short":"亚马尔","apps":149,"skin":"#8a5636","hair":"#2b1d14","style":"curly"},
+    {"name":"阿兰·西蒙森","orig":"Allan Simonsen","short":"西蒙森","apps":129,"hair":"#9e723b","style":"curly"},
+    {"name":"吕多维克·久利","orig":"Ludovic Giuly","short":"久利","apps":129,"style":"short"},
+    {"name":"马蒂·万托尔拉","orig":"Martí Vantolrà","short":"万托尔拉","apps":124,"style":"parted"},
+    {"name":"帕科·马丁内斯","orig":"Paco Martínez","short":"帕·马丁内斯","apps":76,"style":"wavy"},
+    {"name":"西芒·萨布罗萨","orig":"Simao Sabrosa","short":"西芒","apps":71,"style":"short"},
+    {"name":"热奥瓦尼","orig":"Geovanni","short":"热奥瓦尼","apps":45,"skin":"#9c633e","style":"buzz"},
+    {"name":"德拉甘·齐里奇","orig":"Dragan Ciric","short":"齐里奇","apps":42,"style":"long"},
+    {"name":"弗朗西斯科·特林康","orig":"Francisco Trincão","short":"特林康","apps":42,"style":"parted"},
+    {"name":"赫弗伦·苏亚雷斯","orig":"Jeffren Suárez","short":"赫弗伦","apps":39,"skin":"#b97d54","style":"short"},
+    {"name":"里卡多·夸雷斯马","orig":"Ricardo Quaresma","short":"夸雷斯马","apps":28,"skin":"#d8a27b","style":"wavy"},
+    {"name":"鲁尼·巴尔德吉","orig":"Roony Bardghji","short":"巴尔德吉","apps":28,"style":"wavy"},
+    {"name":"杰拉德·德乌洛费乌","orig":"Gerard Deulofeu","short":"德乌洛费乌","apps":26,"hair":"#8c6035","style":"short"},
+    {"name":"阿达玛·特劳雷","orig":"Adama Traoré","short":"特劳雷","apps":25,"skin":"#683d24","style":"curly"},
+    {"name":"马尔科姆","orig":"Malcom","short":"马尔科姆","apps":25,"skin":"#8a5636","style":"buzz"},
+    {"name":"卡莱斯·佩雷斯","orig":"Carles Pérez","short":"卡·佩雷斯","apps":14,"hair":"#7a522d","style":"short"},
+    {"name":"优素福·德米尔","orig":"Yusuf Demir","short":"德米尔","apps":9,"style":"wavy"},
+    {"name":"伊利亚斯·阿霍马奇","orig":"Ilias Akhomach","short":"阿霍马奇","apps":3,"style":"curly"}
+  ],
+  DC: [
+    {"name":"塞萨尔·罗德里格斯","orig":"César Rodríguez","short":"塞萨尔","apps":355,"style":"parted"},
+    {"name":"路易斯·苏亚雷斯","orig":"Luis Suárez","short":"苏亚雷斯","apps":284,"skin":"#e5b58f","style":"short"},
+    {"name":"帕特里克·克鲁伊维特","orig":"Patrick Kluivert","short":"克鲁伊维特","apps":262,"skin":"#6e4228","style":"buzz"},
+    {"name":"何塞普·埃斯科拉","orig":"Josep Escolà","short":"埃斯科拉","apps":235,"style":"parted"},
+    {"name":"胡里奥·萨利纳斯","orig":"Julio Salinas","short":"萨利纳斯","apps":219,"style":"wavy"},
+    {"name":"何塞·安东尼奥·萨尔杜亚","orig":"José Antonio Zaldúa","short":"萨尔杜亚","apps":217,"style":"parted"},
+    {"name":"萨穆埃尔·埃托奥","orig":"Samuel Eto'o","short":"埃托奥","apps":202,"skin":"#5c341d","style":"buzz"},
+    {"name":"罗伯特·莱万多夫斯基","orig":"Robert Lewandowski","short":"莱万","apps":189,"hair":"#3b281a","style":"parted"},
+    {"name":"哈维尔·萨维奥拉","orig":"Javier Saviola","short":"萨维奥拉","apps":178,"style":"wavy"},
+    {"name":"博扬·科尔基奇","orig":"Bojan Krkic","short":"博扬","apps":164,"hair":"#6e4928","style":"wavy"},
+    {"name":"欧洛希奥·马丁内斯","orig":"Eulogio Martínez","short":"欧·马丁内斯","apps":162,"skin":"#d69e75","style":"short"},
+    {"name":"埃瓦里斯托·德马塞多","orig":"Evaristo de Macedo","short":"埃瓦里斯托","apps":151,"skin":"#9c633e","style":"short"},
+    {"name":"马里亚诺·马丁","orig":"Mariano Martín","short":"马里亚诺","apps":147,"style":"parted"},
+    {"name":"基尼","orig":"Quini","short":"基尼","apps":141,"style":"short"},
+    {"name":"保利诺·阿尔坎塔拉","orig":"Paulino Alcántara","short":"阿尔坎塔拉","apps":140,"skin":"#dfa882","style":"parted"},
+    {"name":"加里·莱因克尔","orig":"Gary Lineker","short":"莱因克尔","apps":138,"style":"short"},
+    {"name":"马诺洛·克拉雷斯","orig":"Manolo Clares","short":"克拉雷斯","apps":127,"style":"wavy"},
+    {"name":"桑多尔·柯奇士","orig":"Sándor Kocsis","short":"柯奇士","apps":126,"hair":"#6b4426","style":"parted"},
+    {"name":"大卫·比利亚","orig":"David Villa","short":"比利亚","apps":120,"style":"mustache"},
+    {"name":"卡耶塔诺·雷","orig":"Cayetano Ré","short":"卡耶塔诺","apps":114,"skin":"#dfa882","style":"short"},
+    {"name":"埃杜尔·古德约翰森","orig":"Eidur Gudjohnsen","short":"古德约翰森","apps":114,"hair":"#cca052","style":"wavy"},
+    {"name":"安托万·格列兹曼","orig":"Antoine Griezmann","short":"格列兹曼","apps":102,"hair":"#7a522d","style":"long"},
+    {"name":"帕科·克洛斯","orig":"Paco Clos","short":"克洛斯","apps":93,"style":"mustache"},
+    {"name":"达尼·加西亚","orig":"Dani García","short":"达·加西亚","apps":89,"style":"short"},
+    {"name":"胡安·安东尼奥·皮济","orig":"Juan Antonio Pizzi","short":"皮济","apps":73,"style":"long"},
+    {"name":"索尼·安德森","orig":"Sonny Anderson","short":"安德森","apps":71,"skin":"#9c633e","style":"buzz"},
+    {"name":"乌戈·索蒂尔","orig":"Hugo Sotil","short":"索蒂尔","apps":70,"skin":"#b97d54","style":"curly"},
+    {"name":"罗马里奥","orig":"Romário","short":"罗马里奥","apps":66,"skin":"#b97d54","style":"short"},
+    {"name":"亨里克·拉尔森","orig":"Henrik Larsson","short":"拉尔森","apps":62,"skin":"#c98d63","style":"buzz"},
+    {"name":"穆尼尔·埃尔哈达迪","orig":"Munir El Haddadi","short":"穆尼尔","apps":59,"style":"short"},
+    {"name":"马丁·布莱斯维特","orig":"Martin Braithwaite","short":"布莱斯维特","apps":58,"skin":"#8a5636","style":"buzz"},
+    {"name":"帕科·阿尔卡塞尔","orig":"Paco Alcácer","short":"阿尔卡塞尔","apps":52,"style":"short"},
+    {"name":"罗纳尔多","orig":"Ronaldo Nazário","short":"罗纳尔多","apps":49,"skin":"#c98d63","style":"buzz"},
+    {"name":"兹拉坦·伊布拉希莫维奇","orig":"Zlatan Ibrahimovic","short":"伊布","apps":46,"style":"long"},
+    {"name":"孟菲斯·德佩","orig":"Memphis Depay","short":"德佩","apps":42,"skin":"#8a5636","style":"buzz"},
+    {"name":"桑德罗·拉米雷斯","orig":"Sandro Ramírez","short":"桑德罗","apps":34,"style":"buzz"},
+    {"name":"吕克·德容","orig":"Luuk de Jong","short":"吕·德容","apps":29,"hair":"#a87b3e","style":"short"},
+    {"name":"保·维克托","orig":"Pau Víctor","short":"保·维克托","apps":25,"style":"short"},
+    {"name":"皮埃尔-埃默里克·奥巴梅扬","orig":"Pierre-Emerick Aubameyang","short":"奥巴梅扬","apps":24,"skin":"#6e4228","style":"curly"},
+    {"name":"马克西·洛佩斯","orig":"Maxi López","short":"马克西","apps":20,"hair":"#d6a856","style":"long"},
+    {"name":"维托尔·罗克","orig":"Vitor Roque","short":"罗克","apps":16,"skin":"#b97d54","style":"short"},
+    {"name":"克里斯托夫·杜加里","orig":"Christophe Dugarry","short":"杜加里","apps":13,"style":"long"},
+    {"name":"费兰·胡特格拉","orig":"Ferran Jutglà","short":"胡特格拉","apps":9,"style":"short"},
+    {"name":"马克·吉乌","orig":"Marc Guiu","short":"吉乌","apps":7,"style":"short"},
+    {"name":"让-马里·东古","orig":"Jean Marie Dongou","short":"东古","apps":6,"skin":"#5c341d","style":"buzz"},
+    {"name":"凯文-普林斯·博阿滕","orig":"Kevin-Prince Boateng","short":"博阿滕","apps":5,"skin":"#9c633e","style":"buzz"},
+    {"name":"塞尔吉奥·阿圭罗","orig":"Sergio Agüero","short":"阿圭罗","apps":5,"skin":"#dca67e","style":"short"},
+    {"name":"阿贝尔·鲁伊斯","orig":"Abel Ruiz","short":"鲁伊斯","apps":3,"hair":"#6e4928","style":"short"},
+    {"name":"何塞·埃米利奥·格拉","orig":"José Emilio Guerra","short":"格拉","apps":1,"style":"short"}
+  ],
+  EI: [
+    {"name":"洛博·卡拉斯科","orig":"Lobo Carrasco","short":"卡拉斯科","apps":378,"style":"curly"},
+    {"name":"奇基·贝吉里斯坦","orig":"Txiki Begiristain","short":"贝吉里斯坦","apps":313,"hair":"#7a4f2b","style":"curly"},
+    {"name":"何塞普·塞格尔","orig":"Josep Seguer","short":"塞格尔","apps":274,"style":"short"},
+    {"name":"赫里斯托·斯托伊奇科夫","orig":"Hristo Stòitxkov","short":"斯托伊奇科夫","apps":262,"style":"wavy"},
+    {"name":"拉蒙·比利亚贝尔德","orig":"Ramón Villaverde","short":"比利亚贝尔德","apps":224,"style":"parted"},
+    {"name":"罗纳尔迪尼奥","orig":"Ronaldinho","short":"罗纳尔迪尼奥","apps":210,"skin":"#9c633e","style":"long"},
+    {"name":"费兰·托雷斯","orig":"Ferran Torres","short":"费兰","apps":206,"hair":"#54371f","style":"short"},
+    {"name":"丘斯·佩雷达","orig":"Chus Pereda","short":"佩雷达","apps":203,"style":"short"},
+    {"name":"萨吉·巴尔巴","orig":"Sagi Barba","short":"萨吉·巴尔巴","apps":202,"style":"parted"},
+    {"name":"内马尔","orig":"Neymar","short":"内马尔","apps":186,"skin":"#c98d63","style":"curly"},
+    {"name":"爱德华·曼琼","orig":"Eduard Manchón","short":"曼琼","apps":174,"style":"parted"},
+    {"name":"马克·奥维马斯","orig":"Marc Overmars","short":"奥维马斯","apps":145,"hair":"#9c6f38","style":"short"},
+    {"name":"阿莱克西斯·桑切斯","orig":"Alexis Sánchez","short":"桑切斯","apps":142,"skin":"#c88d65","style":"short"},
+    {"name":"何塞·布拉沃","orig":"José Bravo","short":"何·布拉沃","apps":139,"style":"parted"},
+    {"name":"安苏·法蒂","orig":"Ansu Fati","short":"法蒂","apps":123,"skin":"#613820","style":"curly"},
+    {"name":"蒂埃里·亨利","orig":"Thierry Henry","short":"亨利","apps":121,"skin":"#7a4a2c","style":"buzz"},
+    {"name":"豪梅·索斯佩德拉","orig":"Jaume Sospedra","short":"索斯佩德拉","apps":114,"style":"parted"},
+    {"name":"胡安·卡洛斯·埃雷迪亚","orig":"Juan Carlos Heredia","short":"埃雷迪亚","apps":108,"style":"long"},
+    {"name":"路易斯·普霍尔","orig":"Lluís Pujol","short":"普霍尔","apps":91,"style":"short"},
+    {"name":"克里斯蒂安·特略","orig":"Cristian Tello","short":"特略","apps":87,"style":"short"},
+    {"name":"拉蒙·阿尔方塞达","orig":"Ramon Alfonseda","short":"阿尔方塞达","apps":74,"style":"wavy"},
+    {"name":"佐尔坦·齐博尔","orig":"Zoltán Czibor","short":"齐博尔","apps":58,"style":"parted"},
+    {"name":"圣地亚哥·埃斯克罗","orig":"Santiago Ezquerro","short":"埃斯克罗","apps":48,"style":"wavy"},
+    {"name":"若昂·菲利克斯","orig":"João Félix","short":"菲利克斯","apps":44,"hair":"#4f341d","style":"wavy"},
+    {"name":"路易斯·加西亚","orig":"Luis García","short":"路·加西亚","apps":40,"style":"wavy"},
+    {"name":"路易斯·科尔","orig":"Lluís Coll","short":"科尔","apps":32,"style":"parted"},
+    {"name":"伊曼纽尔·阿穆尼克","orig":"Emmanuel Amunike","short":"阿穆尼克","apps":30,"skin":"#5c341d","style":"buzz"},
+    {"name":"埃内斯托·巴尔韦德","orig":"Ernesto Valverde","short":"巴尔韦德","apps":29,"style":"wavy"},
+    {"name":"基克·埃斯特巴兰斯","orig":"Quique Estebaranz","short":"埃斯特巴兰斯","apps":25,"style":"short"},
+    {"name":"阿卜杜·埃扎尔祖利","orig":"Ez Abde","short":"阿卜德","apps":14,"style":"curly"},
+    {"name":"安东尼奥·皮尼利亚","orig":"Antonio Pinilla","short":"皮尼利亚","apps":14,"style":"short"},
+    {"name":"诺利托","orig":"Nolito","short":"诺利托","apps":5,"style":"short"},
+    {"name":"何塞·阿奈斯","orig":"José Arnáiz","short":"阿奈斯","apps":5,"style":"short"},
+    {"name":"康拉德·德拉富恩特","orig":"Konrad de la Fuente","short":"康拉德","apps":3,"skin":"#8a5636","style":"curly"},
+    {"name":"安赫尔·阿拉尔孔","orig":"Ángel Alarcón","short":"阿拉尔孔","apps":1,"style":"short"}
+  ]
+};
+
+const coords = [
+  [10, 50], // 0: 门将
+  [29, 84], // 1: 右边后卫
+  [26, 61], // 2: 右中卫
+  [26, 39], // 3: 左中卫
+  [29, 16], // 4: 左边后卫
+  [48, 50], // 5: 后腰
+  [60, 74], // 6: 中前卫
+  [60, 26], // 7: 前腰
+  [82, 80], // 8: 右边锋
+  [88, 50], // 9: 中锋
+  [82, 20]  // 10: 左边锋
+];
+
+let puzzle = [];
+let solutionCount = 0;
+let boardNumber = 0;
+let round = 0, picks = [], attempt = 1;
+let peekUsed = false, multUsed = false, locked = false, peekMode = false, perfectAlive = true;
+let pitchSlots = [];
+let pitchReady = false;
+let boardReady = false;
+let generating = false;
+let modalFocusBefore = null;
+
+const $ = s => document.querySelector(s);
+const fmt = n => new Intl.NumberFormat('zh-CN').format(n);
+const esc = s => String(s)
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;')
+  .replace(/'/g,'&#39;');
+
+const el = {
+  sum: null, gap: null, gapLabel: null, gapMetric: null, avgNeeded: null, attempt: null,
+  roundBadge: null, positionTitle: null, roundDots: null, boardTag: null,
+  cards: null, choiceHeader: null, choiceTitle: null, revealBanner: null, nextBtn: null,
+  playPanel: null, endPanel: null, pitch: null, attemptBadge: null,
+  peekJoker: null, multJoker: null, toast: null,
+  peekModal: null, multModal: null, infoModal: null, multSelect: null,
+  halfBtn: null, doubleBtn: null, multPreview: null, cancelPeekBtn: null
+};
+
+function cacheEls(){
+  el.sum = $('#sum');
+  el.gap = $('#gap');
+  el.gapLabel = $('#gapLabel');
+  el.gapMetric = $('#gapMetric');
+  el.avgNeeded = $('#avgNeeded');
+  el.attempt = $('#attempt');
+  el.roundBadge = $('#roundBadge');
+  el.positionTitle = $('#positionTitle');
+  el.roundDots = $('#roundDots');
+  el.boardTag = $('#boardTag');
+  el.cards = $('#cards');
+  el.choiceHeader = $('#choiceHeader');
+  el.choiceTitle = $('#choiceTitle');
+  el.revealBanner = $('#revealBanner');
+  el.nextBtn = $('#nextBtn');
+  el.playPanel = $('#playPanel');
+  el.endPanel = $('#endPanel');
+  el.pitch = $('#pitch');
+  el.attemptBadge = $('#attemptBadge');
+  el.peekJoker = $('#peekJoker');
+  el.multJoker = $('#multJoker');
+  el.toast = $('#toast');
+  el.peekModal = $('#peekModal');
+  el.multModal = $('#multModal');
+  el.infoModal = $('#infoModal');
+  el.multSelect = $('#multSelect');
+  el.halfBtn = $('#halfBtn');
+  el.doubleBtn = $('#doubleBtn');
+  el.multPreview = $('#multPreview');
+  el.cancelPeekBtn = $('#cancelPeekBtn');
+}
+
+function randItem(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** DP-only: count exact 1899 routes without enumerating them. */
+function countExactSolutions(board){
+  let dp = new Map([[0, 1]]);
+  for(let i = 0; i < 11; i++){
+    const next = new Map();
+    const pls = board[i].players;
+    for(const [sum, cnt] of dp.entries()){
+      for(let j = 0; j < 3; j++){
+        const ns = sum + pls[j].apps;
+        if(ns <= TARGET){
+          next.set(ns, (next.get(ns) || 0) + cnt);
+        }
+      }
+    }
+    dp = next;
+  }
+  return dp.get(TARGET) || 0;
+}
+
+/**
+ * Min-swap exact route vs current picks (no route-list cap).
+ * keepModIdx >= 0: keep that slot's modified counted value and choice.
+ * Returns diffs[] for the optimal route, or null if unreachable.
+ * Empty array means 0 swaps (already on an exact route under the keepMod rule).
+ */
+function findMinSwapDiffs(keepModIdx = -1){
+  // layer: sum -> {cost, choice, prevSum}
+  let layer = new Map([[0, { cost: 0, choice: -1, prevSum: null }]]);
+  const layers = [];
+
+  for(let i = 0; i < 11; i++){
+    const next = new Map();
+    const pls = puzzle[i].players;
+    const pick = picks[i];
+
+    for(const [sum, st] of layer){
+      if(keepModIdx === i){
+        const ns = sum + pick.counted;
+        if(ns > TARGET) continue;
+        const prev = next.get(ns);
+        if(!prev || st.cost < prev.cost){
+          next.set(ns, { cost: st.cost, choice: pick.choiceIdx, prevSum: sum });
+        }
+        continue;
+      }
+
+      for(let j = 0; j < 3; j++){
+        const ns = sum + pls[j].apps;
+        if(ns > TARGET) continue;
+        const isDiff = (j !== pick.choiceIdx) || (pick.factor !== 1);
+        const cost = st.cost + (isDiff ? 1 : 0);
+        const prev = next.get(ns);
+        if(!prev || cost < prev.cost){
+          next.set(ns, { cost, choice: j, prevSum: sum });
+        }
+      }
+    }
+    layers.push(next);
+    layer = next;
+  }
+
+  const end = layer.get(TARGET);
+  if(!end) return null;
+
+  const routeIdxs = new Array(11);
+  let sum = TARGET;
+  for(let i = 10; i >= 0; i--){
+    const st = layers[i].get(sum);
+    routeIdxs[i] = st.choice;
+    sum = st.prevSum;
+  }
+
+  const diffs = [];
+  for(let i = 0; i < 11; i++){
+    const targetPlayer = puzzle[i].players[routeIdxs[i]];
+    const isSameChoice = (picks[i].choiceIdx === routeIdxs[i]);
+    const isModKept = (i === keepModIdx);
+    if(!isSameChoice || (!isModKept && picks[i].factor !== 1)){
+      diffs.push({
+        roundIdx: i,
+        pos: puzzle[i].pos,
+        fromName: picks[i].name,
+        fromVal: picks[i].counted,
+        toName: targetPlayer.name,
+        toVal: targetPlayer.apps,
+        delta: targetPlayer.apps - picks[i].counted
+      });
+    }
+  }
+  return diffs;
+}
+
+function updateBoardTag(){
+  if(el.boardTag){
+    el.boardTag.textContent = `第 #${boardNumber} 局 · ${solutionCount} 种正解`;
+    el.boardTag.title = `第 #${boardNumber} 局：共有 ${solutionCount} 种组合恰好等于 1,899 场`;
+  }
+}
+
+/** 根据视口剩余高度动态调整球场高度。 */
+function fitPitch(){
+  const p = el.pitch;
+  if(!p) return;
+  const page = document.querySelector('.page');
+  const pr = p.getBoundingClientRect();
+  const below = page ? Math.max(0, page.getBoundingClientRect().bottom - pr.bottom) : 20;
+  const top = pr.top + window.scrollY;
+  const max = window.innerWidth <= 720 ? 340 : 380;
+  const h = Math.max(210, Math.min(max, Math.floor(window.innerHeight - top - below)));
+  document.documentElement.style.setProperty('--pitch-h', h + 'px');
+}
+
+function generateNewBoard(){
+  let lastCandidate = null;
+  let lastCount = 0;
+
+  for(let tries = 0; tries < 500; tries++){
+    const usedNames = new Set();
+    const candidate = [];
+    let ok = true;
+
+    for(let i = 0; i < 11; i++){
+      const slotDef = POSITION_SLOTS[i];
+      const pool = MASTER_POOLS[slotDef.poolKey].filter(p => !usedNames.has(p.name));
+      const highPool = pool.filter(p => p.apps >= 210);
+      const midPool  = pool.filter(p => p.apps >= 95 && p.apps < 210);
+      const lowPool  = pool.filter(p => p.apps < 95);
+
+      if(!highPool.length || !midPool.length || !lowPool.length){ ok = false; break; }
+
+      const pHigh = randItem(highPool);
+      const pMid  = randItem(midPool);
+      const pLow  = randItem(lowPool);
+      const trio  = shuffle([pHigh, pMid, pLow]);
+
+      trio.forEach(p => usedNames.add(p.name));
+      candidate.push({ pos: slotDef.pos, label: slotDef.label, players: trio });
+    }
+
+    if(!ok) continue;
+
+    const minS = tries > 250 ? 1 : 15;
+    const maxS = tries > 250 ? 400 : 160;
+    const totalSolutions = countExactSolutions(candidate);
+    if(totalSolutions >= minS && totalSolutions <= maxS){
+      puzzle = candidate;
+      solutionCount = totalSolutions;
+      boardNumber++;
+      updateBoardTag();
+      return true;
+    }
+    if(totalSolutions > 0 && totalSolutions > lastCount){
+      lastCandidate = candidate;
+      lastCount = totalSolutions;
+    }
+  }
+
+  // Fallback: best solvable board found, or keep previous if none
+  if(lastCandidate){
+    puzzle = lastCandidate;
+    solutionCount = lastCount;
+    boardNumber++;
+    updateBoardTag();
+    toast('已生成新题板（宽松模式）');
+    return true;
+  }
+  if(puzzle.length === 11){
+    toast('未能生成新题板 · 已保留当前阵容');
+    return false;
+  }
+  toast('生成题板失败 · 请刷新页面重试');
+  return false;
+}
+
+function shortName(plOrName){
+  if(!plOrName) return '空缺';
+  if(typeof plOrName === 'object'){
+    if(plOrName.short) return plOrName.short;
+    plOrName = plOrName.name || '';
+  }
+  if(!plOrName) return '空缺';
+  const parts = String(plOrName).trim().split('·');
+  return parts[parts.length - 1];
+}
+
+const svgCache = new Map();
+
+function muñequitoSVG(pl, isGKSlot = false){
+  const isVacant = !pl;
+  const skin = isVacant ? '#d8b08e' : (pl.skin || '#f0c3a0');
+  const hair = isVacant ? '#1c1510' : (pl.hair || '#261911');
+  const style = isVacant ? 'short' : (pl.style || 'short');
+  const kit = isVacant ? (isGKSlot ? 'gk-green' : 'barca') : (pl.kit || (isGKSlot ? 'gk-green' : 'barca'));
+  const glasses = (!isVacant && pl.glasses) ? '1' : '0';
+  const cacheKey = `${isVacant ? 'vac' : pl.name}|${kit}|${style}|${skin}|${hair}|${glasses}|${isGKSlot ? 1 : 0}`;
+  const hit = svgCache.get(cacheKey);
+  if(hit) return hit;
+
+  let c1='#0c56c8', c2='#c81458', collar='#ffd83d';
+  if(kit==='gk-green'){c1='#159957';c2='#0e6b3c';collar='#fff'}
+  if(kit==='gk-yellow'){c1='#e6b412';c2='#b88806';collar='#07173a'}
+  if(kit==='gk-orange'){c1='#e0531f';c2='#a8340b';collar='#fff'}
+  if(kit==='gk-black'){c1='#252d3d';c2='#151a24';collar='#ffd83d'}
+
+  let hairSvg=`<rect x="24" y="8" width="32" height="10" fill="${hair}"/><rect x="22" y="12" width="4" height="10" fill="${hair}"/><rect x="54" y="12" width="4" height="10" fill="${hair}"/>`;
+  if(style==='curly'){
+    hairSvg=`<rect x="22" y="6" width="36" height="12" fill="${hair}"/><rect x="20" y="10" width="6" height="14" fill="${hair}"/><rect x="54" y="10" width="6" height="14" fill="${hair}"/><rect x="26" y="4" width="28" height="4" fill="${hair}"/>`;
+  } else if(style==='long'){
+    hairSvg=`<rect x="22" y="6" width="36" height="12" fill="${hair}"/><rect x="18" y="12" width="7" height="26" fill="${hair}"/><rect x="55" y="12" width="7" height="26" fill="${hair}"/>`;
+  } else if(style==='buzz'){
+    hairSvg=`<rect x="25" y="10" width="30" height="7" fill="${hair}"/>`;
+  } else if(style==='parted'){
+    hairSvg=`<rect x="23" y="8" width="34" height="9" fill="${hair}"/><rect x="22" y="12" width="5" height="9" fill="${hair}"/><rect x="46" y="15" width="10" height="3" fill="${hair}"/>`;
+  } else if(style==='wavy'){
+    hairSvg=`<rect x="22" y="7" width="36" height="11" fill="${hair}"/><rect x="20" y="12" width="5" height="13" fill="${hair}"/><rect x="55" y="12" width="5" height="13" fill="${hair}"/>`;
+  } else if(style==='mustache'){
+    hairSvg=`<rect x="23" y="7" width="34" height="11" fill="${hair}"/><rect x="21" y="12" width="5" height="12" fill="${hair}"/><rect x="54" y="12" width="5" height="12" fill="${hair}"/><rect x="33" y="31" width="14" height="3" fill="${hair}"/>`;
+  }
+
+  const glassesSvg = glasses === '1'
+    ? `<rect x="26" y="21" width="28" height="6" fill="#ff7b00"/><rect x="28" y="22" width="9" height="4" fill="#dff8ff"/><rect x="43" y="22" width="9" height="4" fill="#dff8ff"/>`
+    : '';
+
+  const svg = `
+    <svg class="avatar-svg" viewBox="0 0 80 84" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="${isVacant ? 'opacity:0.78' : ''}" aria-hidden="true" focusable="false">
+      <rect x="22" y="10" width="36" height="30" fill="#130d0a"/>
+      <rect x="20" y="22" width="4" height="8" fill="${skin}"/>
+      <rect x="56" y="22" width="4" height="8" fill="${skin}"/>
+      <rect x="24" y="12" width="32" height="28" fill="${skin}"/>
+      <rect x="29" y="20" width="6" height="2" fill="${hair}"/>
+      <rect x="45" y="20" width="6" height="2" fill="${hair}"/>
+      <rect x="30" y="23" width="4" height="4" fill="#fff"/>
+      <rect x="32" y="23" width="2" height="4" fill="#111"/>
+      <rect x="46" y="23" width="4" height="4" fill="#fff"/>
+      <rect x="48" y="23" width="2" height="4" fill="#111"/>
+      ${glassesSvg}
+      <rect x="39" y="26" width="3" height="4" fill="#c48c66"/>
+      <rect x="35" y="34" width="10" height="2" fill="#8c4738"/>
+      ${hairSvg}
+      <rect x="34" y="40" width="12" height="7" fill="${skin}"/>
+      <rect x="10" y="48" width="10" height="22" fill="${c1}"/>
+      <rect x="60" y="48" width="10" height="22" fill="${c1}"/>
+      <rect x="10" y="70" width="9" height="12" fill="${skin}"/>
+      <rect x="61" y="70" width="9" height="12" fill="${skin}"/>
+      <rect x="18" y="46" width="44" height="38" fill="${c1}"/>
+      <rect x="27" y="46" width="9" height="38" fill="${c2}"/>
+      <rect x="44" y="46" width="9" height="38" fill="${c2}"/>
+      <rect x="31" y="45" width="18" height="4" fill="${collar}"/>
+      <rect x="35" y="48" width="10" height="3" fill="#071331"/>
+      <rect x="47" y="54" width="5" height="6" fill="#ffd83d"/>
+      <rect x="48" y="55" width="3" height="4" fill="#d71958"/>
+    </svg>`;
+  svgCache.set(cacheKey, svg);
+  return svg;
+}
+
+let toastTimer=null;
+function toast(msg){
+  const t=el.toast || $('#toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+function total(){return picks.reduce((a,p)=>a+p.counted,0)}
+
+function renderRoundDots(){
+  const box=el.roundDots;
+  if(!box)return;
+  if(box.childElementCount !== 11){
+    box.textContent='';
+    for(let i=0;i<11;i++){
+      const s=document.createElement('span');
+      s.className='r-dot';
+      box.appendChild(s);
+    }
+  }
+  const kids = box.children;
+  for(let i=0;i<11;i++){
+    kids[i].className='r-dot'+(i<picks.length?' done':(i===round&&round<11?' current':''));
+  }
+}
+
+function ensurePitchSlots(){
+  if(pitchReady || !el.pitch) return;
+  for(let i=0;i<11;i++){
+    const d=document.createElement('button');
+    d.type='button';
+    d.className='slot'+(i===0?' gk':'');
+    d.dataset.slotIndex=String(i);
+    d.style.left=coords[i][0]+'%';
+    d.style.top=coords[i][1]+'%';
+
+    const fig=document.createElement('div');
+    fig.className='pitch-figure';
+    const avatar=document.createElement('div');
+    avatar.className='avatar-host';
+    const pill=document.createElement('span');
+    pill.className='pos-pill';
+    const mult=document.createElement('span');
+    mult.className='mult-tag';
+    mult.hidden=true;
+    fig.append(avatar, pill, mult);
+
+    const name=document.createElement('div');
+    name.className='slot-name';
+    const value=document.createElement('div');
+    value.className='slot-value';
+
+    d.append(fig, name, value);
+    el.pitch.appendChild(d);
+    pitchSlots.push({el:d, avatar, pill, mult, name, value});
+  }
+  pitchReady = true;
+}
+
+function buildPitch(highlightIndices = []){
+  ensurePitchSlots();
+  const hl = new Set(highlightIndices);
+  for(let i=0;i<11;i++){
+    const r = puzzle[i];
+    if(!r) continue;
+    const pick = picks[i];
+    const slot = pitchSlots[i];
+    const isCurrent = (i===round && !locked);
+    const isSwapped = hl.has(i);
+
+    slot.el.className='slot'+(i===0?' gk':'')+(isCurrent?' active':'')+(pick?' done':'')+(isSwapped?' swap-highlight':'');
+    slot.pill.textContent = r.pos;
+    slot.avatar.innerHTML = muñequitoSVG(pick ? pick.playerObj : null, i===0);
+    slot.name.textContent = pick ? shortName(pick.playerObj || pick.name) : '';
+    slot.value.textContent = pick ? fmt(pick.counted) : '';
+
+    if(pick && pick.factor !== 1){
+      slot.mult.hidden = false;
+      slot.mult.textContent = pick.factor===2 ? '×2' : '÷2';
+    } else {
+      slot.mult.hidden = true;
+      slot.mult.textContent = '';
+    }
+
+    if(pick){
+      slot.el.disabled = false;
+      slot.el.setAttribute('aria-label', `${r.pos} · ${pick.name}：${fmt(pick.counted)} 场`);
+    } else {
+      slot.el.disabled = true;
+      slot.el.setAttribute('aria-label', `${r.pos} 待定`);
+    }
+  }
+}
+
+function updateHUD(){
+  const n=total(),diff=TARGET-n,m=el.gapMetric;
+  el.sum.textContent=fmt(n);
+  m.classList.remove('hot','exact');
+  if(diff>0){el.gapLabel.textContent='还差';el.gap.textContent=fmt(diff)}
+  else if(diff<0){el.gapLabel.textContent='超出';el.gap.textContent=fmt(-diff);m.classList.add('hot')}
+  else{el.gapLabel.textContent='正好';el.gap.textContent='0';m.classList.add('exact')}
+
+  const rem = 11 - picks.length;
+  if(rem > 0 && diff > 0){
+    el.avgNeeded.textContent = `~${fmt(Math.round(diff / rem))}`;
+  } else if(rem === 0){
+    el.avgNeeded.textContent = diff === 0 ? '完美命中！' : '—';
+  } else {
+    el.avgNeeded.textContent = '—';
+  }
+  el.attempt.textContent=attempt;
+  // 从第 1 次尝试起即显示计数
+  renderRoundDots();
+}
+
+function updateJokers(){
+  const beforeFinish=picks.length<11;
+  const a=el.peekJoker,b=el.multJoker;
+  a.classList.toggle('used',peekUsed);
+  b.classList.toggle('used',multUsed);
+  // 使用 aria-disabled 以便点击时弹窗说明不可用原因
+  a.setAttribute('aria-disabled', String(peekUsed||locked||!beforeFinish));
+  b.setAttribute('aria-disabled', String(multUsed||!picks.length||(round>=11)));
+}
+
+/** 偷看锦囊弹窗：说明用法并在不可用时提示原因。 */
+function openPeekInfo(){
+  if(picks.length>=11) return;
+  let reason='';
+  if(peekUsed) reason='你在本轮尝试中已经使用过该锦囊了。';
+  else if(locked) reason='本轮已完成签约，请在下一轮再使用。';
+  const r=$('#peekReason');
+  r.textContent=reason;
+  r.hidden=!reason;
+  // 不可用时隐藏启用按钮，仅展示提示
+  $('#activatePeek').hidden=!!reason;
+  $('#closePeek').textContent=reason?'知道了':'取消';
+  openModal(el.peekModal);
+}
+
+/** 换一局确认弹窗。 */
+function openNewBoardConfirm(){
+  const started = picks.length>0 || attempt>1;
+  $('#newBoardWarn').hidden = !started;
+  openModal($('#newBoardModal'));
+}
+
+function setPeekUI(active){
+  peekMode=active;
+  el.cards.classList.toggle('peek-mode',active);
+  el.choiceHeader.classList.toggle('peek-active',active);
+  el.choiceTitle.textContent=active
+    ?'👁 点击一张卡牌偷看'
+    :(locked?'已签约 ✓':'3 选 1');
+}
+
+function renderRound(){
+  locked=false;
+  setPeekUI(false);
+  el.revealBanner.textContent='';
+  if(round>=11){finish();return}
+  const r=puzzle[round];
+  el.roundBadge.textContent=`${round+1}/11`;
+  el.positionTitle.textContent=r.label;
+  const box=el.cards;
+  box.className='cards';
+  box.textContent='';
+  r.players.forEach((pl,idx)=>{
+    const b=document.createElement('div');
+    b.className='card';
+    b.setAttribute('role','button');
+    b.tabIndex=0;
+    b.dataset.choiceIdx=String(idx);
+    b.setAttribute('aria-label', `候选 ${idx+1}：${pl.name}（${pl.orig}）`);
+
+    const art=document.createElement('div');
+    art.className='card-art';
+    const id=document.createElement('div');
+    id.className='card-id';
+    id.textContent=String(idx+1);
+    const wrap=document.createElement('div');
+    wrap.className='avatar-wrap';
+    wrap.innerHTML=muñequitoSVG(pl, round===0);
+    const peek=document.createElement('button');
+    peek.type='button';
+    peek.className='peek-btn';
+    peek.dataset.peek='1';
+    peek.textContent='👁 偷看';
+    peek.setAttribute('aria-label', `偷看 ${pl.name} 的出场次数`);
+    art.append(id, wrap, peek);
+
+    const info=document.createElement('div');
+    info.className='card-info';
+    const pname=document.createElement('div');
+    pname.className='pname';
+    pname.textContent=pl.name;
+    const pnameOrig=document.createElement('div');
+    pnameOrig.className='pname-orig';
+    pnameOrig.textContent=pl.orig;
+    const val=document.createElement('b');
+    val.className='value';
+    val.textContent='???';
+    info.append(pname, pnameOrig, val);
+
+    b.append(art, info);
+    box.appendChild(b);
+  });
+  el.nextBtn.textContent=round===10?'结算阵容 →':'下一轮 →';
+  el.nextBtn.disabled=true;
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  fitPitch();
+}
+
+function armPeek(){
+  if(peekUsed||locked||picks.length>=11)return;
+  closeModal(el.peekModal);
+  setPeekUI(true);
+  // 轮次提示条已更新为偷看引导
+}
+
+function revealOption(idx,b){
+  if(!peekMode||peekUsed||locked)return;
+  const pl=puzzle[round].players[idx];
+  peekUsed=true;
+  perfectAlive=false;
+  setPeekUI(false);
+  b.classList.add('revealed');
+  b.querySelector('.value').textContent=fmt(pl.apps);
+  toast(`${pl.name}：${fmt(pl.apps)} 场`);
+  updateJokers();
+}
+
+function selectPlayer(idx,b){
+  if(locked)return;
+  if(peekMode){revealOption(idx,b);return}
+  locked=true;
+  const pl=puzzle[round].players[idx];
+  picks.push({name:pl.name,base:pl.apps,counted:pl.apps,factor:1,choiceIdx:idx,playerObj:pl});
+  el.cards.querySelectorAll('.card').forEach((o,j)=>{
+    o.classList.add(j===idx?'selected':'disabled');
+    if(j===idx)o.querySelector('.value').textContent=fmt(pl.apps);
+  });
+  el.choiceTitle.textContent='已签约 ✓';
+  refreshRevealBanner();
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  el.nextBtn.disabled=false;
+}
+
+function refreshRevealBanner(){
+  if(!locked||!picks[round])return;
+  const p=picks[round];
+  const fTxt=p.factor===1?'':` ${p.factor===2?'×2':'÷2'}`;
+  // 无障碍播报区
+  el.revealBanner.textContent=`${p.name}：${fmt(p.counted)} 场${fTxt}`;
+  const selVal=el.cards.querySelector('.card.selected .value');
+  if(selVal)selVal.textContent=fmt(p.counted)+fTxt;
+}
+
+function nextRound(){
+  if(!locked)return;
+  if(picks.length>=11){finish();return}
+  round++;
+  renderRound();
+}
+
+function rankFor(n){
+  const d=Math.abs(TARGET-n);
+  if(d===0&&attempt===1&&perfectAlive)return'传奇 · 完美 1899';
+  if(d===0)return'冠军 · 精确 1899';
+  if(d<=10)return'黄金 · 仅差毫厘';
+  if(d<=30)return'白银 · 非常接近';
+  if(d<=75)return'青铜 · 颇具水准';
+  return'挑战者 · 再接再厉';
+}
+
+function hintItemHTML(pos, bodyHtml, extraClass=''){
+  return `<div class="hint-item${extraClass ? ' '+extraClass : ''}"><span class="pos-tag">${esc(pos)}</span> ${bodyHtml}</div>`;
+}
+
+function buildCoachDiagnosis(){
+  const n = total();
+  const diff = n - TARGET;
+  let html = '';
+
+  let jokerSaves = [];
+  if(!multUsed){
+    picks.forEach((p, i) => {
+      if(n + p.base === TARGET){
+        jokerSaves.push({pos: puzzle[i].pos, txt: `<b>使用 ×2</b> · ${esc(p.name)}（${fmt(p.base)} → ${fmt(p.base*2)}）= <b>1,899</b>`});
+      }
+      if(p.base % 2 === 0 && (n - p.base / 2) === TARGET){
+        jokerSaves.push({pos: puzzle[i].pos, txt: `<b>使用 ÷2</b> · ${esc(p.name)}（${fmt(p.base)} → ${fmt(p.base/2)}）= <b>1,899</b>`});
+      }
+    });
+  }
+
+  let singleSwaps = [];
+  picks.forEach((p, i) => {
+    puzzle[i].players.forEach((alt, altIdx) => {
+      if(altIdx === p.choiceIdx) return;
+      const newTotal = n - p.counted + alt.apps;
+      const newErr = Math.abs(TARGET - newTotal);
+      if(newErr < Math.abs(diff)){
+        singleSwaps.push({
+          roundIdx: i,
+          pos: puzzle[i].pos,
+          label: puzzle[i].label,
+          fromName: p.name,
+          fromVal: p.counted,
+          toName: alt.name,
+          toVal: alt.apps,
+          delta: alt.apps - p.counted,
+          newTotal,
+          newErr
+        });
+      }
+    });
+  });
+  singleSwaps.sort((a, b) => a.newErr - b.newErr);
+
+  let bestDiffs = findMinSwapDiffs(-1);
+  const modIdx = picks.findIndex(p => p.factor !== 1);
+  if(modIdx !== -1){
+    const withMod = findMinSwapDiffs(modIdx);
+    if(withMod !== null && (bestDiffs === null || withMod.length < bestDiffs.length)){
+      bestDiffs = withMod;
+    }
+  }
+  if(bestDiffs === null) bestDiffs = [];
+
+  const matchedCount = 11 - bestDiffs.length;
+
+  // 数据格式："原球员（场次） → 目标球员（场次） · 差值"
+  const swapTxt = d => {
+    const sign = d.delta > 0 ? `+${fmt(d.delta)}` : fmt(d.delta);
+    return `${esc(d.fromName)}（${fmt(d.fromVal)}） → <b>${esc(d.toName)}（${fmt(d.toVal)}）</b> · ${sign}`;
+  };
+
+  html += `<div class="coach-box">
+    <div class="coach-title">
+      <span>主帅复盘报告</span>
+      <span class="coach-badge">${matchedCount}/11 命中正解路线</span>
+    </div>
+    <div class="hint-list">`;
+
+  jokerSaves.forEach(j => {
+    html += hintItemHTML(j.pos, j.txt, 'joker-tip');
+  });
+
+  if(bestDiffs.length === 1 || (singleSwaps.length > 0 && singleSwaps[0].newErr === 0)){
+    const d = bestDiffs.length === 1 ? bestDiffs[0] : singleSwaps[0];
+    html += hintItemHTML(d.pos, `<b>仅差 1 处换人</b> · ${swapTxt(d)} = <b>1,899</b>`);
+  } else {
+    if(singleSwaps.length > 0){
+      const s = singleSwaps[0];
+      html += hintItemHTML(s.pos, `<b>最佳单次调整</b> · ${swapTxt(s)} = ${fmt(s.newTotal)}（距目标差 ${fmt(s.newErr)}）`);
+    }
+  }
+
+  html += `</div>`;
+
+  if(bestDiffs.length > 1){
+    html += `<button type="button" class="reveal-all-btn" id="toggleRouteBtn" aria-expanded="false">查看精确解法（需调整 ${bestDiffs.length} 处）</button>
+    <div class="full-route-list" id="fullRouteList">`;
+    bestDiffs.forEach(d => {
+      html += hintItemHTML(d.pos, swapTxt(d));
+    });
+    html += `</div>`;
+  }
+
+  html += `</div>`;
+  return { html, highlightIndices: bestDiffs.map(d => d.roundIdx) };
+}
+
+function finish(){
+  round=11;locked=true;setPeekUI(false);
+  el.playPanel.style.display='none';
+  updateHUD();updateJokers();
+
+  const e=el.endPanel,n=total(),diff=n-TARGET,rank=rankFor(n);
+  if(diff===0){
+    buildPitch();
+    e.className='end show win';
+    e.innerHTML=`
+      <div class="end-top">
+        <div class="icon" aria-hidden="true">🏆</div>
+        <div>
+          <div class="big">精确 1,899 场！</div>
+          <div class="rank">${esc(rank)}</div>
+        </div>
+      </div>
+      <p class="end-summary">第 #${boardNumber} 局 · 第 ${attempt} 次尝试 · ${perfectAlive?'未使用锦囊':'使用了锦囊'}</p>
+      <div class="end-actions">
+        <button type="button" id="newGameEndBtn">🎲 换一局</button>
+        <button type="button" class="retry" id="retryBtn">重玩本局</button>
+        <button type="button" class="secondary" id="shareBtn">复制战绩</button>
+      </div>`;
+    $('#newGameEndBtn').onclick=()=>startNewBoard();
+    $('#retryBtn').onclick=()=>retry(true);
+    $('#shareBtn').onclick=share;
+  }else{
+    const line=diff>0?`超出了 ${fmt(diff)} 场`:`还差 ${fmt(-diff)} 场`;
+    const diag = buildCoachDiagnosis();
+    buildPitch(diag.highlightIndices);
+    e.className='end show';
+    e.innerHTML=`
+      <div class="end-top">
+        <div>
+          <div class="big">${fmt(n)} / 1,899</div>
+          <div class="rank">${esc(rank)}</div>
+        </div>
+      </div>
+      <p class="end-summary"><span class="result-num">${esc(line)}</span> · 第 #${boardNumber} 局 · 第 ${attempt} 次尝试</p>
+      <div class="end-actions">
+        <button type="button" class="retry" id="retryBtn">重试本局</button>
+        <button type="button" id="newGameEndBtn">🎲 换一局</button>
+        <button type="button" class="secondary" id="shareBtn">复制战绩</button>
+      </div>
+      ${diag.html}`;
+    $('#retryBtn').onclick=()=>retry(false);
+    $('#newGameEndBtn').onclick=()=>startNewBoard();
+    $('#shareBtn').onclick=share;
+    const toggleBtn = $('#toggleRouteBtn');
+    if(toggleBtn){
+      toggleBtn.onclick = () => {
+        const list = $('#fullRouteList');
+        const open = list.classList.toggle('show');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.textContent = open
+          ? '收起解法'
+          : `查看精确解法（需调整 ${diag.highlightIndices.length} 处）`;
+      };
+    }
+  }
+  fitPitch();
+}
+
+function retry(resetAttempts = false){
+  if(resetAttempts) attempt = 1;
+  else attempt++;
+  round=0;picks=[];peekUsed=false;multUsed=false;locked=false;peekMode=false;perfectAlive=true;
+  el.playPanel.style.display='';
+  el.endPanel.className='end';
+  el.endPanel.textContent='';
+  renderRound();
+}
+
+function startNewBoard(silent = false){
+  if(generating) return;
+  generating = true;
+  const ok = generateNewBoard();
+  generating = false;
+  if(!ok) return; // generateNewBoard already toasted; keep current progress
+  boardReady = true;
+  attempt = 1;
+  round = 0; picks = []; peekUsed = false; multUsed = false; locked = false; peekMode = false; perfectAlive = true;
+  el.playPanel.style.display='';
+  el.endPanel.className='end';
+  el.endPanel.textContent='';
+  renderRound();
+  if(!silent) toast(`🎲 第 #${boardNumber} 局`);
+}
+
+function openMultiplier(preselectIdx = null){
+  if(round>=11)return;
+  // 不可用时仍打开说明弹窗并给出原因
+  let reason='';
+  if(multUsed) reason='你在本轮尝试中已经使用过该锦囊了。';
+  else if(!picks.length) reason='请先至少签约一名球员。';
+  const r=$('#multReason');
+  r.textContent=reason;
+  r.hidden=!reason;
+  $('#multControls').hidden=!!reason;
+  el.doubleBtn.hidden=!!reason;
+  el.halfBtn.hidden=!!reason;
+  $('#closeModal').textContent=reason?'知道了':'取消';
+  if(reason){
+    openModal(el.multModal);
+    return;
+  }
+  const s=el.multSelect;
+  s.textContent='';
+  picks.forEach((p,i)=>{
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent=`${puzzle[i].pos} · ${p.name} · ${fmt(p.base)} 场`;
+    s.appendChild(o);
+  });
+  s.value=String(preselectIdx !== null ? preselectIdx : picks.length-1);
+  updateHalf();
+  openModal(el.multModal);
+}
+
+function updateHalf(){
+  const i=Number(el.multSelect.value||0);
+  const p=picks[i];
+  if(!p)return;
+  const even=p.base%2===0;
+  el.halfBtn.disabled=!even;
+  el.doubleBtn.textContent=`×2（${fmt(p.base*2)}）`;
+  el.halfBtn.textContent=even?`÷2（${fmt(p.base/2)}）`:'÷2（奇数不可用）';
+  const baseSum=total()-p.counted;
+  const sum2 = baseSum + p.base*2;
+  const diff2 = TARGET - sum2;
+  el.multPreview.textContent='';
+  const line1=document.createElement('div');
+  line1.innerHTML = `<b>×2</b> → 总计 ${fmt(sum2)} 场（${diff2>0?'还差 '+fmt(diff2)+' 场':diff2<0?'超出 '+fmt(-diff2)+' 场':'精确命中！'}）`;
+  el.multPreview.appendChild(line1);
+  const line2=document.createElement('div');
+  if(even){
+    const sumH = baseSum + p.base/2;
+    const diffH = TARGET - sumH;
+    line2.innerHTML = `<b>÷2</b> → 总计 ${fmt(sumH)} 场（${diffH>0?'还差 '+fmt(diffH)+' 场':diffH<0?'超出 '+fmt(-diffH)+' 场':'精确命中！'}）`;
+  } else {
+    line2.innerHTML = `<b>÷2</b> → 不可用（${fmt(p.base)} 为奇数）`;
+  }
+  el.multPreview.appendChild(line2);
+}
+
+function applyFactor(f){
+  if(multUsed||round>=11)return;
+  const i=Number(el.multSelect.value),p=picks[i];
+  if(!p)return;
+  if(f===.5&&p.base%2!==0)return;
+  p.factor=f;
+  p.counted=f===2?p.base*2:p.base/2;
+  multUsed=true;
+  perfectAlive=false;
+  closeModal(el.multModal);
+  refreshRevealBanner();
+  buildPitch();
+  updateHUD();
+  updateJokers();
+  toast(`${p.name} ${p.factor===2?"×2":"÷2"} = ${fmt(p.counted)}`);
+}
+
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(_){}
+  document.body.removeChild(ta);
+  toast(ok ? '已复制战绩' : '战绩已生成');
+}
+
+function share(){
+  const n = total();
+  const status = n === TARGET ? '✅ 精确 1,899 场！' : `⚽ ${fmt(n)} / 1,899`;
+  const txt=`1899 · 巴萨历史十一人（第 #${boardNumber} 局）\n${status}\n🎯 第 ${attempt} 次尝试\n🏅 ${rankFor(n)}\n👁 偷看：${peekUsed?'已使用':'未使用'} · ⚡ 改写：${multUsed?'已使用':'未使用'}`;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(()=>toast('已复制战绩')).catch(()=>fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+/* ---------- Modal a11y helpers ---------- */
+function getFocusable(container){
+  return [...container.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(n => n.offsetParent !== null || n === document.activeElement);
+}
+
+function openModal(bg){
+  modalFocusBefore = document.activeElement;
+  bg.classList.add('show');
+  bg.setAttribute('aria-hidden','false');
+  const dialog = bg.querySelector('.modal');
+  const focusables = getFocusable(dialog);
+  (focusables[0] || dialog).focus();
+}
+
+function closeModal(bg){
+  if(!bg.classList.contains('show')) return;
+  bg.classList.remove('show');
+  bg.setAttribute('aria-hidden','true');
+  if(modalFocusBefore && typeof modalFocusBefore.focus === 'function'){
+    try{ modalFocusBefore.focus(); }catch(_){}
+  }
+  modalFocusBefore = null;
+}
+
+function initEventDelegation(){
+  function handleCard(card, viaPeek){
+    const idx = Number(card.dataset.choiceIdx);
+    if(Number.isNaN(idx)) return;
+    if(viaPeek) revealOption(idx, card);
+    else selectPlayer(idx, card);
+  }
+  el.cards.addEventListener('click', e => {
+    const peekBtn = e.target.closest('.peek-btn');
+    const card = e.target.closest('.card');
+    if(!card || !el.cards.contains(card)) return;
+    if(peekBtn){
+      e.preventDefault();
+      e.stopPropagation();
+      handleCard(card, true);
+      return;
+    }
+    handleCard(card, false);
+  });
+  el.cards.addEventListener('keydown', e => {
+    const card = e.target.closest('.card');
+    if(!card || !el.cards.contains(card)) return;
+    if(e.target.classList.contains('peek-btn')) return;
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      handleCard(card, false);
+    }
+  });
+
+  el.pitch.addEventListener('click', e => {
+    const slot = e.target.closest('.slot');
+    if(!slot || !el.pitch.contains(slot) || slot.disabled) return;
+    const i = Number(slot.dataset.slotIndex);
+    const pick = picks[i];
+    if(!pick) return;
+    const r = puzzle[i];
+    if(!multUsed && round<11){
+      openMultiplier(i);
+    } else {
+      toast(`${r.pos} · ${pick.name}：${fmt(pick.counted)} 场`);
+    }
+  });
+}
+
+function wireControls(){
+  el.nextBtn.onclick=nextRound;
+  $('#newBoardBtn').onclick=openNewBoardConfirm;
+  $('#confirmNewBoard').onclick=()=>{closeModal($('#newBoardModal'));startNewBoard(false)};
+  $('#closeNewBoard').onclick=()=>closeModal($('#newBoardModal'));
+  el.cancelPeekBtn.onclick=()=>{setPeekUI(false);toast('已取消偷看')};
+  el.peekJoker.onclick=openPeekInfo;
+  el.multJoker.onclick=()=>openMultiplier();
+  $('#activatePeek').onclick=armPeek;
+  $('#closePeek').onclick=()=>closeModal(el.peekModal);
+  el.multSelect.onchange=updateHalf;
+  el.doubleBtn.onclick=()=>applyFactor(2);
+  el.halfBtn.onclick=()=>applyFactor(.5);
+  $('#closeModal').onclick=()=>closeModal(el.multModal);
+  $('#topHelpBtn').onclick=()=>openModal(el.infoModal);
+  $('#closeInfo').onclick=()=>{
+    closeModal(el.infoModal);
+    if(!boardReady) scheduleInitialBoard();
+  };
+
+  ['peekModal','multModal','infoModal','newBoardModal'].forEach(id=>{
+    const bg = $('#'+id);
+    bg.addEventListener('click', e=>{
+      if(e.target.id===id) closeModal(bg);
+    });
+  });
+
+  window.addEventListener('keydown',e=>{
+    const openModalEl=document.querySelector('.modal-bg.show');
+    if(openModalEl){
+      if(e.key==='Escape'){
+        e.preventDefault();
+        closeModal(openModalEl);
+        return;
+      }
+      if(e.key==='Tab'){
+        const dialog = openModalEl.querySelector('.modal');
+        const focusables = getFocusable(dialog);
+        if(!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length-1];
+        if(e.shiftKey && document.activeElement === first){
+          e.preventDefault(); last.focus();
+        } else if(!e.shiftKey && document.activeElement === last){
+          e.preventDefault(); first.focus();
+        }
+        return;
+      }
+      // Enter must NOT dismiss multiplier modal (confirm UX)
+      if(e.key==='Enter' && openModalEl.id !== 'multModal'){
+        // allow default button activation; only auto-close info/peek when not on a button action that handles it
+        return;
+      }
+      return;
+    }
+    if(round>=11)return;
+    if(!locked&&['1','2','3'].includes(e.key)){
+      const cards=el.cards.querySelectorAll('.card');
+      const idx=Number(e.key)-1;
+      if(cards[idx])selectPlayer(idx,cards[idx]);
+    }else if(locked&&(e.key==='Enter'||e.key===' ')){
+      // Do not steal Enter/Space from other controls (jokers, nuevo sorteo, pitch…).
+      const interactive = e.target && e.target.closest
+        ? e.target.closest('button, a, input, select, textarea, [role="button"]')
+        : null;
+      if(interactive && interactive !== el.nextBtn) return;
+      e.preventDefault();
+      nextRound();
+    }
+  });
+}
+
+function scheduleInitialBoard(){
+  if(boardReady || generating) return;
+  const run = () => {
+    if(boardReady) return;
+    startNewBoard(true);
+  };
+  if('requestIdleCallback' in window){
+    requestIdleCallback(run, {timeout: 400});
+  } else {
+    setTimeout(run, 0);
+  }
+}
+
+cacheEls();
+ensurePitchSlots();
+initEventDelegation();
+wireControls();
+
+// 在规则弹窗中显示数据库实际球员总数
+$('#poolCount').textContent = fmt(Object.values(MASTER_POOLS).reduce((a, pool) => a + pool.length, 0));
+
+// 球场占据视口剩余空间
+fitPitch();
+let fitRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitPitch);
+});
+
+// Defer board gen so briefing paints first; also generate if modal already dismissed somehow
+if(el.infoModal.classList.contains('show')){
+  // Prefetch board in idle while user reads briefing
+  scheduleInitialBoard();
+  // Focus first dialog control
+  const dialog = el.infoModal.querySelector('.modal');
+  const focusables = getFocusable(dialog);
+  (focusables[0] || dialog).focus();
+} else {
+  scheduleInitialBoard();
+}
+</script>
+</body>
+</html>
